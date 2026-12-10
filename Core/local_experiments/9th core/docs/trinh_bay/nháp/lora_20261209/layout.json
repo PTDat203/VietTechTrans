@@ -1,0 +1,918 @@
+[
+  {
+    "page": 1,
+    "text": [
+      {
+        "text": "9TH CORE  /  PHASE 2  /  FINE-TUNE BẰNG LORA",
+        "x": 34,
+        "top": 23,
+        "width": 214.01806640625003,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "LoRA hoạt động thế nào?",
+        "x": 34,
+        "top": 43,
+        "width": 281.06494140625,
+        "height": 23,
+        "size": 23
+      },
+      {
+        "text": "Giữ trọng số nền; học phần điều chỉnh nhỏ, rồi gộp khi xuất model.",
+        "x": 34,
+        "top": 79.0,
+        "width": 310.56005859375,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "W gốc: giữ cố định",
+        "x": 50,
+        "top": 115,
+        "width": 79.228515625,
+        "height": 9.5,
+        "size": 9.5
+      },
+      {
+        "text": "A/B của LoRA: được học",
+        "x": 280,
+        "top": 115,
+        "width": 105.52978515625,
+        "height": 9.5,
+        "size": 9.5
+      },
+      {
+        "text": "1. Khi fine-tune: cùng đầu vào, hai nhánh tính toán",
+        "x": 34,
+        "top": 150,
+        "width": 288.662109375,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "Đầu vào x",
+        "x": 46,
+        "top": 232.0,
+        "width": 49.603271484375,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "biểu diễn số",
+        "x": 46,
+        "top": 253.0,
+        "width": 49.6162109375,
+        "height": 9.2,
+        "size": 9.2
+      },
+      {
+        "text": "Trọng số nền W",
+        "x": 179,
+        "top": 194.0,
+        "width": 90.65625,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "Giữ cố định khi train",
+        "x": 179,
+        "top": 215.0,
+        "width": 98.462890625,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "A",
+        "x": 179,
+        "top": 290.0,
+        "width": 8.666015625,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "768 → 4",
+        "x": 179,
+        "top": 311.0,
+        "width": 34.02246093750001,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "thu gọn",
+        "x": 179,
+        "top": 323.06,
+        "width": 30.027832031250004,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "B",
+        "x": 259,
+        "top": 290.0,
+        "width": 8.666015625,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "4 → 768",
+        "x": 259,
+        "top": 311.0,
+        "width": 34.02246093750001,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "mở lại",
+        "x": 259,
+        "top": 323.06,
+        "width": 24.903808593750004,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "× 2",
+        "x": 339,
+        "top": 290.0,
+        "width": 17.015625,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "alpha/r",
+        "x": 339,
+        "top": 311.0,
+        "width": 27.518554687500004,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "= 8/4",
+        "x": 339,
+        "top": 323.06,
+        "width": 20.267578125000004,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "Đầu ra y",
+        "x": 498,
+        "top": 233.0,
+        "width": 41.43603515625,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "đưa tới",
+        "x": 498,
+        "top": 254.0,
+        "width": 30.545654296875,
+        "height": 9.5,
+        "size": 9.5
+      },
+      {
+        "text": "lớp sau",
+        "x": 498,
+        "top": 266.73,
+        "width": 31.580078125,
+        "height": 9.5,
+        "size": 9.5
+      },
+      {
+        "text": "Ví dụ một phép chiếu q hoặc v: 768 → 4 → 768. Chỉ A/B được cập nhật.",
+        "x": 34,
+        "top": 359.0,
+        "width": 320.6591796875,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "y = W x + 2 × B(Ax)",
+        "x": 46,
+        "top": 390.0,
+        "width": 143.609375,
+        "height": 16,
+        "size": 16
+      },
+      {
+        "text": "Dự án dùng r=4, alpha=8 nên hệ số alpha/r=2; dropout=0.",
+        "x": 46,
+        "top": 411.0,
+        "width": 262.02744140625,
+        "height": 10.2,
+        "size": 10.2
+      },
+      {
+        "text": "Train học gì?",
+        "x": 46,
+        "top": 466.0,
+        "width": 72.195068359375,
+        "height": 11.5,
+        "size": 11.5
+      },
+      {
+        "text": "Model dùng cặp câu và bản dịch mẫu để tính loss",
+        "x": 46,
+        "top": 487.0,
+        "width": 226.745849609375,
+        "height": 10.3,
+        "size": 10.3
+      },
+      {
+        "text": "(mức sai lệch). Chỉ tham số A/B được điều chỉnh;",
+        "x": 46,
+        "top": 500.802,
+        "width": 225.48349609375,
+        "height": 10.3,
+        "size": 10.3
+      },
+      {
+        "text": "W giữ nguyên.",
+        "x": 46,
+        "top": 514.604,
+        "width": 67.0103515625,
+        "height": 10.3,
+        "size": 10.3
+      },
+      {
+        "text": "W vẫn tham gia tính toán",
+        "x": 319.6377952755906,
+        "top": 466.0,
+        "width": 132.53515625,
+        "height": 11.2,
+        "size": 11.2
+      },
+      {
+        "text": "Giữ cố định nghĩa là không cập nhật W. Nhánh",
+        "x": 319.6377952755906,
+        "top": 487.0,
+        "width": 214.745947265625,
+        "height": 10.3,
+        "size": 10.3
+      },
+      {
+        "text": "nền và nhánh LoRA cùng góp vào đầu ra.",
+        "x": 319.6377952755906,
+        "top": 500.802,
+        "width": 190.695849609375,
+        "height": 10.3,
+        "size": 10.3
+      },
+      {
+        "text": "2. Khi xuất model: merge gộp phần đã học",
+        "x": 34,
+        "top": 583,
+        "width": 242.02734375,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "W_merged = W + 2 × B A",
+        "x": 46,
+        "top": 620.0,
+        "width": 176.30126953125,
+        "height": 15,
+        "size": 15
+      },
+      {
+        "text": "Xuất snapshot ORIGINAL đầy đủ; khi dùng đúng snapshot không cần adapter rời.",
+        "x": 46,
+        "top": 641.0,
+        "width": 373.2140625,
+        "height": 10.3,
+        "size": 10.3
+      },
+      {
+        "text": "Giới hạn cần nhớ",
+        "x": 46,
+        "top": 708.0,
+        "width": 91.4267578125,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "Merge không train thêm. Làm tròn số có thể làm đầu ra khác nhau. Fine-tune thành công không tự chứng minh",
+        "x": 46,
+        "top": 729.0,
+        "width": 495.802490234375,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "chất lượng dịch tăng.",
+        "x": 46,
+        "top": 742.534,
+        "width": 95.36313476562499,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "Nguồn kỹ thuật, cấu hình và phạm vi xác nhận: xem README trong bộ LoRA.",
+        "x": 34,
+        "top": 786,
+        "width": 293.876708984375,
+        "height": 8.5,
+        "size": 8.5
+      },
+      {
+        "text": "09/12/2026  |  Bản giải thích; không tạo thực nghiệm model mới.",
+        "x": 34,
+        "top": 805,
+        "width": 227.92578125,
+        "height": 8,
+        "size": 8
+      },
+      {
+        "text": "1 / 2",
+        "x": 531,
+        "top": 805,
+        "width": 15.56640625,
+        "height": 8,
+        "size": 8
+      }
+    ],
+    "connector_segments": [
+      [
+        [
+          123,
+          259
+        ],
+        [
+          145,
+          259
+        ]
+      ],
+      [
+        [
+          145,
+          259
+        ],
+        [
+          145,
+          218
+        ]
+      ],
+      [
+        [
+          145,
+          218
+        ],
+        [
+          167,
+          218
+        ]
+      ],
+      [
+        [
+          145,
+          259
+        ],
+        [
+          145,
+          314
+        ]
+      ],
+      [
+        [
+          145,
+          314
+        ],
+        [
+          167,
+          314
+        ]
+      ],
+      [
+        [
+          232,
+          314
+        ],
+        [
+          247,
+          314
+        ]
+      ],
+      [
+        [
+          312,
+          314
+        ],
+        [
+          327,
+          314
+        ]
+      ],
+      [
+        [
+          392,
+          218
+        ],
+        [
+          444,
+          218
+        ]
+      ],
+      [
+        [
+          444,
+          218
+        ],
+        [
+          444,
+          247
+        ]
+      ],
+      [
+        [
+          392,
+          314
+        ],
+        [
+          444,
+          314
+        ]
+      ],
+      [
+        [
+          444,
+          314
+        ],
+        [
+          444,
+          271
+        ]
+      ],
+      [
+        [
+          456,
+          259
+        ],
+        [
+          486,
+          259
+        ]
+      ]
+    ]
+  },
+  {
+    "page": 2,
+    "text": [
+      {
+        "text": "9TH CORE  /  PHASE 2  /  FINE-TUNE BẰNG LORA",
+        "x": 34,
+        "top": 23,
+        "width": 214.01806640625003,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "LoRA được gắn ở đâu?",
+        "x": 34,
+        "top": 43,
+        "width": 258.9072265625,
+        "height": 23,
+        "size": 23
+      },
+      {
+        "text": "Cấu hình đã dùng: q/v ở encoder và decoder của EnViT5, chưa chứng minh tối ưu.",
+        "x": 34,
+        "top": 79.0,
+        "width": 386.95166015625,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "Có LoRA: chỉ A/B được học",
+        "x": 50,
+        "top": 115,
+        "width": 110.97509765625001,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "Không có LoRA: W giữ cố định",
+        "x": 311,
+        "top": 115,
+        "width": 123.59179687500001,
+        "height": 9,
+        "size": 9
+      },
+      {
+        "text": "1. Một cụm tự chú ý (self-attention)",
+        "x": 34,
+        "top": 147,
+        "width": 200.02734375,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "Dữ liệu",
+        "x": 46,
+        "top": 241.0,
+        "width": 36.191162109375,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "đầu vào",
+        "x": 46,
+        "top": 262.0,
+        "width": 32.7390625,
+        "height": 9.2,
+        "size": 9.2
+      },
+      {
+        "text": "q + LoRA",
+        "x": 187,
+        "top": 195,
+        "width": 46.373291015625,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "k",
+        "x": 187,
+        "top": 255,
+        "width": 5.839599609375,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "v + LoRA",
+        "x": 187,
+        "top": 315,
+        "width": 45.799072265625,
+        "height": 10.5,
+        "size": 10.5
+      },
+      {
+        "text": "Chú ý",
+        "x": 334,
+        "top": 234.0,
+        "width": 30.55615234375,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "trộn thông tin",
+        "x": 334,
+        "top": 255.0,
+        "width": 54.28784179687501,
+        "height": 9.3,
+        "size": 9.3
+      },
+      {
+        "text": "từ q, k, v",
+        "x": 334,
+        "top": 267.462,
+        "width": 36.2009765625,
+        "height": 9.3,
+        "size": 9.3
+      },
+      {
+        "text": "o",
+        "x": 472,
+        "top": 254,
+        "width": 7.330078125,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "ra",
+        "x": 534,
+        "top": 276,
+        "width": 8.8916015625,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "q/k/v/o là các phép chiếu: tạo truy vấn / khóa / giá trị / đầu ra.",
+        "x": 34,
+        "top": 358.0,
+        "width": 256.643798828125,
+        "height": 9.5,
+        "size": 9.5
+      },
+      {
+        "text": "Màu xanh: thêm A/B vào Wq hoặc Wv; W gốc vẫn giữ cố định khi train.",
+        "x": 34,
+        "top": 370.73,
+        "width": 298.87890625,
+        "height": 9.5,
+        "size": 9.5
+      },
+      {
+        "text": "2. Gắn q/v ở cả ba cụm attention của T5",
+        "x": 34,
+        "top": 408,
+        "width": 226.587890625,
+        "height": 12,
+        "size": 12
+      },
+      {
+        "text": "Encoder (mã hóa) · 12 block",
+        "x": 46,
+        "top": 446,
+        "width": 146.70068359375,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "Tự chú ý (self-attention)",
+        "x": 46,
+        "top": 469,
+        "width": 106.1767578125,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "q/k/v: biểu diễn encoder",
+        "x": 236,
+        "top": 447,
+        "width": 107.24345703125,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "2 vị trí LoRA mỗi block",
+        "x": 236,
+        "top": 470,
+        "width": 108.349609375,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "Decoder (giải mã) · 12 block",
+        "x": 46,
+        "top": 516,
+        "width": 146.09912109375,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "Tự chú ý (self-attention)",
+        "x": 46,
+        "top": 539,
+        "width": 106.1767578125,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "q/k/v: biểu diễn decoder",
+        "x": 236,
+        "top": 517,
+        "width": 107.24345703125,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "2 vị trí LoRA mỗi block",
+        "x": 236,
+        "top": 540,
+        "width": 108.349609375,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "Decoder (giải mã) · 12 block",
+        "x": 46,
+        "top": 586,
+        "width": 146.09912109375,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "Chú ý chéo (cross-attention)",
+        "x": 46,
+        "top": 609,
+        "width": 125.6103515625,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "q: decoder; k/v: đầu ra encoder",
+        "x": 236,
+        "top": 587,
+        "width": 139.8021484375,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "2 vị trí LoRA mỗi block",
+        "x": 236,
+        "top": 610,
+        "width": 108.349609375,
+        "height": 10,
+        "size": 10
+      },
+      {
+        "text": "FFN (mạng truyền thẳng), embedding và lm_head: không gắn LoRA.",
+        "x": 34,
+        "top": 653,
+        "width": 286.3419921875,
+        "height": 9.4,
+        "size": 9.4
+      },
+      {
+        "text": "Đã chọn không có nghĩa đã chứng minh tối ưu",
+        "x": 46,
+        "top": 687.0,
+        "width": 244.4814453125,
+        "height": 11,
+        "size": 11
+      },
+      {
+        "text": "Đã chọn: q/v, r=4, alpha=8 trên 72 vị trí (144 ma trận A/B).",
+        "x": 46,
+        "top": 708.0,
+        "width": 260.4892578125,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "Chưa có so sánh thực nghiệm để kết luận q/v tốt nhất so với k/o hoặc các lựa chọn khác.",
+        "x": 46,
+        "top": 721.534,
+        "width": 399.704541015625,
+        "height": 10.1,
+        "size": 10.1
+      },
+      {
+        "text": "Nguồn kỹ thuật, cấu hình và phạm vi xác nhận: xem README trong bộ LoRA.",
+        "x": 34,
+        "top": 786,
+        "width": 293.876708984375,
+        "height": 8.5,
+        "size": 8.5
+      },
+      {
+        "text": "09/12/2026  |  Bản giải thích; không tạo thực nghiệm model mới.",
+        "x": 34,
+        "top": 805,
+        "width": 227.92578125,
+        "height": 8,
+        "size": 8
+      },
+      {
+        "text": "2 / 2",
+        "x": 531,
+        "top": 805,
+        "width": 15.56640625,
+        "height": 8,
+        "size": 8
+      }
+    ],
+    "connector_segments": [
+      [
+        [
+          120,
+          263
+        ],
+        [
+          145,
+          263
+        ]
+      ],
+      [
+        [
+          145,
+          263
+        ],
+        [
+          145,
+          203
+        ]
+      ],
+      [
+        [
+          145,
+          203
+        ],
+        [
+          176,
+          203
+        ]
+      ],
+      [
+        [
+          145,
+          263
+        ],
+        [
+          176,
+          263
+        ]
+      ],
+      [
+        [
+          145,
+          263
+        ],
+        [
+          145,
+          323
+        ]
+      ],
+      [
+        [
+          145,
+          323
+        ],
+        [
+          176,
+          323
+        ]
+      ],
+      [
+        [
+          266,
+          203
+        ],
+        [
+          295,
+          203
+        ]
+      ],
+      [
+        [
+          295,
+          203
+        ],
+        [
+          295,
+          243
+        ]
+      ],
+      [
+        [
+          295,
+          243
+        ],
+        [
+          322,
+          243
+        ]
+      ],
+      [
+        [
+          266,
+          263
+        ],
+        [
+          322,
+          263
+        ]
+      ],
+      [
+        [
+          266,
+          323
+        ],
+        [
+          295,
+          323
+        ]
+      ],
+      [
+        [
+          295,
+          323
+        ],
+        [
+          295,
+          283
+        ]
+      ],
+      [
+        [
+          295,
+          283
+        ],
+        [
+          322,
+          283
+        ]
+      ],
+      [
+        [
+          434,
+          263
+        ],
+        [
+          456,
+          263
+        ]
+      ],
+      [
+        [
+          498,
+          263
+        ],
+        [
+          549,
+          263
+        ]
+      ]
+    ]
+  }
+]

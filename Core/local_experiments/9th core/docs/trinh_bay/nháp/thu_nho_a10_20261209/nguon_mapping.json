@@ -1,0 +1,47 @@
+{
+  "run_id": "a10-10-20261207-001",
+  "source_model": "Teacher merged ORIGINAL 12/12",
+  "target_model": "A10/10",
+  "mapping": {
+    "encoder": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11
+    ],
+    "decoder": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11
+    ]
+  },
+  "dropped_source_indices": [
+    3,
+    8
+  ],
+  "index_starts_at": 0,
+  "key_mapping_entries_checked": 238,
+  "historical_copy_verification": true,
+  "model_loaded": false,
+  "weight_transfer_reexecuted": false,
+  "new_training": false,
+  "manifest_ref": "jobs/phase03/a10-10-20261207-001/candidate/manifest.json",
+  "manifest_sha256": "7eb59ceda217f983474de8ca3ec04ffffb0cec048724673330294b552352df9c",
+  "example_key_mapping": {
+    "target": "encoder.block.3.layer.0.SelfAttention.q.weight",
+    "source": "encoder.block.4.layer.0.SelfAttention.q.weight"
+  }
+}

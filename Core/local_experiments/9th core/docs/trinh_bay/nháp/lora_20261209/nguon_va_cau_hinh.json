@@ -1,0 +1,36 @@
+{
+  "run_id": "r4-teacher-cmd-20261204-001",
+  "lora": {
+    "alpha": 8,
+    "bias": "none",
+    "dropout": 0,
+    "r": 4,
+    "target_modules": [
+      "q",
+      "v"
+    ],
+    "task_type": "SEQ_2_SEQ_LM"
+  },
+  "model_dimensions": {
+    "d_model": 768,
+    "d_kv": 64,
+    "num_heads": 12,
+    "num_layers": 12,
+    "num_decoder_layers": 12
+  },
+  "adapter_modules": 72,
+  "trainable_matrices": 144,
+  "module_families": {
+    "decoder_cross": 24,
+    "encoder_self": 24,
+    "decoder_self": 24
+  },
+  "adapter_metadata_ref": "jobs/phase02/r4-teacher-cmd-20261204-001/checkpoints/step-00017948-ba08d6592be14e068a7c2cb7adbbc7c1/adapter_config.state",
+  "adapter_metadata_sha256": "c02f1273a95e16cf079f4983fbe551f183880c9e377ed3a2dcfb00cb88eccfd0",
+  "source_loader": "src/core9/phase02/local_model.py:143-156",
+  "no_optimality_claim": true,
+  "references": [
+    "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+    "https://huggingface.co/docs/transformers/model_doc/t5"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "execution_enabled": false,
+  "model": {
+    "id": "VietAI/envit5-translation",
+    "revision": null,
+    "tokenizer_revision": null,
+    "adapter_count": 1,
+    "artifact_manifest_ref": null,
+    "artifact_manifest_sha256": null
+  },
+  "lora": {
+    "task_type": "SEQ_2_SEQ_LM",
+    "target_modules": [
+      "q",
+      "v"
+    ],
+    "r": 4,
+    "alpha": 8,
+    "dropout": 0,
+    "bias": "none"
+  },
+  "dataset": {
+    "manifest_ref": "exports/phase01/manual-v1/manifest.json",
+    "manifest_sha256": "23597c38cfb3eb3db172a0ef97fcdc05f57302aa04cb945dd849eb277b2c020c",
+    "manifest_file_sha256": "12574114ce3e7653062230fe7953fb8f6a2739b3e6fb78628749811ae415bbee",
+    "hash_kind": "phase01-canonical-payload",
+    "verification_ref": "artifacts/phase02/dataset_ver_1/handoff.json",
+    "verification_sha256": "f8eca40c9d520d8b72258519564d022ab61be986f9c3469865d3f3e1d573d07a"
+  },
+  "training": {
+    "max_epochs": 1,
+    "micro_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "optimizer": "adamw",
+    "weight_decay": 0.0,
+    "adam_betas": [0.9, 0.999],
+    "adam_epsilon": 1e-8,
+    "scheduler": "linear",
+    "warmup_ratio": 0,
+    "precision": "fp16",
+    "seed": 42,
+    "data_seed": 42,
+    "dataloader_workers": 0,
+    "source_max_tokens": null,
+    "target_max_tokens": null,
+    "truncation": false,
+    "label_pad_token_id": -100
+  },
+  "evaluation": {
+    "directions": [
+      "en_to_vi",
+      "vi_to_en"
+    ],
+    "primary_metric": "chrf++",
+    "chrf": {
+      "beta": 2,
+      "word_order": 2
+    },
+    "bleu": {
+      "tokenize": "none",
+      "lowercase": false,
+      "effective_order": false
+    },
+    "sacrebleu_version": null,
+    "decoding": null,
+    "cap_hit_policy": "record_and_score",
+    "review_ids_ref": null,
+    "review_ids_sha256": null,
+    "glossary_in_generation": false
+  },
+  "operations": {
+    "logging_updates": 10,
+    "checkpoint_updates": 100,
+    "save_at_epoch_end": true,
+    "pause_at_optimizer_boundary": true,
+    "stop_on_error": true,
+    "single_writer": true,
+    "atomic_checkpoint": true
+  },
+  "runtime": {
+    "versions": null,
+    "checkpoint_retention": null,
+    "disk_budget_bytes": null,
+    "device": null,
+    "gradient_checkpointing": true
+  }
+}

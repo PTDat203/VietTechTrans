@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="32" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#53718D">9TH CORE  /  PHASE 2  /  FINE-TUNE BẰNG LORA</text>
+<text x="34" y="66" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#203348">LoRA được gắn ở đâu?</text>
+<text x="34" y="89.5" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#203348">Cấu hình đã dùng: q/v ở encoder và decoder của EnViT5, chưa chứng minh tối ưu.</text>
+<rect x="34" y="119" width="9" height="9" rx="2" fill="#E7F5EE" stroke="#247653" stroke-width=".9"/>
+<text x="50" y="124" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#203348">Có LoRA: chỉ A/B được học</text>
+<rect x="295" y="119" width="9" height="9" rx="2" fill="#F1F4F7" stroke="#63758A" stroke-width=".9"/>
+<text x="311" y="124" font-family="Arial, sans-serif" font-size="9" font-weight="normal" fill="#203348">Không có LoRA: W giữ cố định</text>
+<text x="34" y="159" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#203348">1. Một cụm tự chú ý (self-attention)</text>
+<rect x="34" y="233" width="86" height="60" rx="8" fill="#EAF1FC" stroke="#37679F" stroke-width=".9"/>
+<text x="46" y="251.5" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#37679F">Dữ liệu</text>
+<text x="46" y="271.2" font-family="Arial, sans-serif" font-size="9.2" font-weight="normal" fill="#203348">đầu vào</text>
+<rect x="176" y="183" width="90" height="40" rx="8" fill="#E7F5EE" stroke="#247653" stroke-width=".9"/>
+<text x="187" y="205.5" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#247653">q + LoRA</text>
+<rect x="176" y="243" width="90" height="40" rx="8" fill="#F1F4F7" stroke="#63758A" stroke-width=".9"/>
+<text x="187" y="265.5" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#63758A">k</text>
+<rect x="176" y="303" width="90" height="40" rx="8" fill="#E7F5EE" stroke="#247653" stroke-width=".9"/>
+<text x="187" y="325.5" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#247653">v + LoRA</text>
+<rect x="322" y="226" width="112" height="74" rx="8" fill="#EAF1FC" stroke="#37679F" stroke-width=".9"/>
+<text x="334" y="245.0" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#37679F">Chú ý</text>
+<text x="334" y="264.3" font-family="Arial, sans-serif" font-size="9.3" font-weight="normal" fill="#203348">trộn thông tin</text>
+<text x="334" y="276.762" font-family="Arial, sans-serif" font-size="9.3" font-weight="normal" fill="#203348">từ q, k, v</text>
+<rect x="456" y="238" width="42" height="50" rx="8" fill="#F1F4F7" stroke="#63758A" stroke-width=".9"/>
+<text x="472" y="266" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#203348">o</text>
+<path d="M120,263 L145,263" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M145,263 L145,203 L176,203 M170.0,200.0 L176,203 L170.0,206.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M145,263 L176,263 M170.0,260.0 L176,263 L170.0,266.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M145,263 L145,323 L176,323 M170.0,320.0 L176,323 L170.0,326.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M266,203 L295,203 L295,243 L322,243 M316.0,240.0 L322,243 L316.0,246.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M266,263 L322,263 M316.0,260.0 L322,263 L316.0,266.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M266,323 L295,323 L295,283 L322,283 M316.0,280.0 L322,283 L316.0,286.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M434,263 L456,263 M450.0,260.0 L456,263 L450.0,266.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<path d="M498,263 L549,263 M543.0,260.0 L549,263 L543.0,266.0" fill="none" stroke="#6D8197" stroke-width="1.25"/>
+<text x="534" y="286" font-family="Arial, sans-serif" font-size="10" font-weight="normal" fill="#203348">ra</text>
+<text x="34" y="367.5" font-family="Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#203348">q/k/v/o là các phép chiếu: tạo truy vấn / khóa / giá trị / đầu ra.</text>
+<text x="34" y="380.23" font-family="Arial, sans-serif" font-size="9.5" font-weight="normal" fill="#203348">Màu xanh: thêm A/B vào Wq hoặc Wv; W gốc vẫn giữ cố định khi train.</text>
+<text x="34" y="420" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#203348">2. Gắn q/v ở cả ba cụm attention của T5</text>
+<rect x="34" y="438" width="527.2755905511812" height="62" rx="8" fill="#EAF1FC" stroke="#37679F" stroke-width=".9"/>
+<text x="46" y="457" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#203348">Encoder (mã hóa) · 12 block</text>
+<text x="46" y="479" font-family="Arial, sans-serif" font-size="10" font-weight="normal" fill="#203348">Tự chú ý (self-attention)</text>
+<text x="236" y="457.1" font-family="Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#203348">q/k/v: biểu diễn encoder</text>
+<text x="236" y="480" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#247653">2 vị trí LoRA mỗi block</text>
+<rect x="34" y="508" width="527.2755905511812" height="62" rx="8" fill="#EAF1FC" stroke="#37679F" stroke-width=".9"/>
+<text x="46" y="527" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#203348">Decoder (giải mã) · 12 block</text>
+<text x="46" y="549" font-family="Arial, sans-serif" font-size="10" font-weight="normal" fill="#203348">Tự chú ý (self-attention)</text>
+<text x="236" y="527.1" font-family="Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#203348">q/k/v: biểu diễn decoder</text>
+<text x="236" y="550" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#247653">2 vị trí LoRA mỗi block</text>
+<rect x="34" y="578" width="527.2755905511812" height="62" rx="8" fill="#EAF1FC" stroke="#37679F" stroke-width=".9"/>
+<text x="46" y="597" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#203348">Decoder (giải mã) · 12 block</text>
+<text x="46" y="619" font-family="Arial, sans-serif" font-size="10" font-weight="normal" fill="#203348">Chú ý chéo (cross-attention)</text>
+<text x="236" y="597.1" font-family="Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#203348">q: decoder; k/v: đầu ra encoder</text>
+<text x="236" y="620" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#247653">2 vị trí LoRA mỗi block</text>
+<text x="34" y="662.4" font-family="Arial, sans-serif" font-size="9.4" font-weight="normal" fill="#203348">FFN (mạng truyền thẳng), embedding và lm_head: không gắn LoRA.</text>
+<rect x="34" y="679" width="527.2755905511812" height="88" rx="8" fill="#FFF3DA" stroke="#A46A16" stroke-width=".9"/>
+<text x="46" y="698.0" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#A46A16">Đã chọn không có nghĩa đã chứng minh tối ưu</text>
+<text x="46" y="718.1" font-family="Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#203348">Đã chọn: q/v, r=4, alpha=8 trên 72 vị trí (144 ma trận A/B).</text>
+<text x="46" y="731.634" font-family="Arial, sans-serif" font-size="10.1" font-weight="normal" fill="#203348">Chưa có so sánh thực nghiệm để kết luận q/v tốt nhất so với k/o hoặc các lựa chọn khác.</text>
+<text x="34" y="794.5" font-family="Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#203348">Nguồn kỹ thuật, cấu hình và phạm vi xác nhận: xem README trong bộ LoRA.</text>
+<text x="34" y="813" font-family="Arial, sans-serif" font-size="8" font-weight="normal" fill="#203348">09/12/2026  |  Bản giải thích; không tạo thực nghiệm model mới.</text>
+<text x="531" y="813" font-family="Arial, sans-serif" font-size="8" font-weight="normal" fill="#203348">2 / 2</text>
+</svg>

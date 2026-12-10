@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="31" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#53718D">9TH CORE  /  PHASE 3  /  NOTEBOOK BỘ 09</text>
+<text x="34" y="60" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#203348">Teacher 12/12 → A10/10</text>
+<text x="34" y="80" font-family="Arial,sans-serif" font-size="10" font-weight="normal" fill="#203348">Giảm block, chép trọng số; không train lại hoặc sinh nhãn teacher</text>
+<rect x="34" y="94" width="8" height="8" rx="2.6666666666666665" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="48" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Đầu vào / xử lý</text>
+<rect x="225" y="94" width="8" height="8" rx="2.6666666666666665" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="239" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Kiểm / giới hạn</text>
+<rect x="410" y="94" width="8" height="8" rx="2.6666666666666665" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="424" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Kết quả đã có</text>
+<rect x="34" y="112" width="527.2755905511812" height="68" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="131" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">01. Mục tiêu và kết quả tổng quan</text>
+<text x="45" y="148.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Giảm số block để tạo A nhỏ hơn, chấp nhận đánh đổi chất lượng.</text>
+<text x="45" y="160.16" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Tham số duy nhất: 275.102.976 → 242.065.152.</text>
+<text x="45" y="172.11999999999998" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Weights: 625.737.120 → 547.073.016 byte; không suy cùng tỷ lệ RAM/VRAM.</text>
+<path d="M297.6377952755906,180 L297.6377952755906,184" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,180.0 L297.6377952755906,184" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,180.0 L297.6377952755906,184" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="188" width="527.2755905511812" height="68" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="207" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">02. Nhận đúng teacher ORIGINAL và đầu vào</text>
+<text x="45" y="224.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Teacher đã fine-tune LoRA rồi merge ở Phase 2; 12 encoder / 12 decoder.</text>
+<text x="45" y="236.16" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Kiểm handoff schema3/source-v2, refs/hash, tokenizer/config và protocol.</text>
+<text x="45" y="248.11999999999998" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Giữ validation/test đã khóa; test đã được mở ở Phase 2.</text>
+<path d="M297.6377952755906,256 L297.6377952755906,260" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,256.0 L297.6377952755906,260" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,256.0 L297.6377952755906,260" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="264" width="527.2755905511812" height="151" rx="7" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="45" y="283" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#A46A16">03. Tạo A10/10 và kiểm phép chép đã lưu</text>
+<text x="45" y="300.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Bỏ block nguồn 3 và 8 (đếm từ 0); encoder/decoder dùng cùng mapping:</text>
+<text x="45" y="339.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="bold" fill="#203348">Teacher:</text>
+<text x="45" y="371.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="bold" fill="#203348">A10/10:</text>
+<rect x="135" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="143" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">0</text>
+<path d="M149,343 L149,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M147.0,351.0 L149,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M151.0,351.0 L149,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="135" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="143" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">0</text>
+<rect x="173" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="181" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">1</text>
+<path d="M187,343 L187,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M185.0,351.0 L187,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M189.0,351.0 L187,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="173" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="181" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">1</text>
+<rect x="211" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="219" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">2</text>
+<path d="M225,343 L225,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M223.0,351.0 L225,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M227.0,351.0 L225,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="211" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="219" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">2</text>
+<rect x="249" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="257" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">4</text>
+<path d="M263,343 L263,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M261.0,351.0 L263,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M265.0,351.0 L263,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="249" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="257" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">3</text>
+<rect x="287" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="295" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">5</text>
+<path d="M301,343 L301,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.0,351.0 L301,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M303.0,351.0 L301,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="287" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="295" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">4</text>
+<rect x="325" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="333" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">6</text>
+<path d="M339,343 L339,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M337.0,351.0 L339,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M341.0,351.0 L339,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="325" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="333" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">5</text>
+<rect x="363" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="371" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">7</text>
+<path d="M377,343 L377,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M375.0,351.0 L377,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M379.0,351.0 L377,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="363" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="371" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">6</text>
+<rect x="401" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="409" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">9</text>
+<path d="M415,343 L415,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M413.0,351.0 L415,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M417.0,351.0 L415,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="401" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="409" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">7</text>
+<rect x="439" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="447" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">10</text>
+<path d="M453,343 L453,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M451.0,351.0 L453,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M455.0,351.0 L453,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="439" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="447" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">8</text>
+<rect x="477" y="327" width="28" height="15" rx="5.0" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="485" y="337.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">11</text>
+<path d="M491,343 L491,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M489.0,351.0 L491,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M493.0,351.0 L491,355" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="477" y="359" width="28" height="15" rx="5.0" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="485" y="369.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#203348">9</text>
+<text x="45" y="391.8" font-family="Arial,sans-serif" font-size="8.8" font-weight="normal" fill="#203348">Chép nguyên tensor, giữ shape và F16/F32; không cộng hoặc lấy trung bình.</text>
+<text x="45" y="403.24" font-family="Arial,sans-serif" font-size="8.8" font-weight="normal" fill="#203348">Teacher block 4 → A block 3; giữ tokenizer, shared embedding và lm_head riêng.</text>
+<path d="M297.6377952755906,415 L297.6377952755906,423" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,419.0 L297.6377952755906,423" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,419.0 L297.6377952755906,423" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="427" width="527.2755905511812" height="88" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="446" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">04. Validation: teacher so A10/10</text>
+<text x="45" y="463.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Toàn tập, chrF++ / BLEU: teacher ORIGINAL → A.</text>
+<text x="45" y="475.15999999999997" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">EN→VI: 58.21 / 34.25 → 57.02 / 32.99.</text>
+<text x="45" y="487.12" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">VI→EN: 60.76 / 29.87 → 57.17 / 25.28.</text>
+<text x="45" y="499.08" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">8.000 output/model; A có 7 cap-hit; Δ = A − teacher; bốn ví dụ dịch.</text>
+<path d="M297.6377952755906,515 L297.6377952755906,523" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,519.0 L297.6377952755906,523" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,519.0 L297.6377952755906,523" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="527" width="527.2755905511812" height="100" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="546" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">05. Tài nguyên và ví dụ tra glossary</text>
+<text x="45" y="563.0" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Median/P95: 0,341/1,615 → 0,305/1,352 giây trên máy/protocol đã ghi.</text>
+<text x="45" y="574.7" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Cùng 60 ID × 3 lượt; không suy tốc độ CPU/UI hoặc thiết bị khác.</text>
+<text x="45" y="586.4" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Glossary v50/r02: 3.105 mục, 50/240 batch; chưa duyệt hết nghĩa.</text>
+<text x="45" y="598.1" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Tra câu B nguyên văn, không sửa B; bốn ví dụ và lỗi phân nghĩa còn giữ.</text>
+<text x="45" y="609.8" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Review 60 mẫu: 40 acceptable/20 problem; chủ dự án chọn A rồi freeze.</text>
+<path d="M297.6377952755906,627 L297.6377952755906,635" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,631.0 L297.6377952755906,635" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,631.0 L297.6377952755906,635" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="639" width="527.2755905511812" height="90" rx="7" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="45" y="658" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#247653">06. Test A đã khóa và bàn giao local</text>
+<text x="45" y="674.9" font-family="Arial,sans-serif" font-size="8.9" font-weight="normal" fill="#203348">EN→VI: 58.33 / 33.91 → 56.54 / 32.15.</text>
+<text x="45" y="686.47" font-family="Arial,sans-serif" font-size="8.9" font-weight="normal" fill="#203348">VI→EN: 60.91 / 29.38 → 57.16 / 25.23.</text>
+<text x="45" y="698.04" font-family="Arial,sans-serif" font-size="8.9" font-weight="normal" fill="#203348">Đủ 8.000 output; A có 13 cap-hit/thiếu EOS; không dùng test chọn lại.</text>
+<text x="45" y="709.61" font-family="Arial,sans-serif" font-size="8.9" font-weight="normal" fill="#203348">Nhận model/tokenizer, glossary, freeze/test, quyết định và refs/hash.</text>
+<text x="45" y="721.18" font-family="Arial,sans-serif" font-size="8.9" font-weight="normal" fill="#203348">phase04-handoff.json: portable=false; chưa xác nhận app nhận/Phase 4.</text>
+<rect x="34" y="741" width="527.2755905511812" height="55" rx="7" fill="#F3F5F8" stroke="#64778C" stroke-width=".8"/>
+<text x="45" y="757" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#64778C">Giới hạn cần giữ</text>
+<text x="45" y="773.8" font-family="Arial,sans-serif" font-size="8.8" font-weight="normal" fill="#203348">Mapping là cấu hình đã chọn, chưa chứng minh tối ưu; chép đúng không bảo đảm chất lượng. Phần đọc test chưa đối chiếu</text>
+<text x="45" y="785.24" font-family="Arial,sans-serif" font-size="8.8" font-weight="normal" fill="#203348">reference với corpus gốc. B/C/D và huấn luyện phục hồi chưa kích hoạt.</text>
+<text x="34" y="817" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">Nguồn: report/manifest đã lưu; xem README và COMPLETION của phase.</text>
+<text x="34" y="831" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">09/12/2026  |  A4 dọc  |  Một sơ đồ, sáu mốc; không chạy lại model hoặc dữ liệu.</text>
+</svg>

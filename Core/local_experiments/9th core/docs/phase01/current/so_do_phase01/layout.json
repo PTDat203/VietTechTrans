@@ -1,0 +1,741 @@
+{
+  "text": [
+    {
+      "text": "9TH CORE  /  PHASE 1  /  ĐỒNG BỘ NOTEBOOK BỘ 09",
+      "x": 34,
+      "top": 22,
+      "width": 235.03710937500003,
+      "height": 9
+    },
+    {
+      "text": "Dữ liệu và bộ thuật ngữ",
+      "x": 34,
+      "top": 39,
+      "width": 236.91650390625003,
+      "height": 21
+    },
+    {
+      "text": "Một sơ đồ đầy đủ: sáu mốc, 10 bước làm sạch và hai nhánh đầu ra.",
+      "x": 34,
+      "top": 70,
+      "width": 301.083984375,
+      "height": 10
+    },
+    {
+      "text": "Đầu vào / xử lý",
+      "x": 48,
+      "top": 90,
+      "width": 58.529589843749996,
+      "height": 8.7
+    },
+    {
+      "text": "Đã bàn giao",
+      "x": 239,
+      "top": 90,
+      "width": 46.919677734375,
+      "height": 8.7
+    },
+    {
+      "text": "Còn hoàn thiện",
+      "x": 424,
+      "top": 90,
+      "width": 59.0138671875,
+      "height": 8.7
+    },
+    {
+      "text": "01. Khóa validation và test từ nguồn thật",
+      "x": 45,
+      "top": 124,
+      "width": 212.71142578125,
+      "height": 11
+    },
+    {
+      "text": "Kiểm nguồn, quyền/ghi công và không trùng; mỗi tập 4.000 cặp. Khóa danh sách mẫu trước khi sinh train, dùng chung",
+      "x": 45,
+      "top": 143.0,
+      "width": 498.46240234375,
+      "height": 9.5
+    },
+    {
+      "text": "cho hai hướng; không dùng test để chọn model.",
+      "x": 45,
+      "top": 155.35,
+      "width": 202.19970703125,
+      "height": 9.5
+    },
+    {
+      "text": "02. Tiếp nhận raw train theo ba nhóm",
+      "x": 45,
+      "top": 199,
+      "width": 194.3583984375,
+      "height": 11
+    },
+    {
+      "text": "AI sinh 72.000 cặp EN–VI trong 1.907 file. Nhóm: general, it_communication, it_technical. Giữ nguyên raw; Python kiểm",
+      "x": 45,
+      "top": 218.0,
+      "width": 504.321044921875,
+      "height": 9.5
+    },
+    {
+      "text": "file, cấu trúc, số lượng và hash.",
+      "x": 45,
+      "top": 230.35,
+      "width": 132.986083984375,
+      "height": 9.5
+    },
+    {
+      "text": "03. Làm sạch và đối soát bằng Python",
+      "x": 45,
+      "top": 273,
+      "width": 199.27294921875,
+      "height": 11
+    },
+    {
+      "text": "Đọc cột trái 1–5, rồi cột phải 6–10; không dịch lại hoặc tự gán lại nhóm.",
+      "x": 45,
+      "top": 291,
+      "width": 274.72119140625,
+      "height": 8.7
+    },
+    {
+      "text": "1. Tiếp nhận raw",
+      "x": 45,
+      "top": 309,
+      "width": 71.29814453125,
+      "height": 9.1
+    },
+    {
+      "text": "Đúng nguồn, target và binding.",
+      "x": 45,
+      "top": 321.0,
+      "width": 113.51708984375,
+      "height": 8.3
+    },
+    {
+      "text": "2. Kiểm cấu trúc và nhóm",
+      "x": 45,
+      "top": 336,
+      "width": 110.244189453125,
+      "height": 9.1
+    },
+    {
+      "text": "Đúng trường, kiểu, nhóm và số lượng.",
+      "x": 45,
+      "top": 348.0,
+      "width": 141.493115234375,
+      "height": 8.3
+    },
+    {
+      "text": "3. Thống kê trước làm sạch",
+      "x": 45,
+      "top": 363,
+      "width": 119.259765625,
+      "height": 9.1
+    },
+    {
+      "text": "Ghi tín hiệu; chưa tự coi là cặp loại.",
+      "x": 45,
+      "top": 375.0,
+      "width": 131.069482421875,
+      "height": 8.3
+    },
+    {
+      "text": "4. Loại lỗi cơ học rõ ràng",
+      "x": 45,
+      "top": 390,
+      "width": 108.60903320312501,
+      "height": 9.1
+    },
+    {
+      "text": "Rỗng, control lỗi, literal không an toàn.",
+      "x": 45,
+      "top": 402.0,
+      "width": 141.647119140625,
+      "height": 8.3
+    },
+    {
+      "text": "5. Chuẩn hóa và giữ kỹ thuật",
+      "x": 45,
+      "top": 417,
+      "width": 124.40517578125001,
+      "height": 9.1
+    },
+    {
+      "text": "NFC ngoài code/lệnh/path/placeholder.",
+      "x": 45,
+      "top": 429.0,
+      "width": 143.96123046875,
+      "height": 8.3
+    },
+    {
+      "text": "6. Loại cặp trùng tập đánh giá",
+      "x": 310,
+      "top": 309,
+      "width": 128.92851562500002,
+      "height": 9.1
+    },
+    {
+      "text": "So cả EN và VI với tập đã khóa.",
+      "x": 310,
+      "top": 321.0,
+      "width": 118.015625,
+      "height": 8.3
+    },
+    {
+      "text": "7. Loại cặp trùng train",
+      "x": 310,
+      "top": 336,
+      "width": 95.05678710937501,
+      "height": 9.1
+    },
+    {
+      "text": "Trong batch và train đã nhận.",
+      "x": 310,
+      "top": 348.0,
+      "width": 108.430908203125,
+      "height": 8.3
+    },
+    {
+      "text": "8. Loại URL/email trơ",
+      "x": 310,
+      "top": 363,
+      "width": 91.422119140625,
+      "height": 9.1
+    },
+    {
+      "text": "Chỉ khi cả hai vế là địa chỉ trơ.",
+      "x": 310,
+      "top": 375.0,
+      "width": 111.08544921875,
+      "height": 8.3
+    },
+    {
+      "text": "9. Ghi clean và số lượng",
+      "x": 310,
+      "top": 390,
+      "width": 106.111865234375,
+      "height": 9.1
+    },
+    {
+      "text": "Ghi nhất quán; replay không cộng lại.",
+      "x": 310,
+      "top": 402.0,
+      "width": 137.505224609375,
+      "height": 8.3
+    },
+    {
+      "text": "10. Thống kê sau và đối soát",
+      "x": 310,
+      "top": 417,
+      "width": 123.89418945312501,
+      "height": 9.1
+    },
+    {
+      "text": "Khớp số vào, loại, giữ theo nhóm.",
+      "x": 310,
+      "top": 429.0,
+      "width": 124.966064453125,
+      "height": 8.3
+    },
+    {
+      "text": "04. Chốt train theo số thực tế",
+      "x": 45,
+      "top": 470,
+      "width": 152.81298828125,
+      "height": 11
+    },
+    {
+      "text": "72.000 raw → 71.791 clean; loại 209 cặp trùng train. Chỉ chốt khi dữ liệu không rỗng, không pending/stop và kiểm toàn",
+      "x": 45,
+      "top": 489.0,
+      "width": 489.10371093750007,
+      "height": 9.3
+    },
+    {
+      "text": "vẹn đạt.",
+      "x": 45,
+      "top": 501.09,
+      "width": 33.090380859375,
+      "height": 9.3
+    },
+    {
+      "text": "05. Xuất và kiểm ba tập",
+      "x": 45,
+      "top": 545,
+      "width": 121.0537109375,
+      "height": 11
+    },
+    {
+      "text": "Train: 71.791 cặp từ clean đã chốt.",
+      "x": 45,
+      "top": 568.0,
+      "width": 141.161083984375,
+      "height": 9.1
+    },
+    {
+      "text": "Validation: 4.000 cặp từ lock.",
+      "x": 45,
+      "top": 579.83,
+      "width": 117.38466796875001,
+      "height": 9.1
+    },
+    {
+      "text": "Test: 4.000 cặp từ lock.",
+      "x": 45,
+      "top": 591.66,
+      "width": 95.11455078125,
+      "height": 9.1
+    },
+    {
+      "text": "",
+      "x": 45,
+      "top": 603.49,
+      "width": 0.0,
+      "height": 9.1
+    },
+    {
+      "text": "Giữ đúng mẫu đã khóa, không chia lại.",
+      "x": 45,
+      "top": 615.32,
+      "width": 156.339599609375,
+      "height": 9.1
+    },
+    {
+      "text": "Kiểm file/hash, số cặp và nguồn;",
+      "x": 45,
+      "top": 627.15,
+      "width": 131.5234375,
+      "height": 9.1
+    },
+    {
+      "text": "ID/cặp chuẩn hóa không trùng.",
+      "x": 45,
+      "top": 638.98,
+      "width": 124.45405273437501,
+      "height": 9.1
+    },
+    {
+      "text": "",
+      "x": 45,
+      "top": 650.81,
+      "width": 0.0,
+      "height": 9.1
+    },
+    {
+      "text": "Bàn giao dataset cho Phase 2.",
+      "x": 45,
+      "top": 662.64,
+      "width": 123.951953125,
+      "height": 9.1
+    },
+    {
+      "text": "06. Xây glossary IT riêng",
+      "x": 318.6377952755906,
+      "top": 545,
+      "width": 129.0029296875,
+      "height": 11
+    },
+    {
+      "text": "47.978 cặp clean IT → 240 batch.",
+      "x": 318.6377952755906,
+      "top": 568.0,
+      "width": 136.5888671875,
+      "height": 9.1
+    },
+    {
+      "text": "AI hỗ trợ tìm/định nghĩa EN–VI.",
+      "x": 318.6377952755906,
+      "top": 579.83,
+      "width": 126.85791015625,
+      "height": 9.1
+    },
+    {
+      "text": "Python kiểm cấu trúc, gộp trùng.",
+      "x": 318.6377952755906,
+      "top": 591.66,
+      "width": 131.0080078125,
+      "height": 9.1
+    },
+    {
+      "text": "Bản sửa r02 giữ riêng lịch sử.",
+      "x": 318.6377952755906,
+      "top": 603.49,
+      "width": 120.45058593750001,
+      "height": 9.1
+    },
+    {
+      "text": "",
+      "x": 318.6377952755906,
+      "top": 615.32,
+      "width": 0.0,
+      "height": 9.1
+    },
+    {
+      "text": "v50/r02: 3.105 mục, 50/240 batch.",
+      "x": 318.6377952755906,
+      "top": 627.15,
+      "width": 138.10849609375,
+      "height": 9.1
+    },
+    {
+      "text": "Còn 190 batch; chưa duyệt hết nghĩa.",
+      "x": 318.6377952755906,
+      "top": 638.98,
+      "width": 152.81157226562502,
+      "height": 9.1
+    },
+    {
+      "text": "",
+      "x": 318.6377952755906,
+      "top": 650.81,
+      "width": 0.0,
+      "height": 9.1
+    },
+    {
+      "text": "Chỉ tra trên câu B sau dịch;",
+      "x": 318.6377952755906,
+      "top": 662.64,
+      "width": 109.75986328125,
+      "height": 9.1
+    },
+    {
+      "text": "không đưa vào train hoặc sửa B.",
+      "x": 318.6377952755906,
+      "top": 674.47,
+      "width": 132.585400390625,
+      "height": 9.1
+    },
+    {
+      "text": "Đọc đúng trạng thái và giới hạn",
+      "x": 45,
+      "top": 737,
+      "width": 165.494140625,
+      "height": 11
+    },
+    {
+      "text": "Dataset đã bàn giao; glossary chưa hoàn tất và không chặn train teacher. Kiểm cơ học không thay duyệt nghĩa/bản dịch/nhóm",
+      "x": 45,
+      "top": 756.0,
+      "width": 503.74511718750006,
+      "height": 9
+    },
+    {
+      "text": "toàn bộ. Phase 3 đã có matcher; UI/API/Phase 4 chưa triển khai. Mỗi cặp dữ liệu dùng cho hai hướng dịch.",
+      "x": 45,
+      "top": 767.7,
+      "width": 427.72412109375006,
+      "height": 9
+    },
+    {
+      "text": "Nguồn: WORKFLOW, STATUS, GLOSSARY; notebook ban_doc_20261209/phase01.",
+      "x": 34,
+      "top": 803,
+      "width": 305.9453125,
+      "height": 8
+    },
+    {
+      "text": "09/12/2026  |  A4 dọc  |  Sơ đồ giải thích kết quả đã có, không chạy lại dữ liệu.",
+      "x": 34,
+      "top": 817,
+      "width": 277.6015625,
+      "height": 8
+    }
+  ],
+  "segments": [
+    [
+      [
+        297.6377952755906,
+        178
+      ],
+      [
+        297.6377952755906,
+        187
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        183.0
+      ],
+      [
+        297.6377952755906,
+        187
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        183.0
+      ],
+      [
+        297.6377952755906,
+        187
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        251
+      ],
+      [
+        297.6377952755906,
+        260
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        256.0
+      ],
+      [
+        297.6377952755906,
+        260
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        256.0
+      ],
+      [
+        297.6377952755906,
+        260
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        449
+      ],
+      [
+        297.6377952755906,
+        458
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        454.0
+      ],
+      [
+        297.6377952755906,
+        458
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        454.0
+      ],
+      [
+        297.6377952755906,
+        458
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        519
+      ],
+      [
+        297.6377952755906,
+        528
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        528
+      ],
+      [
+        160.8188976377953,
+        528
+      ]
+    ],
+    [
+      [
+        160.8188976377953,
+        528
+      ],
+      [
+        160.8188976377953,
+        532
+      ]
+    ],
+    [
+      [
+        158.8188976377953,
+        528.0
+      ],
+      [
+        160.8188976377953,
+        532
+      ]
+    ],
+    [
+      [
+        162.8188976377953,
+        528.0
+      ],
+      [
+        160.8188976377953,
+        532
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        528
+      ],
+      [
+        434.45669291338584,
+        528
+      ]
+    ],
+    [
+      [
+        434.45669291338584,
+        528
+      ],
+      [
+        434.45669291338584,
+        532
+      ]
+    ],
+    [
+      [
+        432.45669291338584,
+        528.0
+      ],
+      [
+        434.45669291338584,
+        532
+      ]
+    ],
+    [
+      [
+        436.45669291338584,
+        528.0
+      ],
+      [
+        434.45669291338584,
+        532
+      ]
+    ]
+  ],
+  "boxes": [
+    {
+      "x": 34,
+      "top": 94,
+      "width": 8,
+      "height": 8,
+      "role": "main"
+    },
+    {
+      "x": 225,
+      "top": 94,
+      "width": 8,
+      "height": 8,
+      "role": "done"
+    },
+    {
+      "x": 410,
+      "top": 94,
+      "width": 8,
+      "height": 8,
+      "role": "partial"
+    },
+    {
+      "x": 34,
+      "top": 116,
+      "width": 527.2755905511812,
+      "height": 62,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 191,
+      "width": 527.2755905511812,
+      "height": 60,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 264,
+      "width": 527.2755905511812,
+      "height": 185,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 462,
+      "width": 527.2755905511812,
+      "height": 57,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 536,
+      "width": 253.63779527559058,
+      "height": 177,
+      "role": "done"
+    },
+    {
+      "x": 307.6377952755906,
+      "top": 536,
+      "width": 253.63779527559058,
+      "height": 177,
+      "role": "partial"
+    },
+    {
+      "x": 34,
+      "top": 729,
+      "width": 527.2755905511812,
+      "height": 68,
+      "role": "note"
+    }
+  ],
+  "steps": [
+    [
+      "1. Tiếp nhận raw",
+      "Đúng nguồn, target và binding."
+    ],
+    [
+      "2. Kiểm cấu trúc và nhóm",
+      "Đúng trường, kiểu, nhóm và số lượng."
+    ],
+    [
+      "3. Thống kê trước làm sạch",
+      "Ghi tín hiệu; chưa tự coi là cặp loại."
+    ],
+    [
+      "4. Loại lỗi cơ học rõ ràng",
+      "Rỗng, control lỗi, literal không an toàn."
+    ],
+    [
+      "5. Chuẩn hóa và giữ kỹ thuật",
+      "NFC ngoài code/lệnh/path/placeholder."
+    ],
+    [
+      "6. Loại cặp trùng tập đánh giá",
+      "So cả EN và VI với tập đã khóa."
+    ],
+    [
+      "7. Loại cặp trùng train",
+      "Trong batch và train đã nhận."
+    ],
+    [
+      "8. Loại URL/email trơ",
+      "Chỉ khi cả hai vế là địa chỉ trơ."
+    ],
+    [
+      "9. Ghi clean và số lượng",
+      "Ghi nhất quán; replay không cộng lại."
+    ],
+    [
+      "10. Thống kê sau và đối soát",
+      "Khớp số vào, loại, giữ theo nhóm."
+    ]
+  ]
+}

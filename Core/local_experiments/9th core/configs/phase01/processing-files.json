@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "run_ref": "data/train/processed/official/manual-v1",
+  "finalized_ref": "data/train/finalized/manual-v1.json",
+  "export_ref": "exports/phase01/manual-v1",
+  "max_files": 4000,
+  "raw_byte_limit": 262144
+}

@@ -1,0 +1,36 @@
+{
+  "copy_date": "2026-12-09",
+  "method": "byte-identical copy; outputs and metadata retained",
+  "files": [
+    {
+      "source": "notebooks/ban_doc_20261208/phase01/01_khoa_validation_test.ipynb",
+      "target": "notebooks/ban_doc_20261209/phase01/01_khoa_validation_test.ipynb",
+      "sha256": "31001748bf974e811727bd5b221aa14cad7e0bf9c1237e40fc0130737cfc8f85"
+    },
+    {
+      "source": "notebooks/ban_doc_20261208/phase01/02_tiep_nhan_raw.ipynb",
+      "target": "notebooks/ban_doc_20261209/phase01/02_tiep_nhan_raw.ipynb",
+      "sha256": "72dbfcc1362025318ea6f8ba4cb56496de99f28c0f8a094e2e71aa6d53a1631c"
+    },
+    {
+      "source": "notebooks/ban_doc_20261208/phase01/03_lam_sach_va_audit.ipynb",
+      "target": "notebooks/ban_doc_20261209/phase01/03_lam_sach_va_audit.ipynb",
+      "sha256": "194953c2d8f32bf5a3aad0b30bcb078e4ba480a11e696b816bcb773341e1fb73"
+    },
+    {
+      "source": "notebooks/ban_doc_20261208/phase01/04_chot_train.ipynb",
+      "target": "notebooks/ban_doc_20261209/phase01/04_chot_train.ipynb",
+      "sha256": "47394baf14c64fc53c8d388ff2d3122fa17cb6af6f0eee5fab5f0e58f2a3238b"
+    },
+    {
+      "source": "notebooks/ban_doc_20261208/phase01/05_xuat_va_kiem_split.ipynb",
+      "target": "notebooks/ban_doc_20261209/phase01/05_xuat_va_kiem_split.ipynb",
+      "sha256": "cc6988da8b36f79c28ffb21b993b07d43f1cf0cb6e3fe1c2e85e06feda5a6197"
+    },
+    {
+      "source": "notebooks/ban_doc_20261208/phase01/06_glossary.ipynb",
+      "target": "notebooks/ban_doc_20261209/phase01/06_glossary.ipynb",
+      "sha256": "ac76d2333e483a039738203cc33a8d05b125cdfb4c2cbb4671cc20570b40e246"
+    }
+  ]
+}

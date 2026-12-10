@@ -1,0 +1,61 @@
+{
+  "phase": "02",
+  "title": "Fine-tune EnViT5 bằng LoRA",
+  "subtitle": "Model gốc → học LoRA → merge ORIGINAL → đánh giá → bàn giao",
+  "cards": [
+    {
+      "top": 112,
+      "height": 68,
+      "title": "01. Chuẩn bị dữ liệu, model gốc và baseline",
+      "body": "Nhận đúng dataset/hash Phase 1: 71.791 train, 4.000 validation, 4.000 test.\nDùng EnViT5 gốc và tokenizer đã pin; lưu điểm validation trước train.\nGlossary không tham gia train hoặc sinh bản dịch.",
+      "role": "main",
+      "size": 9.2
+    },
+    {
+      "top": 188,
+      "height": 144,
+      "title": "02. Gắn, train LoRA và chọn checkpoint",
+      "body": "Giữ trọng số nền; chỉ học LoRA chung cho hai hướng dịch.\nGắn q/v ở encoder self-attention, decoder self-attention và cross-attention.\nr=4, alpha=8, dropout=0; 72 vị trí q/v với 144 ma trận A/B.\nHọc A/B; khi merge: W_gộp = W_nền + 2 × (B × A).\nLR 2e-4; 1 epoch; FP16; batch 1/tích lũy 8; gradient checkpointing.\n71.791 cặp × 2 hướng = 143.582 mẫu; 17.948/17.948 update hoàn tất.\nChọn checkpoint trên validation/review trước merge, không mặc định latest.\nCheckpoint giữ đủ trạng thái cho pause/resume; không dùng test chọn lại.",
+      "role": "main",
+      "size": 9
+    },
+    {
+      "top": 344,
+      "height": 79,
+      "title": "03. Merge LoRA vào EnViT5, kiểm snapshot",
+      "body": "Base + LoRA đã chọn → teacher ORIGINAL đầy đủ 12/12.\nSnapshot có weights/tokenizer; nạp đúng bản không cần adapter rời.\nValidation trước/sau merge khác 35/8.000 output (0,4375%), 0 cap-hit.\nBáo khác biệt, không buộc giống hệt; nhánh Merge A không được chọn.",
+      "role": "gate",
+      "size": 9
+    },
+    {
+      "top": 435,
+      "height": 88,
+      "title": "04. Validation: model gốc so teacher đã merge",
+      "body": "Toàn tập, chrF++ / BLEU: baseline → teacher ORIGINAL.\nEN→VI: 61.80 / 39.76 → 58.21 / 34.25.\nVI→EN: 62.90 / 32.39 → 60.76 / 29.87.\n8.000 output/model; xem ba nhóm và bốn ví dụ; Δ = teacher − baseline.",
+      "role": "main",
+      "size": 9.2
+    },
+    {
+      "top": 535,
+      "height": 100,
+      "title": "05. Test cuối trên model đã khóa",
+      "body": "Teacher freeze2, test freeze3/source-v2; giữ đúng refs/hash và protocol.\nSource tối đa 605 token, không cắt/bỏ input; cap sinh 391.\nEN→VI: 61.67 / 38.49 → 58.33 / 33.91.\nVI→EN: 63.10 / 31.76 → 60.91 / 29.38.\nĐủ 8.000 output/model; cap-hit model gốc 2, teacher 1; tính đủ metric.",
+      "role": "gate",
+      "size": 9
+    },
+    {
+      "top": 647,
+      "height": 74,
+      "title": "06. Bàn giao teacher ORIGINAL cho Phase 3",
+      "body": "Handoff-v2 schema3/source-v2: phase03-handoff.json.\nGiữ model/tokenizer/config, freeze/test, selection và mọi file refs/hash.\nCheckpoint phục hồi riêng; nguồn Phase 3 là ORIGINAL, không phải Merge A.",
+      "role": "done",
+      "size": 9.2
+    }
+  ],
+  "note": {
+    "top": 733,
+    "height": 65,
+    "size": 8.8,
+    "body": "Teacher giảm điểm tổng so baseline; train/merge xong không chứng minh dịch tốt hơn. q/v là cấu hình đã chọn, chưa chứng minh tối ưu. Phần đọc test chưa đối chiếu reference với corpus gốc; không dùng test để chọn lại model."
+  }
+}

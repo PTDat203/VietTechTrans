@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "a10-10-20261207-001",
+  "teacher_handoff": {
+    "ref": "jobs/phase02/r4-teacher-cmd-20261204-001/release/test-source-v2/phase03-handoff.json",
+    "sha256": "aa2421ce5a285610b651a18c95a83cc31f7712f1291516b992459ed817afb2f0"
+  },
+  "candidate": "A-10-10",
+  "mapping": {
+    "encoder": [0,1,2,4,5,6,7,9,10,11],
+    "decoder": [0,1,2,4,5,6,7,9,10,11]
+  },
+  "device": "cuda:0",
+  "benchmark": {"warmup": 1, "repeats": 3},
+  "glossary": {
+    "session_ref": "data/glossary/dataset_ver_1",
+    "binding_ref": "configs/phase01/active_glossary.json",
+    "binding_sha256": "bc30c5c14e53be9c195a342891e4393b60d47a59c6ce8e55729486be2911e31e"
+  }
+}

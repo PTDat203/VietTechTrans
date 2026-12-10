@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "route": "codex_native",
+  "source_groups": ["it_communication", "it_technical"],
+  "min_source_pairs": 2,
+  "max_phrase_tokens": 4,
+  "max_candidates_per_language": 1500,
+  "identify_batch_size": 25,
+  "define_batch_size": 20,
+  "definition_char_limit": 64,
+  "max_batches": 450,
+  "request_byte_limit": 32768,
+  "response_byte_limit": 131072
+}

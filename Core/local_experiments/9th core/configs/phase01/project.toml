@@ -1,0 +1,25 @@
+schema_version = 1
+project = "core9-phase01"
+mode = "scaffold"
+
+[actions]
+holdout = false
+ai_generation = false
+processing = false
+glossary = false
+export = false
+
+[paths]
+data = "data"
+jobs = "jobs/phase01"
+artifacts = "artifacts/phase01"
+exports = "exports/phase01"
+
+[models.project]
+model = "gpt-6.1-sol"
+effort = "high"
+
+[models.generation]
+model = "gpt-6-luna"
+effort = "low"
+route = "codex_native"

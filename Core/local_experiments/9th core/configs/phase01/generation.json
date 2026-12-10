@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "contract": "en-vi-group-v1",
+  "batch_pair_limit": 50,
+  "request_byte_limit": 16384,
+  "max_batches": 300,
+  "active_seconds_limit": 21600,
+  "pilot_batches": 3,
+  "technical_retry_budget": 0,
+  "dispatch_enabled": false
+}

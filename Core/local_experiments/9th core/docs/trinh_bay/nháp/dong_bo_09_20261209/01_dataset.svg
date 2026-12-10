@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="33.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#53718d">9TH CORE  /  QUY TRÌNH VÀ KẾT QUẢ</text>
+<text x="38" y="63.900000000000006" font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#203348">Phase 1 | Dữ liệu và glossary</text>
+<text x="38" y="85.45" font-family="Arial, sans-serif" font-weight="normal" font-size="10.5" fill="#203348">Dataset đã bàn giao; glossary tiếp tục ở nhánh riêng</text>
+<rect x="38" y="102" width="8" height="8" rx="2" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Đầu vào / xử lý</text>
+<rect x="191" y="102" width="8" height="8" rx="2" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="204" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Mốc kiểm</text>
+<rect x="309" y="102" width="8" height="8" rx="2" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="322" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Sản phẩm</text>
+<rect x="418" y="102" width="8" height="8" rx="2" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="431" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Còn chờ / giới hạn</text>
+<rect x="38" y="128" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="147.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">01. Khóa validation và test thật</text>
+<text x="51" y="164.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Mỗi tập 4.000 cặp; kiểm nguồn, quyền/credit và không trùng. Khóa trước khi sinh train.</text>
+<path d="M297.6377952755906,201 V214 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="218" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="237.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">02. Tiếp nhận raw train</text>
+<text x="51" y="254.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">72.000 cặp trong 1.907 file, theo ba nhóm. AI sinh raw; Python kiểm manifest/target/hash/count.</text>
+<path d="M297.6377952755906,291 V304 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="308" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="327.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">03. Làm sạch theo 10 bước</text>
+<text x="51" y="344.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Giữ nguyên raw, xử lý đúng file được giao. Không dịch lại, sửa câu hoặc gán lại nhóm. Chi tiết ở</text>
+<text x="51" y="358.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">trang sau.</text>
+<path d="M297.6377952755906,381 V394 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="398" width="519.2755905511812" height="72" rx="8" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="51" y="417.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#a66a12">04. Chốt tập train</text>
+<text x="51" y="434.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Không pending/stop; kiểm toàn vẹn đạt. Chốt 71.791 cặp clean, giữ accepted và raw nguồn.</text>
+<path d="M297.6377952755906,470 V480 H162.8188976377953 V496 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798"/>
+<rect x="38" y="500" width="249.63779527559058" height="116" rx="8" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="51" y="515.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#28765c">05. Xuất và kiểm ba tập</text>
+<text x="51" y="530.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">71.791 train / 4.000 validation / 4.000 test. Loại</text>
+<text x="51" y="543.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">209 cặp trùng train; giữ manifest và hash.</text>
+<path d="M297.6377952755906,470 V480 H432.45669291338584 V496 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798"/>
+<rect x="307.6377952755906" y="500" width="249.63779527559058" height="116" rx="8" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="320.6377952755906" y="515.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#28765c">06. Glossary IT riêng</text>
+<text x="320.6377952755906" y="530.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Nhánh từ clean train IT đã chốt: 47.978 cặp →</text>
+<text x="320.6377952755906" y="543.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">240 batch. AI hỗ trợ tìm/định nghĩa; Python</text>
+<text x="320.6377952755906" y="556.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">kiểm/nhập v50/r02.</text>
+<rect x="38" y="632" width="519.2755905511812" height="59" rx="8" fill="#f5f7fa" stroke="#c9d2dc" stroke-width=".8"/>
+<text x="51" y="650.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#203348">Báo riêng hai trạng thái</text>
+<text x="51" y="669.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">Dataset đã bàn giao; glossary mới 50/240 batch, 3.105 mục, complete=false, chưa duyệt nghĩa toàn bộ.</text>
+<text x="51" y="682.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">Glossary không tham gia train hoặc sửa bản dịch. Matcher/lookup đã có ở Phase 3; UI/API chưa có.</text>
+<text x="38" y="774.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#203348">Chi tiết: notebooks/ban_doc_20261209/phase01/README.md</text>
+<text x="38" y="789.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#506275">exports/phase01/manual-v1/manifest.json; active_glossary.json; package r02.</text>
+<text x="38" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#607083">Mốc nội dung 09/12/2026  |  Bản thuyết minh, không tạo thực nghiệm mới</text>
+<text x="523" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#203348">2 / 7</text>
+</svg>

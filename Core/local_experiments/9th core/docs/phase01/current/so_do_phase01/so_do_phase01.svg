@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="31" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#53718D">9TH CORE  /  PHASE 1  /  ĐỒNG BỘ NOTEBOOK BỘ 09</text>
+<text x="34" y="60" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#203348">Dữ liệu và bộ thuật ngữ</text>
+<text x="34" y="80" font-family="Arial,sans-serif" font-size="10" font-weight="normal" fill="#203348">Một sơ đồ đầy đủ: sáu mốc, 10 bước làm sạch và hai nhánh đầu ra.</text>
+<rect x="34" y="94" width="8" height="8" rx="2.6666666666666665" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="48" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Đầu vào / xử lý</text>
+<rect x="225" y="94" width="8" height="8" rx="2.6666666666666665" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="239" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Đã bàn giao</text>
+<rect x="410" y="94" width="8" height="8" rx="2.6666666666666665" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="424" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Còn hoàn thiện</text>
+<rect x="34" y="116" width="527.2755905511812" height="62" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="135" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">01. Khóa validation và test từ nguồn thật</text>
+<text x="45" y="152.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="normal" fill="#203348">Kiểm nguồn, quyền/ghi công và không trùng; mỗi tập 4.000 cặp. Khóa danh sách mẫu trước khi sinh train, dùng chung</text>
+<text x="45" y="164.85" font-family="Arial,sans-serif" font-size="9.5" font-weight="normal" fill="#203348">cho hai hướng; không dùng test để chọn model.</text>
+<path d="M297.6377952755906,178 L297.6377952755906,187" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M295.6377952755906,183.0 L297.6377952755906,187" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M299.6377952755906,183.0 L297.6377952755906,187" stroke="#73879D" stroke-width=".9" fill="none"/>
+<rect x="34" y="191" width="527.2755905511812" height="60" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="210" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">02. Tiếp nhận raw train theo ba nhóm</text>
+<text x="45" y="227.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="normal" fill="#203348">AI sinh 72.000 cặp EN–VI trong 1.907 file. Nhóm: general, it_communication, it_technical. Giữ nguyên raw; Python kiểm</text>
+<text x="45" y="239.85" font-family="Arial,sans-serif" font-size="9.5" font-weight="normal" fill="#203348">file, cấu trúc, số lượng và hash.</text>
+<path d="M297.6377952755906,251 L297.6377952755906,260" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M295.6377952755906,256.0 L297.6377952755906,260" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M299.6377952755906,256.0 L297.6377952755906,260" stroke="#73879D" stroke-width=".9" fill="none"/>
+<rect x="34" y="264" width="527.2755905511812" height="185" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="284" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">03. Làm sạch và đối soát bằng Python</text>
+<text x="45" y="299.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Đọc cột trái 1–5, rồi cột phải 6–10; không dịch lại hoặc tự gán lại nhóm.</text>
+<text x="45" y="318.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">1. Tiếp nhận raw</text>
+<text x="45" y="329.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Đúng nguồn, target và binding.</text>
+<text x="45" y="345.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">2. Kiểm cấu trúc và nhóm</text>
+<text x="45" y="356.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Đúng trường, kiểu, nhóm và số lượng.</text>
+<text x="45" y="372.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">3. Thống kê trước làm sạch</text>
+<text x="45" y="383.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Ghi tín hiệu; chưa tự coi là cặp loại.</text>
+<text x="45" y="399.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">4. Loại lỗi cơ học rõ ràng</text>
+<text x="45" y="410.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Rỗng, control lỗi, literal không an toàn.</text>
+<text x="45" y="426.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">5. Chuẩn hóa và giữ kỹ thuật</text>
+<text x="45" y="437.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">NFC ngoài code/lệnh/path/placeholder.</text>
+<text x="310" y="318.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">6. Loại cặp trùng tập đánh giá</text>
+<text x="310" y="329.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">So cả EN và VI với tập đã khóa.</text>
+<text x="310" y="345.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">7. Loại cặp trùng train</text>
+<text x="310" y="356.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Trong batch và train đã nhận.</text>
+<text x="310" y="372.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">8. Loại URL/email trơ</text>
+<text x="310" y="383.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Chỉ khi cả hai vế là địa chỉ trơ.</text>
+<text x="310" y="399.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">9. Ghi clean và số lượng</text>
+<text x="310" y="410.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Ghi nhất quán; replay không cộng lại.</text>
+<text x="310" y="426.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="bold" fill="#203348">10. Thống kê sau và đối soát</text>
+<text x="310" y="437.3" font-family="Arial,sans-serif" font-size="8.3" font-weight="normal" fill="#203348">Khớp số vào, loại, giữ theo nhóm.</text>
+<path d="M297.6377952755906,449 L297.6377952755906,458" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M295.6377952755906,454.0 L297.6377952755906,458" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M299.6377952755906,454.0 L297.6377952755906,458" stroke="#73879D" stroke-width=".9" fill="none"/>
+<rect x="34" y="462" width="527.2755905511812" height="57" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="481" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">04. Chốt train theo số thực tế</text>
+<text x="45" y="498.3" font-family="Arial,sans-serif" font-size="9.3" font-weight="normal" fill="#203348">72.000 raw → 71.791 clean; loại 209 cặp trùng train. Chỉ chốt khi dữ liệu không rỗng, không pending/stop và kiểm toàn</text>
+<text x="45" y="510.39" font-family="Arial,sans-serif" font-size="9.3" font-weight="normal" fill="#203348">vẹn đạt.</text>
+<path d="M297.6377952755906,519 L297.6377952755906,528" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M297.6377952755906,528 L160.8188976377953,528" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M160.8188976377953,528 L160.8188976377953,532" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M158.8188976377953,528.0 L160.8188976377953,532" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M162.8188976377953,528.0 L160.8188976377953,532" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M297.6377952755906,528 L434.45669291338584,528" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M434.45669291338584,528 L434.45669291338584,532" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M432.45669291338584,528.0 L434.45669291338584,532" stroke="#73879D" stroke-width=".9" fill="none"/>
+<path d="M436.45669291338584,528.0 L434.45669291338584,532" stroke="#73879D" stroke-width=".9" fill="none"/>
+<rect x="34" y="536" width="253.63779527559058" height="177" rx="7" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="45" y="556" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#247653">05. Xuất và kiểm ba tập</text>
+<text x="45" y="577.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Train: 71.791 cặp từ clean đã chốt.</text>
+<text x="45" y="588.9300000000001" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Validation: 4.000 cặp từ lock.</text>
+<text x="45" y="600.76" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Test: 4.000 cặp từ lock.</text>
+<text x="45" y="612.59" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348"></text>
+<text x="45" y="624.4200000000001" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Giữ đúng mẫu đã khóa, không chia lại.</text>
+<text x="45" y="636.25" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Kiểm file/hash, số cặp và nguồn;</text>
+<text x="45" y="648.08" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">ID/cặp chuẩn hóa không trùng.</text>
+<text x="45" y="659.91" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348"></text>
+<text x="45" y="671.74" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Bàn giao dataset cho Phase 2.</text>
+<rect x="307.6377952755906" y="536" width="253.63779527559058" height="177" rx="7" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="318.6377952755906" y="556" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#A46A16">06. Xây glossary IT riêng</text>
+<text x="318.6377952755906" y="577.1" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">47.978 cặp clean IT → 240 batch.</text>
+<text x="318.6377952755906" y="588.9300000000001" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">AI hỗ trợ tìm/định nghĩa EN–VI.</text>
+<text x="318.6377952755906" y="600.76" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Python kiểm cấu trúc, gộp trùng.</text>
+<text x="318.6377952755906" y="612.59" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Bản sửa r02 giữ riêng lịch sử.</text>
+<text x="318.6377952755906" y="624.4200000000001" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348"></text>
+<text x="318.6377952755906" y="636.25" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">v50/r02: 3.105 mục, 50/240 batch.</text>
+<text x="318.6377952755906" y="648.08" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Còn 190 batch; chưa duyệt hết nghĩa.</text>
+<text x="318.6377952755906" y="659.91" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348"></text>
+<text x="318.6377952755906" y="671.74" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">Chỉ tra trên câu B sau dịch;</text>
+<text x="318.6377952755906" y="683.57" font-family="Arial,sans-serif" font-size="9.1" font-weight="normal" fill="#203348">không đưa vào train hoặc sửa B.</text>
+<rect x="34" y="729" width="527.2755905511812" height="68" rx="7" fill="#F3F5F8" stroke="#64778C" stroke-width=".8"/>
+<text x="45" y="748" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#64778C">Đọc đúng trạng thái và giới hạn</text>
+<text x="45" y="765.0" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Dataset đã bàn giao; glossary chưa hoàn tất và không chặn train teacher. Kiểm cơ học không thay duyệt nghĩa/bản dịch/nhóm</text>
+<text x="45" y="776.7" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">toàn bộ. Phase 3 đã có matcher; UI/API/Phase 4 chưa triển khai. Mỗi cặp dữ liệu dùng cho hai hướng dịch.</text>
+<text x="34" y="811" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">Nguồn: WORKFLOW, STATUS, GLOSSARY; notebook ban_doc_20261209/phase01.</text>
+<text x="34" y="825" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">09/12/2026  |  A4 dọc  |  Sơ đồ giải thích kết quả đã có, không chạy lại dữ liệu.</text>
+</svg>

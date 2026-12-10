@@ -1,0 +1,536 @@
+{
+  "text": [
+    {
+      "text": "9TH CORE  /  PHASE 2  /  NOTEBOOK BỘ 09",
+      "x": 34,
+      "top": 22,
+      "width": 189.53613281250003,
+      "height": 9
+    },
+    {
+      "text": "Fine-tune EnViT5 bằng LoRA",
+      "x": 34,
+      "top": 39,
+      "width": 289.32421875,
+      "height": 21
+    },
+    {
+      "text": "Model gốc → học LoRA → merge ORIGINAL → đánh giá → bàn giao",
+      "x": 34,
+      "top": 70,
+      "width": 307.9296875,
+      "height": 10
+    },
+    {
+      "text": "Đầu vào / xử lý",
+      "x": 48,
+      "top": 90,
+      "width": 58.529589843749996,
+      "height": 8.7
+    },
+    {
+      "text": "Kiểm / giới hạn",
+      "x": 239,
+      "top": 90,
+      "width": 58.414892578125,
+      "height": 8.7
+    },
+    {
+      "text": "Kết quả đã có",
+      "x": 424,
+      "top": 90,
+      "width": 53.691064453124994,
+      "height": 8.7
+    },
+    {
+      "text": "01. Chuẩn bị dữ liệu, model gốc và baseline",
+      "x": 45,
+      "top": 120,
+      "width": 228.63134765625,
+      "height": 11
+    },
+    {
+      "text": "Nhận đúng dataset/hash Phase 1: 71.791 train, 4.000 validation, 4.000 test.",
+      "x": 45,
+      "top": 139.0,
+      "width": 307.9125,
+      "height": 9.2
+    },
+    {
+      "text": "Dùng EnViT5 gốc và tokenizer đã pin; lưu điểm validation trước train.",
+      "x": 45,
+      "top": 150.96,
+      "width": 282.2216796875,
+      "height": 9.2
+    },
+    {
+      "text": "Glossary không tham gia train hoặc sinh bản dịch.",
+      "x": 45,
+      "top": 162.92,
+      "width": 204.0486328125,
+      "height": 9.2
+    },
+    {
+      "text": "02. Gắn, train LoRA và chọn checkpoint",
+      "x": 45,
+      "top": 196,
+      "width": 207.818359375,
+      "height": 11
+    },
+    {
+      "text": "Giữ trọng số nền; chỉ học LoRA chung cho hai hướng dịch.",
+      "x": 45,
+      "top": 215.0,
+      "width": 235.59082031250003,
+      "height": 9
+    },
+    {
+      "text": "Gắn q/v ở encoder self-attention, decoder self-attention và cross-attention.",
+      "x": 45,
+      "top": 226.7,
+      "width": 296.56494140625006,
+      "height": 9
+    },
+    {
+      "text": "r=4, alpha=8, dropout=0; 72 vị trí q/v với 144 ma trận A/B.",
+      "x": 45,
+      "top": 238.4,
+      "width": 230.28222656250003,
+      "height": 9
+    },
+    {
+      "text": "Học A/B; khi merge: W_gộp = W_nền + 2 × (B × A).",
+      "x": 45,
+      "top": 250.1,
+      "width": 206.09472656250003,
+      "height": 9
+    },
+    {
+      "text": "LR 2e-4; 1 epoch; FP16; batch 1/tích lũy 8; gradient checkpointing.",
+      "x": 45,
+      "top": 261.8,
+      "width": 266.16357421875006,
+      "height": 9
+    },
+    {
+      "text": "71.791 cặp × 2 hướng = 143.582 mẫu; 17.948/17.948 update hoàn tất.",
+      "x": 45,
+      "top": 273.5,
+      "width": 282.15527343750006,
+      "height": 9
+    },
+    {
+      "text": "Chọn checkpoint trên validation/review trước merge, không mặc định latest.",
+      "x": 45,
+      "top": 285.2,
+      "width": 301.57470703125006,
+      "height": 9
+    },
+    {
+      "text": "Checkpoint giữ đủ trạng thái cho pause/resume; không dùng test chọn lại.",
+      "x": 45,
+      "top": 296.9,
+      "width": 294.71044921875006,
+      "height": 9
+    },
+    {
+      "text": "03. Merge LoRA vào EnViT5, kiểm snapshot",
+      "x": 45,
+      "top": 352,
+      "width": 228.615234375,
+      "height": 11
+    },
+    {
+      "text": "Base + LoRA đã chọn → teacher ORIGINAL đầy đủ 12/12.",
+      "x": 45,
+      "top": 371.0,
+      "width": 234.38671875000003,
+      "height": 9
+    },
+    {
+      "text": "Snapshot có weights/tokenizer; nạp đúng bản không cần adapter rời.",
+      "x": 45,
+      "top": 382.7,
+      "width": 275.08447265625006,
+      "height": 9
+    },
+    {
+      "text": "Validation trước/sau merge khác 35/8.000 output (0,4375%), 0 cap-hit.",
+      "x": 45,
+      "top": 394.4,
+      "width": 281.58837890625006,
+      "height": 9
+    },
+    {
+      "text": "Báo khác biệt, không buộc giống hệt; nhánh Merge A không được chọn.",
+      "x": 45,
+      "top": 406.1,
+      "width": 287.62207031250006,
+      "height": 9
+    },
+    {
+      "text": "04. Validation: model gốc so teacher đã merge",
+      "x": 45,
+      "top": 443,
+      "width": 242.68212890625,
+      "height": 11
+    },
+    {
+      "text": "Toàn tập, chrF++ / BLEU: baseline → teacher ORIGINAL.",
+      "x": 45,
+      "top": 462.0,
+      "width": 235.73203125,
+      "height": 9.2
+    },
+    {
+      "text": "EN→VI: 61.80 / 39.76 → 58.21 / 34.25.",
+      "x": 45,
+      "top": 473.96,
+      "width": 160.0791015625,
+      "height": 9.2
+    },
+    {
+      "text": "VI→EN: 62.90 / 32.39 → 60.76 / 29.87.",
+      "x": 45,
+      "top": 485.92,
+      "width": 160.0791015625,
+      "height": 9.2
+    },
+    {
+      "text": "8.000 output/model; xem ba nhóm và bốn ví dụ; Δ = teacher − baseline.",
+      "x": 45,
+      "top": 497.88,
+      "width": 292.0416015625,
+      "height": 9.2
+    },
+    {
+      "text": "05. Test cuối trên model đã khóa",
+      "x": 45,
+      "top": 543,
+      "width": 170.54296875,
+      "height": 11
+    },
+    {
+      "text": "Teacher freeze2, test freeze3/source-v2; giữ đúng refs/hash và protocol.",
+      "x": 45,
+      "top": 562.0,
+      "width": 288.67675781250006,
+      "height": 9
+    },
+    {
+      "text": "Source tối đa 605 token, không cắt/bỏ input; cap sinh 391.",
+      "x": 45,
+      "top": 573.7,
+      "width": 232.16308593750003,
+      "height": 9
+    },
+    {
+      "text": "EN→VI: 61.67 / 38.49 → 58.33 / 33.91.",
+      "x": 45,
+      "top": 585.4,
+      "width": 156.59912109375003,
+      "height": 9
+    },
+    {
+      "text": "VI→EN: 63.10 / 31.76 → 60.91 / 29.38.",
+      "x": 45,
+      "top": 597.1,
+      "width": 156.59912109375003,
+      "height": 9
+    },
+    {
+      "text": "Đủ 8.000 output/model; cap-hit model gốc 2, teacher 1; tính đủ metric.",
+      "x": 45,
+      "top": 608.8,
+      "width": 279.15820312500006,
+      "height": 9
+    },
+    {
+      "text": "06. Bàn giao teacher ORIGINAL cho Phase 3",
+      "x": 45,
+      "top": 655,
+      "width": 231.06982421875,
+      "height": 11
+    },
+    {
+      "text": "Handoff-v2 schema3/source-v2: phase03-handoff.json.",
+      "x": 45,
+      "top": 674.0,
+      "width": 223.9984375,
+      "height": 9.2
+    },
+    {
+      "text": "Giữ model/tokenizer/config, freeze/test, selection và mọi file refs/hash.",
+      "x": 45,
+      "top": 685.96,
+      "width": 286.376953125,
+      "height": 9.2
+    },
+    {
+      "text": "Checkpoint phục hồi riêng; nguồn Phase 3 là ORIGINAL, không phải Merge A.",
+      "x": 45,
+      "top": 697.92,
+      "width": 319.637109375,
+      "height": 9.2
+    },
+    {
+      "text": "Giới hạn cần giữ",
+      "x": 45,
+      "top": 739,
+      "width": 79.9169921875,
+      "height": 10
+    },
+    {
+      "text": "Teacher giảm điểm tổng so baseline; train/merge xong không chứng minh dịch tốt hơn. q/v là cấu hình đã chọn, chưa chứng",
+      "x": 45,
+      "top": 757.0,
+      "width": 485.2375,
+      "height": 8.8
+    },
+    {
+      "text": "minh tối ưu. Phần đọc test chưa đối chiếu reference với corpus gốc; không dùng test để chọn lại model.",
+      "x": 45,
+      "top": 768.44,
+      "width": 404.00937500000003,
+      "height": 8.8
+    },
+    {
+      "text": "Nguồn: report/manifest đã lưu; xem README và COMPLETION của phase.",
+      "x": 34,
+      "top": 809,
+      "width": 269.4609375,
+      "height": 8
+    },
+    {
+      "text": "09/12/2026  |  A4 dọc  |  Một sơ đồ, sáu mốc; không chạy lại model hoặc dữ liệu.",
+      "x": 34,
+      "top": 823,
+      "width": 285.5859375,
+      "height": 8
+    }
+  ],
+  "segments": [
+    [
+      [
+        297.6377952755906,
+        180
+      ],
+      [
+        297.6377952755906,
+        184
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        180.0
+      ],
+      [
+        297.6377952755906,
+        184
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        180.0
+      ],
+      [
+        297.6377952755906,
+        184
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        332
+      ],
+      [
+        297.6377952755906,
+        340
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        336.0
+      ],
+      [
+        297.6377952755906,
+        340
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        336.0
+      ],
+      [
+        297.6377952755906,
+        340
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        423
+      ],
+      [
+        297.6377952755906,
+        431
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        427.0
+      ],
+      [
+        297.6377952755906,
+        431
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        427.0
+      ],
+      [
+        297.6377952755906,
+        431
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        523
+      ],
+      [
+        297.6377952755906,
+        531
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        527.0
+      ],
+      [
+        297.6377952755906,
+        531
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        527.0
+      ],
+      [
+        297.6377952755906,
+        531
+      ]
+    ],
+    [
+      [
+        297.6377952755906,
+        635
+      ],
+      [
+        297.6377952755906,
+        643
+      ]
+    ],
+    [
+      [
+        295.6377952755906,
+        639.0
+      ],
+      [
+        297.6377952755906,
+        643
+      ]
+    ],
+    [
+      [
+        299.6377952755906,
+        639.0
+      ],
+      [
+        297.6377952755906,
+        643
+      ]
+    ]
+  ],
+  "boxes": [
+    {
+      "x": 34,
+      "top": 94,
+      "width": 8,
+      "height": 8,
+      "role": "main"
+    },
+    {
+      "x": 225,
+      "top": 94,
+      "width": 8,
+      "height": 8,
+      "role": "gate"
+    },
+    {
+      "x": 410,
+      "top": 94,
+      "width": 8,
+      "height": 8,
+      "role": "done"
+    },
+    {
+      "x": 34,
+      "top": 112,
+      "width": 527.2755905511812,
+      "height": 68,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 188,
+      "width": 527.2755905511812,
+      "height": 144,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 344,
+      "width": 527.2755905511812,
+      "height": 79,
+      "role": "gate"
+    },
+    {
+      "x": 34,
+      "top": 435,
+      "width": 527.2755905511812,
+      "height": 88,
+      "role": "main"
+    },
+    {
+      "x": 34,
+      "top": 535,
+      "width": 527.2755905511812,
+      "height": 100,
+      "role": "gate"
+    },
+    {
+      "x": 34,
+      "top": 647,
+      "width": 527.2755905511812,
+      "height": 74,
+      "role": "done"
+    },
+    {
+      "x": 34,
+      "top": 733,
+      "width": 527.2755905511812,
+      "height": 65,
+      "role": "note"
+    }
+  ]
+}

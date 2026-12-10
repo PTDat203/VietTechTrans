@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="31" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#53718D">9TH CORE  /  PHASE 2  /  NOTEBOOK BỘ 09</text>
+<text x="34" y="60" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#203348">Fine-tune EnViT5 bằng LoRA</text>
+<text x="34" y="80" font-family="Arial,sans-serif" font-size="10" font-weight="normal" fill="#203348">Model gốc → học LoRA → merge ORIGINAL → đánh giá → bàn giao</text>
+<rect x="34" y="94" width="8" height="8" rx="2.6666666666666665" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="48" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Đầu vào / xử lý</text>
+<rect x="225" y="94" width="8" height="8" rx="2.6666666666666665" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="239" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Kiểm / giới hạn</text>
+<rect x="410" y="94" width="8" height="8" rx="2.6666666666666665" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="424" y="98.7" font-family="Arial,sans-serif" font-size="8.7" font-weight="normal" fill="#203348">Kết quả đã có</text>
+<rect x="34" y="112" width="527.2755905511812" height="68" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="131" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">01. Chuẩn bị dữ liệu, model gốc và baseline</text>
+<text x="45" y="148.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Nhận đúng dataset/hash Phase 1: 71.791 train, 4.000 validation, 4.000 test.</text>
+<text x="45" y="160.16" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Dùng EnViT5 gốc và tokenizer đã pin; lưu điểm validation trước train.</text>
+<text x="45" y="172.11999999999998" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Glossary không tham gia train hoặc sinh bản dịch.</text>
+<path d="M297.6377952755906,180 L297.6377952755906,184" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,180.0 L297.6377952755906,184" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,180.0 L297.6377952755906,184" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="188" width="527.2755905511812" height="144" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="207" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">02. Gắn, train LoRA và chọn checkpoint</text>
+<text x="45" y="224.0" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Giữ trọng số nền; chỉ học LoRA chung cho hai hướng dịch.</text>
+<text x="45" y="235.7" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Gắn q/v ở encoder self-attention, decoder self-attention và cross-attention.</text>
+<text x="45" y="247.4" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">r=4, alpha=8, dropout=0; 72 vị trí q/v với 144 ma trận A/B.</text>
+<text x="45" y="259.1" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Học A/B; khi merge: W_gộp = W_nền + 2 × (B × A).</text>
+<text x="45" y="270.8" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">LR 2e-4; 1 epoch; FP16; batch 1/tích lũy 8; gradient checkpointing.</text>
+<text x="45" y="282.5" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">71.791 cặp × 2 hướng = 143.582 mẫu; 17.948/17.948 update hoàn tất.</text>
+<text x="45" y="294.2" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Chọn checkpoint trên validation/review trước merge, không mặc định latest.</text>
+<text x="45" y="305.9" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Checkpoint giữ đủ trạng thái cho pause/resume; không dùng test chọn lại.</text>
+<path d="M297.6377952755906,332 L297.6377952755906,340" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,336.0 L297.6377952755906,340" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,336.0 L297.6377952755906,340" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="344" width="527.2755905511812" height="79" rx="7" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="45" y="363" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#A46A16">03. Merge LoRA vào EnViT5, kiểm snapshot</text>
+<text x="45" y="380.0" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Base + LoRA đã chọn → teacher ORIGINAL đầy đủ 12/12.</text>
+<text x="45" y="391.7" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Snapshot có weights/tokenizer; nạp đúng bản không cần adapter rời.</text>
+<text x="45" y="403.4" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Validation trước/sau merge khác 35/8.000 output (0,4375%), 0 cap-hit.</text>
+<text x="45" y="415.1" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Báo khác biệt, không buộc giống hệt; nhánh Merge A không được chọn.</text>
+<path d="M297.6377952755906,423 L297.6377952755906,431" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,427.0 L297.6377952755906,431" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,427.0 L297.6377952755906,431" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="435" width="527.2755905511812" height="88" rx="7" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="454" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#37679F">04. Validation: model gốc so teacher đã merge</text>
+<text x="45" y="471.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Toàn tập, chrF++ / BLEU: baseline → teacher ORIGINAL.</text>
+<text x="45" y="483.15999999999997" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">EN→VI: 61.80 / 39.76 → 58.21 / 34.25.</text>
+<text x="45" y="495.12" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">VI→EN: 62.90 / 32.39 → 60.76 / 29.87.</text>
+<text x="45" y="507.08" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">8.000 output/model; xem ba nhóm và bốn ví dụ; Δ = teacher − baseline.</text>
+<path d="M297.6377952755906,523 L297.6377952755906,531" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,527.0 L297.6377952755906,531" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,527.0 L297.6377952755906,531" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="535" width="527.2755905511812" height="100" rx="7" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="45" y="554" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#A46A16">05. Test cuối trên model đã khóa</text>
+<text x="45" y="571.0" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Teacher freeze2, test freeze3/source-v2; giữ đúng refs/hash và protocol.</text>
+<text x="45" y="582.7" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Source tối đa 605 token, không cắt/bỏ input; cap sinh 391.</text>
+<text x="45" y="594.4" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">EN→VI: 61.67 / 38.49 → 58.33 / 33.91.</text>
+<text x="45" y="606.1" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">VI→EN: 63.10 / 31.76 → 60.91 / 29.38.</text>
+<text x="45" y="617.8" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Đủ 8.000 output/model; cap-hit model gốc 2, teacher 1; tính đủ metric.</text>
+<path d="M297.6377952755906,635 L297.6377952755906,643" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M295.6377952755906,639.0 L297.6377952755906,643" stroke="#73879D" fill="none" stroke-width=".9"/>
+<path d="M299.6377952755906,639.0 L297.6377952755906,643" stroke="#73879D" fill="none" stroke-width=".9"/>
+<rect x="34" y="647" width="527.2755905511812" height="74" rx="7" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="45" y="666" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#247653">06. Bàn giao teacher ORIGINAL cho Phase 3</text>
+<text x="45" y="683.2" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Handoff-v2 schema3/source-v2: phase03-handoff.json.</text>
+<text x="45" y="695.1600000000001" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Giữ model/tokenizer/config, freeze/test, selection và mọi file refs/hash.</text>
+<text x="45" y="707.12" font-family="Arial,sans-serif" font-size="9.2" font-weight="normal" fill="#203348">Checkpoint phục hồi riêng; nguồn Phase 3 là ORIGINAL, không phải Merge A.</text>
+<rect x="34" y="733" width="527.2755905511812" height="65" rx="7" fill="#F3F5F8" stroke="#64778C" stroke-width=".8"/>
+<text x="45" y="749" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#64778C">Giới hạn cần giữ</text>
+<text x="45" y="765.8" font-family="Arial,sans-serif" font-size="8.8" font-weight="normal" fill="#203348">Teacher giảm điểm tổng so baseline; train/merge xong không chứng minh dịch tốt hơn. q/v là cấu hình đã chọn, chưa chứng</text>
+<text x="45" y="777.24" font-family="Arial,sans-serif" font-size="8.8" font-weight="normal" fill="#203348">minh tối ưu. Phần đọc test chưa đối chiếu reference với corpus gốc; không dùng test để chọn lại model.</text>
+<text x="34" y="817" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">Nguồn: report/manifest đã lưu; xem README và COMPLETION của phase.</text>
+<text x="34" y="831" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">09/12/2026  |  A4 dọc  |  Một sơ đồ, sáu mốc; không chạy lại model hoặc dữ liệu.</text>
+</svg>

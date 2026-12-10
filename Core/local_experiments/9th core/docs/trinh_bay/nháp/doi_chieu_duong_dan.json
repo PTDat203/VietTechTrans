@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-09",
+  "kind": "relocation-index-not-repinned-manifest",
+  "files": [
+    {
+      "old_ref": "docs/trinh_bay/00_tong_quan.svg",
+      "new_ref": "docs/trinh_bay/nháp/00_tong_quan.svg",
+      "sha256": "80ecb01b4c1667d7558d5bddf9d87fff7200dfed12cbd855809007927507fc36",
+      "bytes": 6618
+    },
+    {
+      "old_ref": "docs/trinh_bay/01_dataset.svg",
+      "new_ref": "docs/trinh_bay/nháp/01_dataset.svg",
+      "sha256": "a9b9680ebbbf06e85faf05e921c894d553135cce3fb49a13083683c7739be7b5",
+      "bytes": 7144
+    },
+    {
+      "old_ref": "docs/trinh_bay/02_lam_sach.svg",
+      "new_ref": "docs/trinh_bay/nháp/02_lam_sach.svg",
+      "sha256": "b99237a3ad67fa7e7df5752f8726a593ba52f748fcd73923a87616259d7b62ed",
+      "bytes": 8507
+    },
+    {
+      "old_ref": "docs/trinh_bay/03_teacher.svg",
+      "new_ref": "docs/trinh_bay/nháp/03_teacher.svg",
+      "sha256": "8a6adb79c20020b10f40f920d77b426c88bc52c08454511c738327b57f294f48",
+      "bytes": 7011
+    },
+    {
+      "old_ref": "docs/trinh_bay/04_teacher_ban_giao.svg",
+      "new_ref": "docs/trinh_bay/nháp/04_teacher_ban_giao.svg",
+      "sha256": "5dcf9846afc4da6e74f23281d4b9534638c5ae56d61c7b905caf282b206eee6b",
+      "bytes": 7162
+    },
+    {
+      "old_ref": "docs/trinh_bay/05_a10.svg",
+      "new_ref": "docs/trinh_bay/nháp/05_a10.svg",
+      "sha256": "d2fdd5d2389d599cf77a57d8ed0b7b18981a24bf1e7d68a9383cd860e27ef986",
+      "bytes": 7008
+    },
+    {
+      "old_ref": "docs/trinh_bay/06_a_ban_giao.svg",
+      "new_ref": "docs/trinh_bay/nháp/06_a_ban_giao.svg",
+      "sha256": "3a2d2797a7ab41759836da604520aff5bd4a5373bf912072a62f7e68438c1707",
+      "bytes": 6781
+    },
+    {
+      "old_ref": "docs/trinh_bay/layout.json",
+      "new_ref": "docs/trinh_bay/nháp/layout.json",
+      "sha256": "7098360532c1823a6df6443ad631752340df65c888d5ecac7a5a448d2df84ce0",
+      "bytes": 9415
+    },
+    {
+      "old_ref": "docs/trinh_bay/so_do_a4.json",
+      "new_ref": "docs/trinh_bay/nháp/so_do_a4.json",
+      "sha256": "e417ddc2c11470bfc982e0992617e89a48f03a13cdec139be07849f7c4e60b8d",
+      "bytes": 12493
+    },
+    {
+      "old_ref": "docs/trinh_bay/so_do_phase01_03_a4.pdf",
+      "new_ref": "docs/trinh_bay/nháp/so_do_phase01_03_a4.pdf",
+      "sha256": "9734b3ce35f2a2c88e398476748ae60bfc49c64d55eb3770856b1db342becd0a",
+      "bytes": 108039
+    },
+    {
+      "old_ref": "docs/trinh_bay/xuat_so_do.py",
+      "new_ref": "docs/trinh_bay/nháp/xuat_so_do.py",
+      "sha256": "69f7e7a2b3d6f89a2ab638e17773957b904d4f316e6431c6a67a84934b6c1dd2",
+      "bytes": 7752
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/00_tong_quan.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/00_tong_quan.svg",
+      "sha256": "d3443b487c80707ccad0ea01970f59b5f0686994efa36f474531e9d203865ccc",
+      "bytes": 6640
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/01_dataset.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/01_dataset.svg",
+      "sha256": "b9804cf5ec723107248f877a1bbbdcbb1e948dce4609c87aa10d842843b4b494",
+      "bytes": 7029
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/02_lam_sach.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/02_lam_sach.svg",
+      "sha256": "0706baa9681ff20b8001cb3abf9af980313d455d781b2dccc40180955a5f9ed3",
+      "bytes": 8519
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/03_teacher.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/03_teacher.svg",
+      "sha256": "b1f6a05d284d63dc4c007b3dcf6666da2f97d2746ba5df33b7ed632e44348bce",
+      "bytes": 7241
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/04_teacher_ban_giao.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/04_teacher_ban_giao.svg",
+      "sha256": "69de955d7f48fa517813e7b78990b1bef457a5b2d31c230afb46522c43700904",
+      "bytes": 7392
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/05_a10.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/05_a10.svg",
+      "sha256": "7f8faddb0d8681ad7c6f9efa990b861e46865c4d48f2e27b0481e70220fa39f9",
+      "bytes": 7236
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/06_a_ban_giao.svg",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/06_a_ban_giao.svg",
+      "sha256": "da029d201aff95127f9cab495d06b126d02729e143be6e5ea3bb3c08dbbbfa95",
+      "bytes": 6823
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/layout.json",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/layout.json",
+      "sha256": "c1981d75098d6f366aa1d5d6965aef9e0059fbf46723e78e6e618169a017ad11",
+      "bytes": 9400
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/README.md",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/README.md",
+      "sha256": "6c1c2da13036f188907e665fd440b4779f0168f3658f968dc53740540da98c2c",
+      "bytes": 3896
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/so_do_a4.json",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/so_do_a4.json",
+      "sha256": "b69197e8cc9888336d5344bbefcd1d9152930ea8c069caf6d3372fe25a30f371",
+      "bytes": 14912
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/so_do_phase01_03_a4.pdf",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/so_do_phase01_03_a4.pdf",
+      "sha256": "8018ba2f418a10ff126431bcad5cca443cb32a0f71ee2ce6bd44a8ac7688d689",
+      "bytes": 108392
+    },
+    {
+      "old_ref": "docs/trinh_bay/dong_bo_09_20261209/xuat_so_do.py",
+      "new_ref": "docs/trinh_bay/nháp/dong_bo_09_20261209/xuat_so_do.py",
+      "sha256": "95680b2a939cb115471f66641e11e3d4fd612b7ca6843b4092a14f2fe91e464a",
+      "bytes": 7909
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/01_co_che_lora_a4.pdf",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/01_co_che_lora_a4.pdf",
+      "sha256": "b3b8a4bfaca68bcd9089d9efe610681b846ac14fe8db06f25beb169c6bf83c6d",
+      "bytes": 85652
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/01_co_che_lora_a4.svg",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/01_co_che_lora_a4.svg",
+      "sha256": "6caf04f9374243a71ce4300cc3f66562a7be72bc46a70dd3559f7400d8d7c1df",
+      "bytes": 8887
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/02_vi_tri_qv_envit5_a4.pdf",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/02_vi_tri_qv_envit5_a4.pdf",
+      "sha256": "4270499a4ef80b93436c4b8d8e8b0a3a67b10119ae19f1ae64a5d2f110ea90a2",
+      "bytes": 85262
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/02_vi_tri_qv_envit5_a4.svg",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/02_vi_tri_qv_envit5_a4.svg",
+      "sha256": "cb6b0b6dfe2aaa93f8ab438dd8b87bbc453d567000d5db6b0546bc4e8c17c9ee",
+      "bytes": 8298
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/layout.json",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/layout.json",
+      "sha256": "f14d3ce3c0e36f4ba279f00d24c094272f608c2b6a42ae1e48a7c17db0a83f70",
+      "bytes": 19029
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/lora_co_che_va_vi_tri_a4.pdf",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/lora_co_che_va_vi_tri_a4.pdf",
+      "sha256": "1c745c27e19e8dab73442ee771e2c7ce5f26d8ef3a169843b66a3aac3af1be74",
+      "bytes": 89976
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/nguon_va_cau_hinh.json",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/nguon_va_cau_hinh.json",
+      "sha256": "8b80d92bff8652469908116568497c9f003d35982d43ed6362c8c15b9aa352fd",
+      "bytes": 1033
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/README.md",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/README.md",
+      "sha256": "cae6b25754639147940254de2573ba45f07c82b2f2b57902fe0312429ff92cc8",
+      "bytes": 4965
+    },
+    {
+      "old_ref": "docs/trinh_bay/lora_20261209/xuat_so_do_lora.py",
+      "new_ref": "docs/trinh_bay/nháp/lora_20261209/xuat_so_do_lora.py",
+      "sha256": "7ddd12ce76191979d81fd3996dce8a4d037efc76559642b1b94e4e8f0ab8d358",
+      "bytes": 16395
+    },
+    {
+      "old_ref": "docs/trinh_bay/thu_nho_a10_20261209/layout.json",
+      "new_ref": "docs/trinh_bay/nháp/thu_nho_a10_20261209/layout.json",
+      "sha256": "ad73e32d503fce7672715df03b97f9c57ced721a3822deeda0ee6eb556f5f9e6",
+      "bytes": 18628
+    },
+    {
+      "old_ref": "docs/trinh_bay/thu_nho_a10_20261209/nguon_mapping.json",
+      "new_ref": "docs/trinh_bay/nháp/thu_nho_a10_20261209/nguon_mapping.json",
+      "sha256": "fdd4b7d9df450987df90ad7c43e45858755711d90d1d0c15f669aad161d3465c",
+      "bytes": 976
+    },
+    {
+      "old_ref": "docs/trinh_bay/thu_nho_a10_20261209/README.md",
+      "new_ref": "docs/trinh_bay/nháp/thu_nho_a10_20261209/README.md",
+      "sha256": "7f6dd254515d0519df94d30f96478b7bd76493bc90e1e4b4ea81908d50f8388c",
+      "bytes": 3798
+    },
+    {
+      "old_ref": "docs/trinh_bay/thu_nho_a10_20261209/teacher_12_12_thanh_A10_10_a4.pdf",
+      "new_ref": "docs/trinh_bay/nháp/thu_nho_a10_20261209/teacher_12_12_thanh_A10_10_a4.pdf",
+      "sha256": "cfa921d709f2f65f643df5e86fab6b6dbf20064c08c4202e549d58c5b591b8f8",
+      "bytes": 88269
+    },
+    {
+      "old_ref": "docs/trinh_bay/thu_nho_a10_20261209/teacher_12_12_thanh_A10_10_a4.svg",
+      "new_ref": "docs/trinh_bay/nháp/thu_nho_a10_20261209/teacher_12_12_thanh_A10_10_a4.svg",
+      "sha256": "826cdb1898a683da88e60d5e8d54ab2fcdb6d97058bad54d42fc97509dfd5541",
+      "bytes": 21188
+    },
+    {
+      "old_ref": "docs/trinh_bay/thu_nho_a10_20261209/xuat_so_do.py",
+      "new_ref": "docs/trinh_bay/nháp/thu_nho_a10_20261209/xuat_so_do.py",
+      "sha256": "f4ffecbce8c5d2f15fb858d6775d52189610e33237a9693a0be9f1e69b819768",
+      "bytes": 11774
+    }
+  ]
+}

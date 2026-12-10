@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "source_groups": ["it_communication", "it_technical"],
+  "pairs_per_batch": 200,
+  "request_byte_limit": 131072,
+  "definition_word_limit": 8,
+  "definition_char_limit": 64,
+  "expected_model": "gpt-6-luna",
+  "expected_effort": "low"
+}

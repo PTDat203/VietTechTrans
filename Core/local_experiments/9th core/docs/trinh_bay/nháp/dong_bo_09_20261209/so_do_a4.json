@@ -1,0 +1,309 @@
+{
+  "date": "09/12/2026",
+  "page_size": "A4 portrait",
+  "pages": [
+    {
+      "id": "00_tong_quan",
+      "title": "Tổng quan Phase 1 - 2 - 3",
+      "subtitle": "Luồng kết quả đã có; đối chiếu 18 notebook trong ban_doc_20261209",
+      "nodes": [
+        [
+          "input",
+          "Nguồn dữ liệu",
+          "Validation/test thật được khóa trước. Raw train sinh theo ba nhóm; giữ nguồn, quyền và bằng chứng."
+        ],
+        [
+          "process",
+          "Phase 1: làm sạch, chốt và xuất dataset",
+          "Python kiểm 10 bước. Xuất 71.791 train / 4.000 validation / 4.000 test; không chia lại membership."
+        ],
+        [
+          "process",
+          "Phase 2: fine-tune LoRA rồi merge",
+          "EnViT5 → adapter đã chọn → teacher merged ORIGINAL đầy đủ. Validation, khóa, test và bàn giao."
+        ],
+        [
+          "process",
+          "Phase 3: giảm block và kế thừa trọng số",
+          "Teacher 12/12 → A10/10. Kiểm chép weights, validation, tài nguyên, review, khóa/test và handoff."
+        ],
+        [
+          "output",
+          "Kết quả nghiên cứu đã bàn giao local",
+          "Teacher ORIGINAL và A10/10 giữ nguyên. Glossary tra riêng trên câu B sau dịch, không sửa B."
+        ],
+        [
+          "limit",
+          "Bước tích hợp chưa hoàn tất",
+          "portable=false. Chưa xác nhận App Product tiếp nhận; UI/API/Phase 4 chưa triển khai."
+        ]
+      ],
+      "note_title": "Nhánh glossary độc lập",
+      "note": "Clean train IT → chuẩn bị batch → hỗ trợ tìm/định nghĩa thuật ngữ → Python kiểm/gộp → v50/r02. Hiện 3.105 mục, 50/240 batch; chưa duyệt nghĩa toàn bộ. Nhánh này không là điều kiện mở train teacher.",
+      "detail": "notebooks/ban_doc_20261209/README.md",
+      "evidence": "Kết quả: COMPLETION Phase 2/3; manifest dataset; handoff từng phase."
+    },
+    {
+      "id": "01_dataset",
+      "branch_last_two": true,
+      "title": "Phase 1 | Dữ liệu và glossary",
+      "subtitle": "Dataset đã bàn giao; glossary tiếp tục ở nhánh riêng",
+      "nodes": [
+        [
+          "input",
+          "01. Khóa validation và test thật",
+          "Mỗi tập 4.000 cặp; kiểm nguồn, quyền/credit và không trùng. Khóa trước khi sinh train."
+        ],
+        [
+          "input",
+          "02. Tiếp nhận raw train",
+          "72.000 cặp trong 1.907 file, theo ba nhóm. AI sinh raw; Python kiểm manifest/target/hash/count."
+        ],
+        [
+          "process",
+          "03. Làm sạch theo 10 bước",
+          "Giữ nguyên raw, xử lý đúng file được giao. Không dịch lại, sửa câu hoặc gán lại nhóm. Chi tiết ở trang sau."
+        ],
+        [
+          "gate",
+          "04. Chốt tập train",
+          "Không pending/stop; kiểm toàn vẹn đạt. Chốt 71.791 cặp clean, giữ accepted và raw nguồn."
+        ],
+        [
+          "output",
+          "05. Xuất và kiểm ba tập",
+          "71.791 train / 4.000 validation / 4.000 test. Loại 209 cặp trùng train; giữ manifest và hash."
+        ],
+        [
+          "output",
+          "06. Glossary IT riêng",
+          "Nhánh từ clean train IT đã chốt: 47.978 cặp → 240 batch. AI hỗ trợ tìm/định nghĩa; Python kiểm/nhập v50/r02."
+        ]
+      ],
+      "note_title": "Báo riêng hai trạng thái",
+      "note": "Dataset đã bàn giao; glossary mới 50/240 batch, 3.105 mục, complete=false, chưa duyệt nghĩa toàn bộ. Glossary không tham gia train hoặc sửa bản dịch. Matcher/lookup đã có ở Phase 3; UI/API chưa có.",
+      "detail": "notebooks/ban_doc_20261209/phase01/README.md",
+      "evidence": "exports/phase01/manual-v1/manifest.json; active_glossary.json; package r02."
+    },
+    {
+      "id": "02_lam_sach",
+      "title": "Phase 1 | 10 bước làm sạch",
+      "subtitle": "Luồng Python; giữ raw và đối soát số liệu sau mỗi batch",
+      "nodes": [
+        [
+          "input",
+          "1. Tiếp nhận raw",
+          "Kiểm nguồn, target và binding của file/batch được chỉ định."
+        ],
+        [
+          "gate",
+          "2. Kiểm cấu trúc và nhóm",
+          "Đối chiếu batch_id, trường/kiểu, group và số lượng; sai contract thì dừng."
+        ],
+        [
+          "process",
+          "3. Audit trước làm sạch",
+          "Ghi số nhận và tín hiệu bất thường; tín hiệu không tự thành rule loại."
+        ],
+        [
+          "process",
+          "4. Loại lỗi cơ học rõ ràng",
+          "Rỗng, control không hợp lệ, ký tự thay thế hoặc literal không an toàn."
+        ],
+        [
+          "process",
+          "5. Chuẩn hóa, giữ nội dung kỹ thuật",
+          "NFC ngoài literal; giữ code, lệnh, path và placeholder."
+        ],
+        [
+          "process",
+          "6. Loại cặp trùng holdout",
+          "So cả EN và VI sau chuẩn hóa; không loại chỉ vì trùng một phía."
+        ],
+        [
+          "process",
+          "7. Loại cặp trùng train",
+          "So trong batch và với accepted-train trước; một cặp chỉ tính một lần."
+        ],
+        [
+          "process",
+          "8. Loại cặp chỉ có URL/email trơ",
+          "Chỉ khi cả hai vế là địa chỉ trơ đúng mẫu, không loại câu có nội dung."
+        ],
+        [
+          "output",
+          "9. Ghi clean và cập nhật số lượng",
+          "Commit nhất quán; replay không cộng lại accepted/counts."
+        ],
+        [
+          "gate",
+          "10. Audit sau và đối soát",
+          "Đối chiếu số vào, số loại theo nguyên nhân, số giữ và lũy kế từng nhóm."
+        ]
+      ],
+      "note_title": "Giới hạn kết luận",
+      "note": "72.000 raw → 71.791 clean; lần này loại 209 cặp trùng train. Kiểm cơ học không chứng minh đã duyệt lại nghĩa, nhóm hoặc mọi cặp gần trùng.",
+      "detail": "notebooks/ban_doc_20261209/phase01/README.md",
+      "evidence": "data/train/processed/official/manual-v1/report.json"
+    },
+    {
+      "id": "03_teacher",
+      "title": "Phase 2 | Tạo teacher ORIGINAL",
+      "subtitle": "Notebook 01: baseline; 02: chuẩn bị/train/chọn LoRA; 03: merge",
+      "nodes": [
+        [
+          "input",
+          "01. Dataset và baseline EnViT5",
+          "Nhận đúng split/hash, base/tokenizer. Lưu điểm validation của model gốc trước train; glossary không tham gia."
+        ],
+        [
+          "process",
+          "02. Gắn LoRA vào q/v",
+          "Trọng số nền giữ cố định; học ma trận LoRA. r4/alpha8, dropout0; một adapter chung hai hướng."
+        ],
+        [
+          "process",
+          "02. Train LoRA và theo dõi",
+          "LR 2e-4, 1 epoch, FP16, batch1/accum8. Giữ checkpoint đầy đủ, pause/resume và xử lý lỗi theo policy đã dùng."
+        ],
+        [
+          "gate",
+          "02. Validation và chọn checkpoint",
+          "Chọn theo evidence validation/review đã lưu trước merge; không dùng test chọn lại hoặc mặc định chọn latest."
+        ],
+        [
+          "process",
+          "03. Merge vào EnViT5",
+          "Base + LoRA đã chọn → teacher ORIGINAL đầy đủ 12/12. Lưu weights/tokenizer; giữ checkpoint phục hồi riêng."
+        ],
+        [
+          "output",
+          "03. Đối chiếu trước/sau merge",
+          "ORIGINAL khác 35/8.000 output, 0 cap-hit. Báo chênh lệch; không buộc giống hệt hoặc sửa bằng chứng exact cũ."
+        ]
+      ],
+      "note_title": "Kết quả và cách gọi tên",
+      "note": "Đã train 1 epoch: 143.582 micro-batch, 17.948 update. ORIGINAL là nhánh merge ban đầu được chọn, không phải model chưa fine-tune. Merge A Phase 2 là nhánh thử khác; A10/10 Phase 3 là model giảm block.",
+      "detail": "notebooks/ban_doc_20261209/phase02/README.md",
+      "evidence": "PREPARATION, OPERATIONS, selection.json và artifact teacher-merged."
+    },
+    {
+      "id": "04_teacher_ban_giao",
+      "title": "Phase 2 | Đối chiếu, test, bàn giao",
+      "subtitle": "Notebook 04: validation; 05: test; 06: bàn giao Phase 3",
+      "nodes": [
+        [
+          "input",
+          "04. So sánh validation với baseline",
+          "Model gốc trước train so với teacher ORIGINAL đã train và merge. Hai hướng, toàn tập và ba nhóm."
+        ],
+        [
+          "process",
+          "04. Điểm và ví dụ bản dịch",
+          "chrF++/BLEU, chênh lệch teacher−baseline; bốn ví dụ validation minh họa tăng/giảm, không dùng câu test để điều chỉnh."
+        ],
+        [
+          "gate",
+          "05. Teacher đã khóa, test source-v2",
+          "Giữ freeze2/freeze3 đã có. Source tối đa 605 token, không cắt/bỏ input; trần sinh 391. Không đổi recipe train327/target55."
+        ],
+        [
+          "process",
+          "05. So sánh test trước/sau train",
+          "Mỗi model 8.000 output từ 4.000 cặp; tính đủ cap-hit/thiếu EOS. Teacher giảm điểm tổng cả hai hướng."
+        ],
+        [
+          "output",
+          "06. Bàn giao teacher ORIGINAL",
+          "Handoff-v2 schema3/source-v2, model/tokenizer/config và refs/hash đầy đủ. Snapshot merged không cần adapter rời."
+        ],
+        [
+          "limit",
+          "06. Giữ giới hạn và lịch sử",
+          "Không dùng test chọn lại teacher. View chưa đối chiếu reference với corpus gốc; producer có phạm vi kiểm riêng."
+        ]
+      ],
+      "note_title": "Hai phép so sánh và cách tính chênh lệch",
+      "note": "Notebook 03 so cùng model đã học trước/sau merge. Notebook 04–05 so model gốc trước train với teacher sau train đã merge; Δ=teacher−baseline. Cờ accepted=false theo tiêu chí cũ giữ nguyên. Các bảng đọc report/predictions đã lưu, không chạy lại model.",
+      "detail": "notebooks/ban_doc_20261209/phase02/README.md",
+      "evidence": "release/test-source-v2/phase03-handoff.json (từ run root Phase 2)."
+    },
+    {
+      "id": "05_a10",
+      "title": "Phase 3 | Tạo và đánh giá A10/10",
+      "subtitle": "Notebook 01–05; notebook 06 khóa/test và bàn giao ở trang sau",
+      "nodes": [
+        [
+          "input",
+          "01. Mục tiêu và kết quả tổng quan",
+          "Teacher ORIGINAL 12/12 → A10/10; nhỏ hơn và đánh đổi chất lượng. Không train lại hoặc sinh nhãn teacher."
+        ],
+        [
+          "input",
+          "02. Nhận đúng nguồn teacher",
+          "Handoff Phase 2 schema3/source-v2; refs/hash, model/tokenizer/config và protocol đánh giá đã pin."
+        ],
+        [
+          "process",
+          "03. Giảm block và chép trọng số",
+          "Hai phía giữ [0,1,2,4,5,6,7,9,10,11], bỏ index 3/8. Giữ shape, F16/F32 từng tensor và lm_head riêng."
+        ],
+        [
+          "gate",
+          "03. Kiểm snapshot đã tạo",
+          "Kiểm chép đã lưu đạt 24/24. Lượt đọc notebook kiểm mapping và file/hash, không thực hiện lại phép chép tensor."
+        ],
+        [
+          "process",
+          "04. Validation teacher so với A",
+          "8.000 output/model; hai hướng và ba nhóm, Δ=A−teacher. Tính lại metric từ predictions; bốn ví dụ validation."
+        ],
+        [
+          "process",
+          "05. Tài nguyên và ví dụ glossary",
+          "Cùng 60 ID × 3 lượt benchmark đã lưu. Bốn ví dụ tra trên B; hiển thị nguyên văn, không tô nền hoặc sửa B."
+        ]
+      ],
+      "note_title": "Đánh đổi đã ghi",
+      "note": "Mapping là cấu hình đã chọn, chưa chứng minh tối ưu. Teacher 275.102.976 → A 242.065.152 tham số; metric tổng A giảm. Review 60 mẫu: 40 acceptable/20 problem; chủ dự án chọn A với hạn chế rồi freeze trước test. Glossary còn tạm, chưa duyệt nghĩa toàn bộ.",
+      "detail": "notebooks/ban_doc_20261209/phase03/README.md",
+      "evidence": "candidate/manifest.json, validation/report.json, review và freeze Phase 3."
+    },
+    {
+      "id": "06_a_ban_giao",
+      "title": "Phase 3 | Test và bàn giao local",
+      "subtitle": "Notebook 06: test teacher–A, bộ file nhận và hạn chế bàn giao",
+      "nodes": [
+        [
+          "input",
+          "06. A10/10 và glossary đã chọn",
+          "Dùng đúng snapshot/freeze/config/protocol; không đổi mapping, precision, decoding hoặc glossary để chọn lại trên test."
+        ],
+        [
+          "process",
+          "06. Test A đã khóa, so teacher",
+          "4.000 cặp → 8.000 đầu ra; 13 cap-hit/thiếu EOS. Giữ đủ mẫu và tính metric; chất lượng tổng giảm so teacher."
+        ],
+        [
+          "gate",
+          "06. Đối chiếu và quyết định đã lưu",
+          "Tính lại metric từ predictions/reference đã lưu; không đối chiếu lại corpus test gốc trong notebook. Test đã mở ở Phase 2, không dùng chọn lại A."
+        ],
+        [
+          "output",
+          "06. Handoff local cho tích hợp",
+          "phase04-handoff.json: candidate, freeze/test, quyết định, glossary và chuỗi nguồn. portable=false, chưa là gói tự chứa."
+        ],
+        [
+          "limit",
+          "06. Tiếp nhận và giao diện còn chờ",
+          "Chưa có xác nhận App Product nhận đủ 9th. UI/API/Phase 4 chưa triển khai. Quyền GitHub không có nghĩa đã push/upload."
+        ]
+      ],
+      "note_title": "Tài nguyên và giới hạn sử dụng",
+      "note": "Median latency teacher 0,341 → A 0,305 giây; P95 1,615 → 1,352 giây trên máy/protocol đã ghi (60 ID × 3 lượt). Không suy tốc độ CPU/UI/thiết bị khác. Source hiện hành khác pin thực thi cũ; recheck chỉ CPU/file, không repin hồ sơ.",
+      "detail": "notebooks/ban_doc_20261209/phase03/README.md",
+      "evidence": "jobs/phase03/a10-10-20261207-001/handoff/phase04-handoff.json"
+    }
+  ]
+}

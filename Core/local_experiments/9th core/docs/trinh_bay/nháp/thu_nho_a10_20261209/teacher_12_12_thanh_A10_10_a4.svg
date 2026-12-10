@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="34" y="32" font-family="Arial,sans-serif" font-size="9" font-weight="bold" fill="#53718D">9TH CORE  /  PHASE 3  /  GIẢM BLOCK VÀ KẾ THỪA TRỌNG SỐ</text>
+<text x="34" y="66" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#203348">Teacher 12/12 → A10/10</text>
+<text x="34" y="90.5" font-family="Arial,sans-serif" font-size="10.5" font-weight="normal" fill="#203348">Từ teacher ORIGINAL đã merge LoRA, tạo model nhỏ hơn bằng giảm block và chép trọng số.</text>
+<rect x="34" y="119" width="9" height="9" rx="2" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="49" y="124" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Block nguồn được giữ</text>
+<rect x="221" y="119" width="9" height="9" rx="2" fill="#FCEEEE" stroke="#B04545" stroke-width=".8"/>
+<text x="236" y="124" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Block bị bỏ</text>
+<rect x="370" y="119" width="9" height="9" rx="2" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="385" y="124" font-family="Arial,sans-serif" font-size="9" font-weight="normal" fill="#203348">Block của A10/10</text>
+<text x="34" y="158" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#203348">1. Block nào được giữ và chuyển sang đâu?</text>
+<text x="34" y="171.3" font-family="Arial,sans-serif" font-size="9.3" font-weight="normal" fill="#203348">Index bắt đầu từ 0. Mỗi mũi tên: chép trọng số nguồn → block đích.</text>
+<rect x="34" y="174" width="254.63779527559058" height="341" rx="6" fill="#F2F5F8" stroke="#63758A" stroke-width=".8"/>
+<text x="46" y="194.5" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#203348">ENCODER (mã hóa)</text>
+<text x="46" y="220" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#37679F">Teacher: 12</text>
+<text x="201.63779527559058" y="220" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#247653">A: 10</text>
+<rect x="46" y="236" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="248.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 0</text>
+<rect x="46" y="258" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="270.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 1</text>
+<rect x="46" y="280" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="292.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 2</text>
+<rect x="46" y="302" width="75" height="18" rx="4" fill="#FCEEEE" stroke="#B04545" stroke-width=".8"/>
+<text x="53" y="314.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#B04545">Block 3: BỎ</text>
+<rect x="46" y="324" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="336.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 4</text>
+<rect x="46" y="346" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="358.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 5</text>
+<rect x="46" y="368" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="380.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 6</text>
+<rect x="46" y="390" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="402.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 7</text>
+<rect x="46" y="412" width="75" height="18" rx="4" fill="#FCEEEE" stroke="#B04545" stroke-width=".8"/>
+<text x="53" y="424.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#B04545">Block 8: BỎ</text>
+<rect x="46" y="434" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="446.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 9</text>
+<rect x="46" y="456" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="468.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 10</text>
+<rect x="46" y="478" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="53" y="490.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 11</text>
+<rect x="201.63779527559058" y="236" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="248.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 0</text>
+<path d="M121,245.0 L201.63779527559058,245.0 M196.63779527559058,242.5 L201.63779527559058,245.0 L196.63779527559058,247.5" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="258" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="270.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 1</text>
+<path d="M121,267.0 L201.63779527559058,267.0 M196.63779527559058,264.5 L201.63779527559058,267.0 L196.63779527559058,269.5" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="280" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="292.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 2</text>
+<path d="M121,289.0 L201.63779527559058,289.0 M196.63779527559058,286.5 L201.63779527559058,289.0 L196.63779527559058,291.5" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="302" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="314.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 3</text>
+<path d="M121,333.0 L201.63779527559058,311.0 M196.1560830390511,309.90417567294134 L201.63779527559058,311.0 L197.47210847201995,314.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="324" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="336.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 4</text>
+<path d="M121,355.0 L201.63779527559058,333.0 M196.1560830390511,331.90417567294134 L201.63779527559058,333.0 L197.47210847201995,336.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="346" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="358.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 5</text>
+<path d="M121,377.0 L201.63779527559058,355.0 M196.1560830390511,353.90417567294134 L201.63779527559058,355.0 L197.47210847201995,358.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="368" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="380.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 6</text>
+<path d="M121,399.0 L201.63779527559058,377.0 M196.1560830390511,375.90417567294134 L201.63779527559058,377.0 L197.47210847201995,380.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="390" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="402.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 7</text>
+<path d="M121,443.0 L201.63779527559058,399.0 M196.05121717568787,399.20036250569274 L201.63779527559058,399.0 L198.44613842020314,403.5894799833378" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="412" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="424.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 8</text>
+<path d="M121,465.0 L201.63779527559058,421.0 M196.05121717568787,421.20036250569274 L201.63779527559058,421.0 L198.44613842020314,425.5894799833378" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="201.63779527559058" y="434" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="211.63779527559058" y="446.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 9</text>
+<path d="M121,487.0 L201.63779527559058,443.0 M196.05121717568787,443.20036250569274 L201.63779527559058,443.0 L198.44613842020314,447.5894799833378" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="306.6377952755906" y="174" width="254.63779527559058" height="341" rx="6" fill="#F2F5F8" stroke="#63758A" stroke-width=".8"/>
+<text x="318.6377952755906" y="194.5" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#203348">DECODER (giải mã)</text>
+<text x="318.6377952755906" y="220" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#37679F">Teacher: 12</text>
+<text x="474.27559055118115" y="220" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#247653">A: 10</text>
+<rect x="318.6377952755906" y="236" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="248.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 0</text>
+<rect x="318.6377952755906" y="258" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="270.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 1</text>
+<rect x="318.6377952755906" y="280" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="292.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 2</text>
+<rect x="318.6377952755906" y="302" width="75" height="18" rx="4" fill="#FCEEEE" stroke="#B04545" stroke-width=".8"/>
+<text x="325.6377952755906" y="314.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#B04545">Block 3: BỎ</text>
+<rect x="318.6377952755906" y="324" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="336.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 4</text>
+<rect x="318.6377952755906" y="346" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="358.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 5</text>
+<rect x="318.6377952755906" y="368" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="380.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 6</text>
+<rect x="318.6377952755906" y="390" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="402.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 7</text>
+<rect x="318.6377952755906" y="412" width="75" height="18" rx="4" fill="#FCEEEE" stroke="#B04545" stroke-width=".8"/>
+<text x="325.6377952755906" y="424.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#B04545">Block 8: BỎ</text>
+<rect x="318.6377952755906" y="434" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="446.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 9</text>
+<rect x="318.6377952755906" y="456" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="468.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 10</text>
+<rect x="318.6377952755906" y="478" width="75" height="18" rx="4" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="325.6377952755906" y="490.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#37679F">Block 11</text>
+<rect x="474.27559055118115" y="236" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="248.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 0</text>
+<path d="M393.6377952755906,245.0 L474.27559055118115,245.0 M469.27559055118115,242.5 L474.27559055118115,245.0 L469.27559055118115,247.5" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="258" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="270.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 1</text>
+<path d="M393.6377952755906,267.0 L474.27559055118115,267.0 M469.27559055118115,264.5 L474.27559055118115,267.0 L469.27559055118115,269.5" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="280" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="292.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 2</text>
+<path d="M393.6377952755906,289.0 L474.27559055118115,289.0 M469.27559055118115,286.5 L474.27559055118115,289.0 L469.27559055118115,291.5" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="302" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="314.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 3</text>
+<path d="M393.6377952755906,333.0 L474.27559055118115,311.0 M468.79387831464174,309.90417567294134 L474.27559055118115,311.0 L470.10990374761053,314.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="324" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="336.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 4</text>
+<path d="M393.6377952755906,355.0 L474.27559055118115,333.0 M468.79387831464174,331.90417567294134 L474.27559055118115,333.0 L470.10990374761053,336.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="346" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="358.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 5</text>
+<path d="M393.6377952755906,377.0 L474.27559055118115,355.0 M468.79387831464174,353.90417567294134 L474.27559055118115,355.0 L470.10990374761053,358.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="368" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="380.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 6</text>
+<path d="M393.6377952755906,399.0 L474.27559055118115,377.0 M468.79387831464174,375.90417567294134 L474.27559055118115,377.0 L470.10990374761053,380.72787519299635" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="390" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="402.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 7</text>
+<path d="M393.6377952755906,443.0 L474.27559055118115,399.0 M468.6890124512785,399.20036250569274 L474.27559055118115,399.0 L471.0839336957937,403.5894799833378" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="412" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="424.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 8</text>
+<path d="M393.6377952755906,465.0 L474.27559055118115,421.0 M468.6890124512785,421.20036250569274 L474.27559055118115,421.0 L471.0839336957937,425.5894799833378" fill="none" stroke="#6D8197" stroke-width="1"/>
+<rect x="474.27559055118115" y="434" width="75" height="18" rx="4" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="484.27559055118115" y="446.5" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#247653">Block 9</text>
+<path d="M393.6377952755906,487.0 L474.27559055118115,443.0 M468.6890124512785,443.20036250569274 L474.27559055118115,443.0 L471.0839336957937,447.5894799833378" fill="none" stroke="#6D8197" stroke-width="1"/>
+<text x="34" y="540.3" font-family="Arial,sans-serif" font-size="10.3" font-weight="normal" fill="#203348">Cả hai phía cùng giữ: 0, 1, 2, 4, 5, 6, 7, 9, 10, 11.</text>
+<text x="34" y="557.3" font-family="Arial,sans-serif" font-size="10.3" font-weight="normal" fill="#B04545">Bỏ index 3 và 8 = block thứ 4 và thứ 9 nếu đếm từ 1.</text>
+<text x="34" y="587" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#203348">2. Chép trọng số như thế nào?</text>
+<rect x="34" y="601" width="167.75853018372706" height="88" rx="6" fill="#EAF1FC" stroke="#37679F" stroke-width=".8"/>
+<text x="45" y="620.8" font-family="Arial,sans-serif" font-size="10.8" font-weight="bold" fill="#37679F">1. Chọn đúng nguồn</text>
+<text x="45" y="641.1" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">Teacher block 4 → A block 3, ở</text>
+<text x="45" y="654.634" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">cả encoder và decoder.</text>
+<rect x="213.75853018372706" y="601" width="167.75853018372706" height="88" rx="6" fill="#E7F5EE" stroke="#247653" stroke-width=".8"/>
+<text x="224.75853018372706" y="620.8" font-family="Arial,sans-serif" font-size="10.8" font-weight="bold" fill="#247653">2. Chép nguyên tensor</text>
+<text x="224.75853018372706" y="641.1" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">Giữ kích thước và kiểu số</text>
+<text x="224.75853018372706" y="654.634" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">F16/F32; không cộng hoặc lấy</text>
+<text x="224.75853018372706" y="668.168" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">trung bình.</text>
+<rect x="393.5170603674541" y="601" width="167.75853018372706" height="88" rx="6" fill="#F2F5F8" stroke="#63758A" stroke-width=".8"/>
+<text x="404.5170603674541" y="620.8" font-family="Arial,sans-serif" font-size="10.8" font-weight="bold" fill="#63758A">3. Giữ phần còn lại</text>
+<text x="404.5170603674541" y="641.1" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">Giữ tokenizer, embedding dùng</text>
+<text x="404.5170603674541" y="654.634" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">chung và lm_head riêng.</text>
+<rect x="34" y="707" width="527.2755905511812" height="66" rx="6" fill="#FFF3DA" stroke="#A46A16" stroke-width=".8"/>
+<text x="45" y="726.8" font-family="Arial,sans-serif" font-size="10.8" font-weight="bold" fill="#A46A16">Giới hạn và bảo toàn</text>
+<text x="45" y="747.1" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">Tạo một model đích riêng; teacher gốc giữ nguyên. Không train lại hoặc sinh nhãn teacher. Chép đúng không</text>
+<text x="45" y="760.634" font-family="Arial,sans-serif" font-size="10.1" font-weight="normal" fill="#203348">bảo đảm chất lượng dịch giữ nguyên.</text>
+<text x="34" y="797.5" font-family="Arial,sans-serif" font-size="8.5" font-weight="normal" fill="#203348">Nguồn: cấu hình candidate-a, manifest và báo cáo kiểm kế thừa (xem README).</text>
+<text x="34" y="817" font-family="Arial,sans-serif" font-size="8" font-weight="normal" fill="#203348">09/12/2026  |  Sơ đồ giải thích; không tạo hoặc chạy lại model.</text>
+</svg>

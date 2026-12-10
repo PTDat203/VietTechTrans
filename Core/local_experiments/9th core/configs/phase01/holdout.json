@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "source_project": "../8th core",
+  "accepted_registry_ref": "artifacts/phase01/registry/state.json",
+  "checkpoint_sha256": "adf4eafdf059779da4afe3c6b608962deec74b74f03bc3787c64c45535ca5014",
+  "source_ids": [
+    "massive-1.0-en-vi-s01",
+    "sap-software-documentation-envi-s01"
+  ],
+  "evidence_refs": [
+    "data/README.md"
+  ],
+  "purpose": "Đồ án/nghiên cứu phi thương mại; đánh giá nội bộ dịch EN↔VI",
+  "use_scope_ref": "data/holdout/use-scope.json",
+  "sampling": "eligible-only-v1",
+  "seed": 20261129,
+  "projection_ref": "data/holdout/projection.json",
+  "locked_membership_ref": "data/holdout/lock.json",
+  "expansion": {
+    "parent_lock_sha256": "245a7a7ba2aabf497e385477c4d0dd0d4f85efa325ab4b2515839a5e0a432190",
+    "projection_ref": "data/holdout/80k-v2/projection.json",
+    "locked_membership_ref": "data/holdout/80k-v2/lock.json",
+    "report_ref": "data/holdout/80k-v2/eligibility.json"
+  },
+  "supplements": [
+    {
+      "source_id": "git-core-vi-s01",
+      "group": "it_communication",
+      "clean_ref": "data/sources/git-core-vi-s01/clean.json",
+      "clean_sha256": "dbbae34308382904a0b8586ded3b819f3e85f6977f855087c456051da4e46bbc",
+      "scope_ref": "data/sources/git-core-vi-s01/use-scope.json",
+      "scope_sha256": "eef20b2a38570b138925ca73063bdda131eba45910e40e0cd57d71b11587e7bc",
+      "credit_ref": "data/sources/git-core-vi-s01/credit.json",
+      "credit_sha256": "2a6e7ae62f833cd2c42adbc37c06a83edf48b2d8c165283f13ac370c2b357e5f"
+    },
+    {
+      "clean_ref": "data/sources/manythings-vie-eng-full-s01/clean.json",
+      "clean_sha256": "50cd60121a76cae73edf652e094b35ab31ecf95e480010e52eb516c5b67740bb",
+      "credit_ref": "data/sources/manythings-vie-eng-full-s01/credit.json",
+      "credit_sha256": "9a066341742e5d374b4c3e042115fc5465a7f84ac8b741e8d01609554318c6a8",
+      "groups": [
+        "it_communication",
+        "it_technical"
+      ],
+      "scope_ref": "data/sources/manythings-vie-eng-full-s01/use-scope.json",
+      "scope_sha256": "2d054d8df6c26c66e53fb7cf8dc594a9e3977e22ae66958bc206460fe509f18f",
+      "source_id": "manythings-vie-eng-full-s01"
+    },
+    {
+      "clean_ref": "data/sources/sumo-django-vi-s01/clean.json",
+      "clean_sha256": "c845a87a304dcea6cb3d1a2965ab05552561188e4a59f217b30bd71dc7e8113a",
+      "credit_ref": "data/sources/sumo-django-vi-s01/credit.json",
+      "credit_sha256": "33059d4fd59793cabbb812a6a651032695dd377cd961b11ac42f788644084c99",
+      "groups": [
+        "it_communication",
+        "it_technical"
+      ],
+      "scope_ref": "data/sources/sumo-django-vi-s01/use-scope.json",
+      "scope_sha256": "4901d75c361fbc6196aae74fb46dd12a0682092df9e0294507c922b9d0b82624",
+      "source_id": "sumo-django-vi-s01"
+    },
+    {
+      "clean_ref": "data/sources/sumo-js-vi-s01/clean.json",
+      "clean_sha256": "f949e570e8e2ba165817219aea012c6e0a9348f22497b68198f7ba4141b43177",
+      "credit_ref": "data/sources/sumo-js-vi-s01/credit.json",
+      "credit_sha256": "28d491a60c6e75ceb3d0b2a298bf840e779a911a2314ca7e3165514f3a0171b0",
+      "groups": [
+        "it_communication",
+        "it_technical"
+      ],
+      "scope_ref": "data/sources/sumo-js-vi-s01/use-scope.json",
+      "scope_sha256": "2f125ea4813cb14e596754ab5193e389356befa7a5d5444ddbf0e29aa77916f5",
+      "source_id": "sumo-js-vi-s01"
+    }
+  ]
+}

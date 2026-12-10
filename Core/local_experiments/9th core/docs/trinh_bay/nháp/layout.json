@@ -1,0 +1,411 @@
+[
+  {
+    "page": 1,
+    "id": "00_tong_quan",
+    "boxes": [
+      {
+        "title": "Nguồn dữ liệu",
+        "top": 128,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "Phase 1: làm sạch, chốt và xuất dataset",
+        "top": 218,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "Phase 2: fine-tune LoRA rồi merge",
+        "top": 308,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "Phase 3: giảm block và kế thừa trọng số",
+        "top": 398,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "Kết quả nghiên cứu đã bàn giao local",
+        "top": 488,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "Bước tích hợp chưa hoàn tất",
+        "top": 578,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      }
+    ],
+    "note_bottom": 731
+  },
+  {
+    "page": 2,
+    "id": "01_dataset",
+    "boxes": [
+      {
+        "title": "1. Khóa validation và test thật",
+        "top": 128,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "2. Tiếp nhận raw train",
+        "top": 218,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "3. Làm sạch theo 10 bước",
+        "top": 308,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "4. Kiểm trước chốt và xuất",
+        "top": 398,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "5. Dataset bàn giao Phase 2",
+        "top": 500,
+        "height": 116,
+        "needed": 48,
+        "body_lines": 2,
+        "font_size": 10
+      },
+      {
+        "title": "6. Glossary IT",
+        "top": 500,
+        "height": 116,
+        "needed": 61,
+        "body_lines": 3,
+        "font_size": 10
+      }
+    ],
+    "note_bottom": 691
+  },
+  {
+    "page": 3,
+    "id": "02_lam_sach",
+    "boxes": [
+      {
+        "title": "1. Tiếp nhận raw",
+        "top": 128,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "2. Kiểm cấu trúc và nhóm",
+        "top": 182,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "3. Audit trước làm sạch",
+        "top": 236,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "4. Loại lỗi cơ học rõ ràng",
+        "top": 290,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "5. Chuẩn hóa, giữ nội dung kỹ thuật",
+        "top": 344,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "6. Loại cặp trùng holdout",
+        "top": 398,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "7. Loại cặp trùng train",
+        "top": 452,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "8. Loại cặp chỉ có URL/email trơ",
+        "top": 506,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "9. Ghi clean và cập nhật số lượng",
+        "top": 560,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      },
+      {
+        "title": "10. Audit sau và đối soát",
+        "top": 614,
+        "height": 48,
+        "needed": 35,
+        "body_lines": 1,
+        "font_size": 10
+      }
+    ],
+    "note_bottom": 731
+  },
+  {
+    "page": 4,
+    "id": "03_teacher",
+    "boxes": [
+      {
+        "title": "1. Dataset và EnViT5 pretrained",
+        "top": 128,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "2. Audit, preflight và baseline",
+        "top": 218,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "3. Train một LoRA chung hai hướng",
+        "top": 308,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "4. Checkpoint và vận hành",
+        "top": 398,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "5. Validation, review và chọn adapter",
+        "top": 488,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "6. Merge, lưu và nạp lại ORIGINAL",
+        "top": 578,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      }
+    ],
+    "note_bottom": 744
+  },
+  {
+    "page": 5,
+    "id": "04_teacher_ban_giao",
+    "boxes": [
+      {
+        "title": "1. Snapshot ORIGINAL đã lưu/nạp lại",
+        "top": 128,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "2. Báo chênh lệch merge trên validation",
+        "top": 218,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "3. prepare-release và teacher freeze2",
+        "top": 308,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "4. prepare-test-v2 và test freeze3",
+        "top": 398,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "5. Test model gốc và ORIGINAL",
+        "top": 488,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "6. handoff-v2 schema3/source-v2",
+        "top": 578,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      }
+    ],
+    "note_bottom": 744
+  },
+  {
+    "page": 6,
+    "id": "05_a10",
+    "boxes": [
+      {
+        "title": "1. Nhận teacher merged ORIGINAL",
+        "top": 128,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "2. Tạo A10/10 từ teacher 12/12",
+        "top": 218,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "3. Chép, lưu và kiểm snapshot",
+        "top": 308,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "4. Validation và tài nguyên",
+        "top": 398,
+        "height": 72,
+        "needed": 52,
+        "body_lines": 1,
+        "font_size": 11
+      },
+      {
+        "title": "5. Tra glossary trên 60 câu B",
+        "top": 488,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "6. Review, chọn A và freeze",
+        "top": 578,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      }
+    ],
+    "note_bottom": 744
+  },
+  {
+    "page": 7,
+    "id": "06_a_ban_giao",
+    "boxes": [
+      {
+        "title": "1. A10/10 và glossary đã được chọn",
+        "top": 128,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "2. Test A đã khóa",
+        "top": 218,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "3. Đối chiếu và quyết định sau test",
+        "top": 308,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "4. Handoff local cho bước tích hợp",
+        "top": 398,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      },
+      {
+        "title": "5. Tiếp nhận và giao diện còn chờ",
+        "top": 488,
+        "height": 72,
+        "needed": 66,
+        "body_lines": 2,
+        "font_size": 11
+      }
+    ],
+    "note_bottom": 654
+  }
+]

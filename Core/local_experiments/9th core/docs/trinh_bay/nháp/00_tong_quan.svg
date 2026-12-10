@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="33.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#53718d">9TH CORE  /  QUY TRÌNH VÀ KẾT QUẢ</text>
+<text x="38" y="63.900000000000006" font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#203348">Tổng quan Phase 1 - 2 - 3</text>
+<text x="38" y="85.45" font-family="Arial, sans-serif" font-weight="normal" font-size="10.5" fill="#203348">Từ dữ liệu Anh-Việt đến A10/10 và hồ sơ bàn giao local</text>
+<rect x="38" y="102" width="8" height="8" rx="2" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Đầu vào / xử lý</text>
+<rect x="191" y="102" width="8" height="8" rx="2" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="204" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Mốc kiểm</text>
+<rect x="309" y="102" width="8" height="8" rx="2" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="322" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Sản phẩm</text>
+<rect x="418" y="102" width="8" height="8" rx="2" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="431" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Còn chờ / giới hạn</text>
+<rect x="38" y="128" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="147.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">Nguồn dữ liệu</text>
+<text x="51" y="164.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Validation/test thật được khóa trước. Raw train sinh theo ba nhóm; giữ nguồn, quyền và bằng</text>
+<text x="51" y="178.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">chứng.</text>
+<path d="M297.6377952755906,201 V214 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="218" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="237.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">Phase 1: làm sạch, chốt và xuất dataset</text>
+<text x="51" y="254.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Python kiểm 10 bước. Xuất 71.791 train / 4.000 validation / 4.000 test; không chia lại membership.</text>
+<path d="M297.6377952755906,291 V304 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="308" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="327.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">Phase 2: fine-tune LoRA rồi merge</text>
+<text x="51" y="344.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">EnViT5 → adapter đã chọn → teacher merged ORIGINAL đầy đủ. Validation, khóa, test và bàn giao.</text>
+<path d="M297.6377952755906,381 V394 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="398" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="417.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">Phase 3: giảm block và kế thừa trọng số</text>
+<text x="51" y="434.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Teacher 12/12 → A10/10. Kiểm chép weights, validation, tài nguyên, review, khóa/test và handoff.</text>
+<path d="M297.6377952755906,471 V484 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="488" width="519.2755905511812" height="72" rx="8" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="51" y="507.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#28765c">Kết quả nghiên cứu đã bàn giao local</text>
+<text x="51" y="524.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Teacher ORIGINAL và A10/10 giữ nguyên. Glossary tra riêng trên câu B sau dịch, không sửa B.</text>
+<path d="M297.6377952755906,561 V574 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="578" width="519.2755905511812" height="72" rx="8" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="51" y="597.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#a44b4b">Bước tích hợp chưa hoàn tất</text>
+<text x="51" y="614.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">portable=false. Chưa xác nhận App Product tiếp nhận; UI/API/Phase 4 chưa triển khai.</text>
+<rect x="38" y="672" width="519.2755905511812" height="59" rx="8" fill="#f5f7fa" stroke="#c9d2dc" stroke-width=".8"/>
+<text x="51" y="690.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#203348">Nhánh glossary độc lập</text>
+<text x="51" y="709.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">Clean train IT → chuẩn bị batch → hỗ trợ tìm/định nghĩa thuật ngữ → Python kiểm/gộp → v50/r02. Hiện</text>
+<text x="51" y="722.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">3.105 mục, 50/240 batch; chưa duyệt nghĩa toàn bộ. Nhánh này không là điều kiện mở train teacher.</text>
+<text x="38" y="774.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#203348">Chi tiết: docs/TRINH_BAY_DU_AN.md</text>
+<text x="38" y="789.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#506275">Kết quả: COMPLETION Phase 2/3; manifest dataset; handoff từng phase.</text>
+<text x="38" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#607083">Mốc nội dung 08/12/2026  |  Bản thuyết minh, không tạo thực nghiệm mới</text>
+<text x="523" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#203348">1 / 7</text>
+</svg>

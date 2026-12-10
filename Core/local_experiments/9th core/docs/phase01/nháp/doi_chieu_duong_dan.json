@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-09",
+  "kind": "relocation-index-not-repinned-manifest",
+  "files": [
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh.md",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh.md",
+      "sha256": "539674b29689ae0a9db729ede8619d34adb4ecf8224587e492593c6f48811e7f",
+      "bytes": 6831
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh.pdf",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh.pdf",
+      "sha256": "d1becca572a797e9b0a149428f2cf4bb7d1e68ae25160193c144692f9be75def",
+      "bytes": 78339
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat.md",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat.md",
+      "sha256": "6d28cba00221950ded94ec9fea019b9e29b3ba253c216186f0b33743b58c6719",
+      "bytes": 3972
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat.pdf",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat.pdf",
+      "sha256": "00d300e45d80863d8d530a0f7daa4ed1aa7875a57c997ff04014d6336fd8d700",
+      "bytes": 56574
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat_v2.md",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat_v2.md",
+      "sha256": "0b7a30b7e6ae0e98ac14e01c32a069ac1ddb8acd1916dbfb14569baa31ef768a",
+      "bytes": 2188
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat_v2.pdf",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat_v2.pdf",
+      "sha256": "ebec6d086e41797806e07d884a91bed60d4e90031e6c0036e07c1b5b2509a92d",
+      "bytes": 55209
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat_v3.md",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat_v3.md",
+      "sha256": "4ecb50e62449f5cee780fa632ae6ac750154186992645796ffa049bf55eee689",
+      "bytes": 2188
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat_v3.pdf",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat_v3.pdf",
+      "sha256": "9d0e1ba1f45e636e351a1eaf0001762b2e41dc360b9bc697b43fedcc9e2a16ce",
+      "bytes": 55115
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat_v4.md",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat_v4.md",
+      "sha256": "23cd753ad50103b8ee786d5e2840237cf22519100d35f81b2c08302e7ba25274",
+      "bytes": 2110
+    },
+    {
+      "old_ref": "docs/phase01/so_do_quy_trinh_khai_quat_v4.pdf",
+      "new_ref": "docs/phase01/nháp/so_do_quy_trinh_khai_quat_v4.pdf",
+      "sha256": "cb02063e1009496f373737f56bfb53237f522cd04587d616ebb0e28aa6f47898",
+      "bytes": 54766
+    }
+  ],
+  "old_markdown_link_context": "Resolve old Markdown links against the old_ref parent; archived source bytes intentionally unchanged."
+}

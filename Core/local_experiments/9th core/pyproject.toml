@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==80.10.2", "wheel==0.47.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "core9-phase01"
+version = "0.1.0"
+description = "Local scaffold: real holdout first, generated train, Python checks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+core9-phase01 = "core9.phase01.cli:main"
+core9-phase02 = "core9.phase02.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["core9*"]

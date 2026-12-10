@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="33.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#53718d">9TH CORE  /  QUY TRÌNH VÀ KẾT QUẢ</text>
+<text x="38" y="63.900000000000006" font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#203348">Phase 3 | Tạo và đánh giá A10/10</text>
+<text x="38" y="85.45" font-family="Arial, sans-serif" font-weight="normal" font-size="10.5" fill="#203348">Giảm block, chép trọng số; không train lại hoặc chưng cất nhãn dịch</text>
+<rect x="38" y="102" width="8" height="8" rx="2" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Đầu vào / xử lý</text>
+<rect x="191" y="102" width="8" height="8" rx="2" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="204" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Mốc kiểm</text>
+<rect x="309" y="102" width="8" height="8" rx="2" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="322" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Sản phẩm</text>
+<rect x="418" y="102" width="8" height="8" rx="2" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="431" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Còn chờ / giới hạn</text>
+<rect x="38" y="128" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="147.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">1. Nhận teacher merged ORIGINAL</text>
+<text x="51" y="164.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Consumer kiểm handoff Phase 2/schema3/source-v2, refs/hash, tokenizer, dataset và protocol.</text>
+<path d="M297.6377952755906,201 V214 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="218" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="237.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">2. Tạo A10/10 từ teacher 12/12</text>
+<text x="51" y="254.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Cả encoder/decoder lấy block [0,1,2,4,5,6,7,9,10,11]. Giữ F16/F32 từng tensor, shared embedding</text>
+<text x="51" y="268.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">và lm_head riêng.</text>
+<path d="M297.6377952755906,291 V304 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="308" width="519.2755905511812" height="72" rx="8" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="51" y="327.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#a66a12">3. Chép, lưu và kiểm snapshot</text>
+<text x="51" y="344.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">create-a/verify-a đã đạt 24/24. Đúng phép chép không tự chứng minh chất lượng mọi câu dịch.</text>
+<path d="M297.6377952755906,381 V394 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="398" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="417.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">4. Validation và tài nguyên</text>
+<text x="51" y="434.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">8.000 đầu ra validation; teacher/A mỗi bên cùng 60 ID × 3 lượt benchmark theo máy/protocol đã ghi.</text>
+<path d="M297.6377952755906,471 V484 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="488" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="507.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">5. Tra glossary trên 60 câu B</text>
+<text x="51" y="524.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Model sinh B → matcher tìm span → tra nghĩa. Không sửa B/input/model; không phân nghĩa theo</text>
+<text x="51" y="538.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">ngữ cảnh.</text>
+<path d="M297.6377952755906,561 V574 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="578" width="519.2755905511812" height="72" rx="8" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="51" y="597.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#a66a12">6. Review, chọn A và freeze</text>
+<text x="51" y="614.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">60 mẫu: 40 acceptable/20 problem do trợ lý đối chiếu theo ủy quyền. Chủ dự án chọn A cùng các</text>
+<text x="51" y="628.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">hạn chế, khóa trước test.</text>
+<rect x="38" y="672" width="519.2755905511812" height="72" rx="8" fill="#f5f7fa" stroke="#c9d2dc" stroke-width=".8"/>
+<text x="51" y="690.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#203348">Đánh đổi đã ghi</text>
+<text x="51" y="709.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">Teacher 275.102.976 → A 242.065.152 tham số duy nhất. A giảm metric so teacher; validation có 7</text>
+<text x="51" y="722.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">cap-hit/thiếu EOS. Glossary tạm 3.105 mục, 50/240 batch, chưa duyệt nghĩa toàn bộ. B/C/D và phục hồi</text>
+<text x="51" y="735.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">chưa kích hoạt.</text>
+<text x="38" y="774.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#203348">Chi tiết: docs/trinh_bay/PHASE03.md</text>
+<text x="38" y="789.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#506275">candidate/manifest.json, validation/report.json, review và freeze Phase 3.</text>
+<text x="38" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#607083">Mốc nội dung 08/12/2026  |  Bản thuyết minh, không tạo thực nghiệm mới</text>
+<text x="523" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#203348">6 / 7</text>
+</svg>

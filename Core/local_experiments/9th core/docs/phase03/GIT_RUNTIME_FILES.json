@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "kind": "git-runtime-publication-selection",
+  "run_id": "a10-10-20261207-001",
+  "selection_date": "2026-12-08",
+  "phase03_handoff": {
+    "ref": "jobs/phase03/a10-10-20261207-001/handoff/phase04-handoff.json",
+    "sha256": "88fe083bb492393468d7c6ab80b161239b9d53d81d263ad6a28cafc83bfca6a2",
+    "portable": false
+  },
+  "files": [
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/benchmark-a/report.json",
+      "bytes": 41882,
+      "sha256": "8bd32b02f3d2d18dbf1552a3219cbc2725995a64612c8d76e9d60c158cf6d468",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/benchmark-teacher/report.json",
+      "bytes": 41875,
+      "sha256": "164d0bb20b06e2c337331e8a09ad0a0abcea52ef26b94177399e3625eb5c92c2",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/config.json",
+      "bytes": 1733,
+      "sha256": "f8bac1b92a8cfb505b59c5f37bb3568e25cdaefd2443dcb71035b7336dc2ca5f",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/generation_config.json",
+      "bytes": 149,
+      "sha256": "34f49d5043dafc40ac0f60a26f3ba19690bd2f2f4ea4957bdafa51d05feee63e",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/manifest.json",
+      "bytes": 64756,
+      "sha256": "7eb59ceda217f983474de8ca3ec04ffffb0cec048724673330294b552352df9c",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/model.safetensors",
+      "bytes": 547073016,
+      "sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+      "git_storage": "lfs"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/special_tokens_map.json",
+      "bytes": 1164,
+      "sha256": "5fba4efb01c8bf3599a86cbf4ad1164688baed1ce88a1fc691a93ecbbc150b4a",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/spiece.model",
+      "bytes": 1102207,
+      "sha256": "3b4eda923bbac1726e8fda66254a8783ecc705be5577149ee8c98074efdb5de5",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/tokenizer.json",
+      "bytes": 6407863,
+      "sha256": "a8e295fc68ea5e19e71dd40c0a235388a9003412b0501f9a068845d4d0e5d7e6",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/candidate/tokenizer_config.json",
+      "bytes": 7152,
+      "sha256": "ef3eda1059e41f3a40edf148131e4b2d0620e683cf6a36c915d8889856a42322",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/compatibility/generation-config-loader-v1.json",
+      "bytes": 344,
+      "sha256": "54997213b2b7c9dceaeeca0bc0832648512cb5b19ba4981928cdf4bfb2bdfa5f",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/handoff/decision.json",
+      "bytes": 4209,
+      "sha256": "2833f3222e227375485965d4280670797c87538120a0541da7080695d5cc1200",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/handoff/phase04-handoff.json",
+      "bytes": 4593,
+      "sha256": "88fe083bb492393468d7c6ab80b161239b9d53d81d263ad6a28cafc83bfca6a2",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/lookup/package.json",
+      "bytes": 701796,
+      "sha256": "5e08fe3fefe665d7732d91197ecaffad11166a0108650f562c4370d1540af472",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/lookup/report.json",
+      "bytes": 1154,
+      "sha256": "09dafdfe1d312d18e5f2f79497e307bff07825a3f55dee2ab1a84b6cb2231323",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/release/freeze.json",
+      "bytes": 11162,
+      "sha256": "d62ade83f382377698cdc99b6ef49f2f0eb55bc5f16fb4afbedc486477e32698",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/release/review.json",
+      "bytes": 16196,
+      "sha256": "8a1e3c62c356ca26dfdedcbcab2c18950c456e9f7b624d960420e34f837547a5",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/test/comparison.json",
+      "bytes": 5469,
+      "sha256": "9c2089d9b5cfbc7ff9c6e0537a429a03abe8e1be9cc40a3e5b44ddd4f8d333b4",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/test/report.json",
+      "bytes": 5066,
+      "sha256": "0b18b80c8e0a2e9650bc8e85159b0fd4178b5d9786e205a5c342c93a91c24f72",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/validation/comparison.json",
+      "bytes": 5476,
+      "sha256": "42d82ac77435cf2f429d7eb4a9280aab469d63a11cbb599e4aee1ccba322d877",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/validation/report.json",
+      "bytes": 4585,
+      "sha256": "2a8c52d1720f4a8629aa7bb0d5c929283198a8e5fafa7bab1f8aa57b7e52a1b8",
+      "git_storage": "git"
+    },
+    {
+      "ref": "jobs/phase03/a10-10-20261207-001/verification/report.json",
+      "bytes": 24647,
+      "sha256": "8fb556dbec80cfd2d34d4253ed61170812b95c65b4071b66b8966118430d2362",
+      "git_storage": "git"
+    }
+  ],
+  "scope": "A/tokenizer + frozen glossary bundle + current handoff/decision and compact evaluation metadata; existing source/docs/config additionally follow normal Git rules",
+  "not_full_provenance_closure": true,
+  "omitted": [
+    "train/validation/test corpora",
+    "prediction JSONL",
+    "review sample source/reference texts",
+    "teacher weights and source handoff closure",
+    "optimizer/checkpoint/cache/logs",
+    "old phase01 export manifests and historical doc bundles"
+  ],
+  "runtime_on_receiver_tested": false,
+  "stage_commit_push_done": false,
+  "git_lfs_objects_uploaded": false,
+  "rights_distribution_review_note": "Project publication permission exists; selected content/size/underlying distribution rights must still be checked for actual publication per docs/GITHUB.md; this inventory is not evidence of a completed upload."
+}

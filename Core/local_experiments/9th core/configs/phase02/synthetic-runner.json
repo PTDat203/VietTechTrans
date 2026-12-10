@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic_cpu",
+  "epochs": 2,
+  "accumulation": 2,
+  "checkpoint_updates": 2,
+  "logging_updates": 1,
+  "seed": 42,
+  "data_seed": 42
+}

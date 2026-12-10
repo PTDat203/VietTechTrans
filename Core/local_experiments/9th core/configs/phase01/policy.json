@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "targets": {
+    "train": {"general": 24000, "it_communication": 24000, "it_technical": 24000},
+    "validation": {"general": 1334, "it_communication": 1333, "it_technical": 1333},
+    "test": {"general": 1333, "it_communication": 1334, "it_technical": 1333}
+  }
+}

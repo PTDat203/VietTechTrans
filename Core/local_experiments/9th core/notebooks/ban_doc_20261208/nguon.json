@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-08",
+  "kind": "notebook-reading-edition-not-execution-evidence",
+  "files": [
+    {
+      "source_ref": "notebooks/phase01/01_khoa_validation_test.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase01/01_khoa_validation_test.ipynb",
+      "source_sha256": "70f626c4d21c8fcc6add56f488b0c6b6d9508d61347482024ac2c4401036bae7",
+      "edition_ref": "notebooks/ban_doc_20261208/phase01/01_khoa_validation_test.ipynb",
+      "edition_sha256": "31001748bf974e811727bd5b221aa14cad7e0bf9c1237e40fc0130737cfc8f85",
+      "code_cells": 5,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase01/02_tiep_nhan_raw.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase01/02_tiep_nhan_raw.ipynb",
+      "source_sha256": "dded834c383627181c1c41ec933ebde40b4044d3c32ed61f8bdac755f07a51d2",
+      "edition_ref": "notebooks/ban_doc_20261208/phase01/02_tiep_nhan_raw.ipynb",
+      "edition_sha256": "72dbfcc1362025318ea6f8ba4cb56496de99f28c0f8a094e2e71aa6d53a1631c",
+      "code_cells": 5,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase01/03_lam_sach_va_audit.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase01/03_lam_sach_va_audit.ipynb",
+      "source_sha256": "ecc8ef4939e5462663648d35739c9b7866b047ecd9fbd4463505838a65733ccb",
+      "edition_ref": "notebooks/ban_doc_20261208/phase01/03_lam_sach_va_audit.ipynb",
+      "edition_sha256": "194953c2d8f32bf5a3aad0b30bcb078e4ba480a11e696b816bcb773341e1fb73",
+      "code_cells": 7,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase01/04_chot_train.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase01/04_chot_train.ipynb",
+      "source_sha256": "45e7e174441f9a7216c814bed8aab339603c3966b3b51c7db673b681ef8cc7af",
+      "edition_ref": "notebooks/ban_doc_20261208/phase01/04_chot_train.ipynb",
+      "edition_sha256": "47394baf14c64fc53c8d388ff2d3122fa17cb6af6f0eee5fab5f0e58f2a3238b",
+      "code_cells": 4,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase01/05_xuat_va_kiem_split.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase01/05_xuat_va_kiem_split.ipynb",
+      "source_sha256": "4c9324a2a7771a2c4fe92a4877f75d5f40acd1f2d17b003eae5960c26e02802d",
+      "edition_ref": "notebooks/ban_doc_20261208/phase01/05_xuat_va_kiem_split.ipynb",
+      "edition_sha256": "cc6988da8b36f79c28ffb21b993b07d43f1cf0cb6e3fe1c2e85e06feda5a6197",
+      "code_cells": 5,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase01/06_glossary.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase01/06_glossary.ipynb",
+      "source_sha256": "13f7819baa87df3a33a17d7b6e98a5f0687a73b59c7d194e8ad92daf65fa0a06",
+      "edition_ref": "notebooks/ban_doc_20261208/phase01/06_glossary.ipynb",
+      "edition_sha256": "ac76d2333e483a039738203cc33a8d05b125cdfb4c2cbb4671cc20570b40e246",
+      "code_cells": 7,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase02/01_chuan_bi_va_baseline.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase02/01_chuan_bi_va_baseline.ipynb",
+      "source_sha256": "038606daa17150966203d21f995bc611d5b3d1a6c1df2fc0c59530bcc691dcb1",
+      "edition_ref": "notebooks/ban_doc_20261208/phase02/01_chuan_bi_va_baseline.ipynb",
+      "edition_sha256": "abb1cbf81040de67ed0d0bedaec9c56328270700b8d8292c64adb7ac4498fe6c",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [
+        4
+      ],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase02/02_train_va_pause_resume.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase02/02_train_va_pause_resume.ipynb",
+      "source_sha256": "81dac6d8ad9fdcdeb15941701c84dd56109a5ee5eb6387e70c67bb3f50b5c76c",
+      "edition_ref": "notebooks/ban_doc_20261208/phase02/02_train_va_pause_resume.ipynb",
+      "edition_sha256": "2c1ce05a8f7500b7b209af00dd5fbecc4717c18723133ec23f9037bf39f8ce10",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [
+        4
+      ],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase02/03_danh_gia_va_chon_teacher.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase02/03_danh_gia_va_chon_teacher.ipynb",
+      "source_sha256": "276a532be79da887d52babde8e0bc4e24fc4b826773a99b82f2e0684dc1ccb36",
+      "edition_ref": "notebooks/ban_doc_20261208/phase02/03_danh_gia_va_chon_teacher.ipynb",
+      "edition_sha256": "c06cff3ee7f9eb3bb0470184c5596b5bde6c664d21d8e12d1441b5fc34cdb934",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [
+        4
+      ],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase02/04_merge_va_kiem_lai.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase02/04_merge_va_kiem_lai.ipynb",
+      "source_sha256": "2a38876a752088af80db9481bd258e1be56320c60427a81d8da308e937944dc0",
+      "edition_ref": "notebooks/ban_doc_20261208/phase02/04_merge_va_kiem_lai.ipynb",
+      "edition_sha256": "f3f83225761c4c630b26fa21f1751bcaf0a8007a76ba42cac49c86a679b66d83",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [
+        4
+      ],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase02/05_khoa_va_test_cuoi.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase02/05_khoa_va_test_cuoi.ipynb",
+      "source_sha256": "30498324ab726a0c2cfeb459ef5e30284f36b2c5694f07aef9458bbd68955194",
+      "edition_ref": "notebooks/ban_doc_20261208/phase02/05_khoa_va_test_cuoi.ipynb",
+      "edition_sha256": "db7253c862f311abd7d61f945ca050bb3288291ee38e25b99684537d49f8026c",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [
+        4
+      ],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase02/06_ban_giao_phase03.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase02/06_ban_giao_phase03.ipynb",
+      "source_sha256": "aecd1464349a86d7f34c65393632f93d4c6421e619dd904fdfb8add9e787564d",
+      "edition_ref": "notebooks/ban_doc_20261208/phase02/06_ban_giao_phase03.ipynb",
+      "edition_sha256": "4778b958f06a3c0082e5d28ea8e023dfabd5f207454d0556ca7c6a037819279e",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [
+        4
+      ],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase03/01_moc_va_trang_thai.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase03/01_moc_va_trang_thai.ipynb",
+      "source_sha256": "302d4667a2991e236d85ccc1b474e25b438892f619c41a96a6a43c2490a6f28d",
+      "edition_ref": "notebooks/ban_doc_20261208/phase03/01_moc_va_trang_thai.ipynb",
+      "edition_sha256": "38c7df8d17aad3db7267ab1e4ee93ba8290cce4a211c91bd0f07fc53fa3427aa",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase03/02_nguon_teacher.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase03/02_nguon_teacher.ipynb",
+      "source_sha256": "e9574a70f15865354184f7e7c8f414fb4e57812601159bf752ba81f41c04a61f",
+      "edition_ref": "notebooks/ban_doc_20261208/phase03/02_nguon_teacher.ipynb",
+      "edition_sha256": "852100f8a0869e28fdbdf8178fb18cc61f064367a76b5f73543aa360ff874710",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase03/03_ke_thua_va_snapshot.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase03/03_ke_thua_va_snapshot.ipynb",
+      "source_sha256": "170f3e0dc2263ab48a916a252a01dd83c33adfa85acade535383e86b9e00ccc2",
+      "edition_ref": "notebooks/ban_doc_20261208/phase03/03_ke_thua_va_snapshot.ipynb",
+      "edition_sha256": "46d9a6dd16ef68aee13a5b0f8c7edc8a2236d30825fe55187c633dd31e931f19",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase03/04_chat_luong_validation.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase03/04_chat_luong_validation.ipynb",
+      "source_sha256": "bea76d905d6a9df87f46fc3833a0da8378d8d68ce1c6881fed91c572dec30cd1",
+      "edition_ref": "notebooks/ban_doc_20261208/phase03/04_chat_luong_validation.ipynb",
+      "edition_sha256": "0cb284622dceef3026a09a34bcbfe1ce2f34664c0620f9cbdba0d6230217684e",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase03/05_tai_nguyen_va_glossary.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase03/05_tai_nguyen_va_glossary.ipynb",
+      "source_sha256": "79f625fc19b644eb85259bfdc7bc3b32ed04fc5c24f6a45a12bbdb39f766db9e",
+      "edition_ref": "notebooks/ban_doc_20261208/phase03/05_tai_nguyen_va_glossary.ipynb",
+      "edition_sha256": "336a06ca33f511cfeb617e1ca4c9e5c83f3c1c1f253fed5465e63f81bb3549b0",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    },
+    {
+      "source_ref": "notebooks/phase03/06_khoa_test_ban_giao.ipynb",
+      "source_snapshot": "artifacts/editorial-terms-20261208-001/source-at-edition/notebooks/phase03/06_khoa_test_ban_giao.ipynb",
+      "source_sha256": "e1bb5a37276a5de0f4a2e6228e840928f434e6ffcd8f6863391baec010fa21f0",
+      "edition_ref": "notebooks/ban_doc_20261208/phase03/06_khoa_test_ban_giao.ipynb",
+      "edition_sha256": "4566f626394b7e6c4325bc3dc14b7aa10aae555b723d584f47f59729e55b2151",
+      "code_cells": 2,
+      "code_outputs_execution_metadata_preserved": true,
+      "omitted_markdown_cells": [],
+      "new_kernel_execution": false
+    }
+  ]
+}

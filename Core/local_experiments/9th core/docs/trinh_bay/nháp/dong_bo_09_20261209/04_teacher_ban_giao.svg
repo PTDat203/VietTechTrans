@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="33.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#53718d">9TH CORE  /  QUY TRÌNH VÀ KẾT QUẢ</text>
+<text x="38" y="63.900000000000006" font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#203348">Phase 2 | Đối chiếu, test, bàn giao</text>
+<text x="38" y="85.45" font-family="Arial, sans-serif" font-weight="normal" font-size="10.5" fill="#203348">Notebook 04: validation; 05: test; 06: bàn giao Phase 3</text>
+<rect x="38" y="102" width="8" height="8" rx="2" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Đầu vào / xử lý</text>
+<rect x="191" y="102" width="8" height="8" rx="2" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="204" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Mốc kiểm</text>
+<rect x="309" y="102" width="8" height="8" rx="2" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="322" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Sản phẩm</text>
+<rect x="418" y="102" width="8" height="8" rx="2" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="431" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Còn chờ / giới hạn</text>
+<rect x="38" y="128" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="147.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">04. So sánh validation với baseline</text>
+<text x="51" y="164.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Model gốc trước train so với teacher ORIGINAL đã train và merge. Hai hướng, toàn tập và ba nhóm.</text>
+<path d="M297.6377952755906,201 V214 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="218" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="237.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">04. Điểm và ví dụ bản dịch</text>
+<text x="51" y="254.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">chrF++/BLEU, chênh lệch teacher−baseline; bốn ví dụ validation minh họa tăng/giảm, không dùng</text>
+<text x="51" y="268.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">câu test để điều chỉnh.</text>
+<path d="M297.6377952755906,291 V304 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="308" width="519.2755905511812" height="72" rx="8" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="51" y="327.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#a66a12">05. Teacher đã khóa, test source-v2</text>
+<text x="51" y="344.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Giữ freeze2/freeze3 đã có. Source tối đa 605 token, không cắt/bỏ input; trần sinh 391. Không đổi</text>
+<text x="51" y="358.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">recipe train327/target55.</text>
+<path d="M297.6377952755906,381 V394 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="398" width="519.2755905511812" height="72" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="417.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#3468a0">05. So sánh test trước/sau train</text>
+<text x="51" y="434.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Mỗi model 8.000 output từ 4.000 cặp; tính đủ cap-hit/thiếu EOS. Teacher giảm điểm tổng cả hai</text>
+<text x="51" y="448.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">hướng.</text>
+<path d="M297.6377952755906,471 V484 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="488" width="519.2755905511812" height="72" rx="8" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="51" y="507.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#28765c">06. Bàn giao teacher ORIGINAL</text>
+<text x="51" y="524.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Handoff-v2 schema3/source-v2, model/tokenizer/config và refs/hash đầy đủ. Snapshot merged</text>
+<text x="51" y="538.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">không cần adapter rời.</text>
+<path d="M297.6377952755906,561 V574 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="578" width="519.2755905511812" height="72" rx="8" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="51" y="597.8" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#a44b4b">06. Giữ giới hạn và lịch sử</text>
+<text x="51" y="614.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">Không dùng test chọn lại teacher. View chưa đối chiếu reference với corpus gốc; producer có phạm</text>
+<text x="51" y="628.9" font-family="Arial, sans-serif" font-weight="normal" font-size="11" fill="#203348">vi kiểm riêng.</text>
+<rect x="38" y="672" width="519.2755905511812" height="72" rx="8" fill="#f5f7fa" stroke="#c9d2dc" stroke-width=".8"/>
+<text x="51" y="690.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#203348">Hai phép so sánh và cách tính chênh lệch</text>
+<text x="51" y="709.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">Notebook 03 so cùng model đã học trước/sau merge. Notebook 04–05 so model gốc trước train với teacher</text>
+<text x="51" y="722.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">sau train đã merge; Δ=teacher−baseline. Cờ accepted=false theo tiêu chí cũ giữ nguyên. Các bảng đọc</text>
+<text x="51" y="735.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">report/predictions đã lưu, không chạy lại model.</text>
+<text x="38" y="774.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#203348">Chi tiết: notebooks/ban_doc_20261209/phase02/README.md</text>
+<text x="38" y="789.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#506275">release/test-source-v2/phase03-handoff.json (từ run root Phase 2).</text>
+<text x="38" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#607083">Mốc nội dung 09/12/2026  |  Bản thuyết minh, không tạo thực nghiệm mới</text>
+<text x="523" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#203348">5 / 7</text>
+</svg>

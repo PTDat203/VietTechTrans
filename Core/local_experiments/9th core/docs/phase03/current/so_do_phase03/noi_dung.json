@@ -1,0 +1,74 @@
+{
+  "phase": "03",
+  "title": "Teacher 12/12 → A10/10",
+  "subtitle": "Giảm block, chép trọng số; không train lại hoặc sinh nhãn teacher",
+  "cards": [
+    {
+      "top": 112,
+      "height": 68,
+      "title": "01. Mục tiêu và kết quả tổng quan",
+      "body": "Giảm số block để tạo A nhỏ hơn, chấp nhận đánh đổi chất lượng.\nTham số duy nhất: 275.102.976 → 242.065.152.\nWeights: 625.737.120 → 547.073.016 byte; không suy cùng tỷ lệ RAM/VRAM.",
+      "role": "main",
+      "size": 9.2
+    },
+    {
+      "top": 188,
+      "height": 68,
+      "title": "02. Nhận đúng teacher ORIGINAL và đầu vào",
+      "body": "Teacher đã fine-tune LoRA rồi merge ở Phase 2; 12 encoder / 12 decoder.\nKiểm handoff schema3/source-v2, refs/hash, tokenizer/config và protocol.\nGiữ validation/test đã khóa; test đã được mở ở Phase 2.",
+      "role": "main",
+      "size": 9.2
+    },
+    {
+      "top": 264,
+      "height": 151,
+      "title": "03. Tạo A10/10 và kiểm phép chép đã lưu",
+      "body": "Bỏ block nguồn 3 và 8 (đếm từ 0); encoder/decoder dùng cùng mapping:",
+      "role": "gate",
+      "size": 9.2,
+      "mapping": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11
+      ],
+      "mapping_note": "Chép nguyên tensor, giữ shape và F16/F32; không cộng hoặc lấy trung bình.\nTeacher block 4 → A block 3; giữ tokenizer, shared embedding và lm_head riêng."
+    },
+    {
+      "top": 427,
+      "height": 88,
+      "title": "04. Validation: teacher so A10/10",
+      "body": "Toàn tập, chrF++ / BLEU: teacher ORIGINAL → A.\nEN→VI: 58.21 / 34.25 → 57.02 / 32.99.\nVI→EN: 60.76 / 29.87 → 57.17 / 25.28.\n8.000 output/model; A có 7 cap-hit; Δ = A − teacher; bốn ví dụ dịch.",
+      "role": "main",
+      "size": 9.2
+    },
+    {
+      "top": 527,
+      "height": 100,
+      "title": "05. Tài nguyên và ví dụ tra glossary",
+      "body": "Median/P95: 0,341/1,615 → 0,305/1,352 giây trên máy/protocol đã ghi.\nCùng 60 ID × 3 lượt; không suy tốc độ CPU/UI hoặc thiết bị khác.\nGlossary v50/r02: 3.105 mục, 50/240 batch; chưa duyệt hết nghĩa.\nTra câu B nguyên văn, không sửa B; bốn ví dụ và lỗi phân nghĩa còn giữ.\nReview 60 mẫu: 40 acceptable/20 problem; chủ dự án chọn A rồi freeze.",
+      "role": "main",
+      "size": 9
+    },
+    {
+      "top": 639,
+      "height": 90,
+      "title": "06. Test A đã khóa và bàn giao local",
+      "body": "EN→VI: 58.33 / 33.91 → 56.54 / 32.15.\nVI→EN: 60.91 / 29.38 → 57.16 / 25.23.\nĐủ 8.000 output; A có 13 cap-hit/thiếu EOS; không dùng test chọn lại.\nNhận model/tokenizer, glossary, freeze/test, quyết định và refs/hash.\nphase04-handoff.json: portable=false; chưa xác nhận app nhận/Phase 4.",
+      "role": "done",
+      "size": 8.9
+    }
+  ],
+  "note": {
+    "top": 741,
+    "height": 55,
+    "size": 8.8,
+    "body": "Mapping là cấu hình đã chọn, chưa chứng minh tối ưu; chép đúng không bảo đảm chất lượng. Phần đọc test chưa đối chiếu reference với corpus gốc. B/C/D và huấn luyện phục hồi chưa kích hoạt."
+  }
+}

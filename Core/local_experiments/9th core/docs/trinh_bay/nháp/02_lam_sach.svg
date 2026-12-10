@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2755905511812 841.8897637795277">
+<rect width="100%" height="100%" fill="white"/>
+<text x="38" y="33.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#53718d">9TH CORE  /  QUY TRÌNH VÀ KẾT QUẢ</text>
+<text x="38" y="63.900000000000006" font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#203348">Phase 1 | 10 bước làm sạch</text>
+<text x="38" y="85.45" font-family="Arial, sans-serif" font-weight="normal" font-size="10.5" fill="#203348">Luồng Python; giữ raw và đối soát số liệu sau mỗi batch</text>
+<rect x="38" y="102" width="8" height="8" rx="2" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Đầu vào / xử lý</text>
+<rect x="191" y="102" width="8" height="8" rx="2" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="204" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Mốc kiểm</text>
+<rect x="309" y="102" width="8" height="8" rx="2" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="322" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Sản phẩm</text>
+<rect x="418" y="102" width="8" height="8" rx="2" fill="#fceeee" stroke="#a44b4b" stroke-width=".8"/>
+<text x="431" y="106.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#203348">Còn chờ / giới hạn</text>
+<rect x="38" y="128" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="143.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">1. Tiếp nhận raw</text>
+<text x="51" y="158.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Kiểm nguồn, target và binding của file/batch được chỉ định.</text>
+<path d="M297.6377952755906,177 V181 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="182" width="519.2755905511812" height="48" rx="8" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="51" y="197.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#a66a12">2. Kiểm cấu trúc và nhóm</text>
+<text x="51" y="212.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Đối chiếu batch_id, trường/kiểu, group và số lượng; sai contract thì dừng.</text>
+<path d="M297.6377952755906,231 V235 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="236" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="251.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">3. Audit trước làm sạch</text>
+<text x="51" y="266.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Ghi số nhận và tín hiệu bất thường; tín hiệu không tự thành rule loại.</text>
+<path d="M297.6377952755906,285 V289 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="290" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="305.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">4. Loại lỗi cơ học rõ ràng</text>
+<text x="51" y="320.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Rỗng, control không hợp lệ, ký tự thay thế hoặc literal không an toàn.</text>
+<path d="M297.6377952755906,339 V343 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="344" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="359.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">5. Chuẩn hóa, giữ nội dung kỹ thuật</text>
+<text x="51" y="374.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">NFC ngoài literal; giữ code, lệnh, path và placeholder.</text>
+<path d="M297.6377952755906,393 V397 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="398" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="413.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">6. Loại cặp trùng holdout</text>
+<text x="51" y="428.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">So cả EN và VI sau chuẩn hóa; không loại chỉ vì trùng một phía.</text>
+<path d="M297.6377952755906,447 V451 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="452" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="467.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">7. Loại cặp trùng train</text>
+<text x="51" y="482.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">So trong batch và với accepted-train trước; một cặp chỉ tính một lần.</text>
+<path d="M297.6377952755906,501 V505 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="506" width="519.2755905511812" height="48" rx="8" fill="#edf3ff" stroke="#3468a0" stroke-width=".8"/>
+<text x="51" y="521.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#3468a0">8. Loại cặp chỉ có URL/email trơ</text>
+<text x="51" y="536.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Chỉ khi cả hai vế là địa chỉ trơ đúng mẫu, không loại câu có nội dung.</text>
+<path d="M297.6377952755906,555 V559 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="560" width="519.2755905511812" height="48" rx="8" fill="#e6f5ef" stroke="#28765c" stroke-width=".8"/>
+<text x="51" y="575.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#28765c">9. Ghi clean và cập nhật số lượng</text>
+<text x="51" y="590.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Commit nhất quán; replay không cộng lại accepted/counts.</text>
+<path d="M297.6377952755906,609 V613 m-3,-4 l3,4 l3,-4" fill="none" stroke="#768798" stroke-width="1"/>
+<rect x="38" y="614" width="519.2755905511812" height="48" rx="8" fill="#fff3df" stroke="#a66a12" stroke-width=".8"/>
+<text x="51" y="629.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#a66a12">10. Audit sau và đối soát</text>
+<text x="51" y="644.0" font-family="Arial, sans-serif" font-weight="normal" font-size="10" fill="#203348">Đối chiếu số vào, số loại theo nguyên nhân, số giữ và lũy kế từng nhóm.</text>
+<rect x="38" y="672" width="519.2755905511812" height="59" rx="8" fill="#f5f7fa" stroke="#c9d2dc" stroke-width=".8"/>
+<text x="51" y="690.9" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#203348">Giới hạn kết luận</text>
+<text x="51" y="709.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">72.000 raw → 71.791 clean; lần này loại 209 cặp trùng train. Kiểm cơ học không chứng minh đã duyệt lại</text>
+<text x="51" y="722.27" font-family="Arial, sans-serif" font-weight="normal" font-size="10.3" fill="#203348">nghĩa, nhóm hoặc mọi cặp gần trùng.</text>
+<text x="38" y="774.1" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#203348">Chi tiết: docs/phase01/current/WORKFLOW.md</text>
+<text x="38" y="789.65" font-family="Arial, sans-serif" font-weight="normal" font-size="8.5" fill="#506275">data/train/processed/official/manual-v1/report.json</text>
+<text x="38" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#607083">Mốc nội dung 08/12/2026  |  Bản thuyết minh, không tạo thực nghiệm mới</text>
+<text x="523" y="822.2" font-family="Arial, sans-serif" font-weight="normal" font-size="8" fill="#203348">3 / 7</text>
+</svg>

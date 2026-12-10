@@ -1,0 +1,314 @@
+{
+  "accept_partial_unreviewed_glossary": true,
+  "decision": "use-A-10-10",
+  "items": [
+    {
+      "sample_id": "56eab530316311e10f02c5e921a03e843b1e0c862a29fb1a00387780a54543a9/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ yêu cầu đặt vé tàu; khác mua/đặt trong reference không làm mất ý nguồn."
+    },
+    {
+      "sample_id": "56eab530316311e10f02c5e921a03e843b1e0c862a29fb1a00387780a54543a9/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ yêu cầu giúp mua vé tàu; đúng câu nguồn tiếng Việt."
+    },
+    {
+      "sample_id": "22527f1b7e19d131c7de1f2c89667fe0745e1f68d8e9d6c0f6f85e896c21c435/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ lời nhắc, uống thuốc, 7 giờ tối và hai tuần."
+    },
+    {
+      "sample_id": "22527f1b7e19d131c7de1f2c89667fe0745e1f68d8e9d6c0f6f85e896c21c435/vi_to_en",
+      "rating": "problem",
+      "note": "Đổi lời nhờ nhắc uống thuốc thành câu mô tả The reminder is; teacher còn giữ Please remind me."
+    },
+    {
+      "sample_id": "61a77e010b4f2161cb0f00f94ebafdaa6883b0a1cf06017a33243dab29806cf4/en_to_vi",
+      "rating": "problem",
+      "note": "contact lense bị dịch lense liên hệ thay vì kính áp tròng; lỗi giống teacher, nguồn có typo lense."
+    },
+    {
+      "sample_id": "61a77e010b4f2161cb0f00f94ebafdaa6883b0a1cf06017a33243dab29806cf4/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ yêu cầu giải thích kính áp tròng."
+    },
+    {
+      "sample_id": "087a5205f77ac9cd58671df51d0f1cfe7d05189fff8596a9114c3ee12bc4ed16/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ yêu cầu đánh thức lúc 8 giờ."
+    },
+    {
+      "sample_id": "087a5205f77ac9cd58671df51d0f1cfe7d05189fff8596a9114c3ee12bc4ed16/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ yêu cầu đánh thức lúc tám giờ."
+    },
+    {
+      "sample_id": "2be273d521e15ba3dffa5c954536baaaa939f99909f399fbdb01f6073a8a9c2a/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ lời nhờ đặt thức ăn; câu lịch sự theo cách diễn đạt tiếng Việt."
+    },
+    {
+      "sample_id": "2be273d521e15ba3dffa5c954536baaaa939f99909f399fbdb01f6073a8a9c2a/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ lời nhờ đặt thức ăn và dạng câu hỏi."
+    },
+    {
+      "sample_id": "3643b511222c2636abe0b6bb86a40dbce59250c30a50269af07ebfbc8e81eaf9/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ câu hỏi danh sách trong sổ tay; thiếu dấu hỏi không làm đổi nội dung."
+    },
+    {
+      "sample_id": "3643b511222c2636abe0b6bb86a40dbce59250c30a50269af07ebfbc8e81eaf9/vi_to_en",
+      "rating": "problem",
+      "note": "Mất dạng câu hỏi và sai diễn đạt There are any lists; teacher giữ What lists are in my notebook?."
+    },
+    {
+      "sample_id": "6e578b894839b2c0b89c4affed12cf59a2d9d2146b9a4fde7ac0ed54a7805474/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ nhận xét quá sáng; this chưa có ngữ cảnh chỉ định cụ thể."
+    },
+    {
+      "sample_id": "6e578b894839b2c0b89c4affed12cf59a2d9d2146b9a4fde7ac0ed54a7805474/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ ý quá sáng."
+    },
+    {
+      "sample_id": "fbfeea29613d7a4c5d27daca4c9a39f5a79a716d3fcd71edeabc4ac45f1849f1/en_to_vi",
+      "rating": "problem",
+      "note": "is to be replied to/cần được trả lời thành sẽ được trả lời, chuyển yêu cầu thành dự đoán; lỗi giống teacher."
+    },
+    {
+      "sample_id": "fbfeea29613d7a4c5d27daca4c9a39f5a79a716d3fcd71edeabc4ac45f1849f1/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ yêu cầu trả lời toàn bộ email trong khung 10 giờ tối–9 giờ sáng."
+    },
+    {
+      "sample_id": "2899fd13d8395587eb10da3e79432162bdffd82fa053ae1d6b61ac6f1ca785dd/en_to_vi",
+      "rating": "acceptable",
+      "note": "Tương cà là cách gọi phù hợp ketchup; giữ hành động thêm vào danh sách."
+    },
+    {
+      "sample_id": "2899fd13d8395587eb10da3e79432162bdffd82fa053ae1d6b61ac6f1ca785dd/vi_to_en",
+      "rating": "acceptable",
+      "note": "Tomato sauce khớp sốt cà chua trong nguồn Việt; khác ketchup ở reference chưa tự là lỗi của hướng này."
+    },
+    {
+      "sample_id": "d77ec8d31953cdea3e06b2de879baa54f356c083bbfd65a0613793f6cdc1540c/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ câu hỏi tổng thống đầu tiên và tên U.S.A.; thiếu dấu hỏi là hạn chế trình bày."
+    },
+    {
+      "sample_id": "d77ec8d31953cdea3e06b2de879baa54f356c083bbfd65a0613793f6cdc1540c/vi_to_en",
+      "rating": "problem",
+      "note": "Đổi câu hỏi là ai thành khẳng định was a man, thêm ý a man; teacher giữ câu hỏi."
+    },
+    {
+      "sample_id": "177c636afbda19a008dd4e28f0be2d979783eb721e418a662f4abf450c39b72b/en_to_vi",
+      "rating": "problem",
+      "note": "Dịch patch kỹ thuật thành miếng vá không phù hợp thông báo phần mềm; cùng lỗi teacher. Nghĩa lookup attachment được ghi riêng."
+    },
+    {
+      "sample_id": "177c636afbda19a008dd4e28f0be2d979783eb721e418a662f4abf450c39b72b/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ ý bản vá để lại nội dung file theo nguồn Việt; không bắt buộc thêm removal chỉ vì reference có từ này."
+    },
+    {
+      "sample_id": "f34e9f1b47ab563d2562976f68813550cc51cf0799c2bff5803f0dbfee94bb5d/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ ý nhánh đổi tên nhưng cập nhật tệp cấu hình thất bại; còn giữ từ branch tiếng Anh."
+    },
+    {
+      "sample_id": "f34e9f1b47ab563d2562976f68813550cc51cf0799c2bff5803f0dbfee94bb5d/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ ý đổi tên nhánh và cập nhật config thất bại."
+    },
+    {
+      "sample_id": "5fe9ac3657f4170b4d7ffcff00ba223a0dedc0dddd0ebdc707f4d3a6ddbcb919/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ giới hạn chỉ một tham chiếu; cách viết Mong đợi còn cứng."
+    },
+    {
+      "sample_id": "5fe9ac3657f4170b4d7ffcff00ba223a0dedc0dddd0ebdc707f4d3a6ddbcb919/vi_to_en",
+      "rating": "problem",
+      "note": "only one reference thành A reference is required only, không giữ rõ giới hạn đúng một và diễn đạt sai; teacher giữ only one."
+    },
+    {
+      "sample_id": "real9-glib-2-74-6-vi-s01-841/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ ý văn bản rỗng hoặc chỉ chứa khoảng trắng."
+    },
+    {
+      "sample_id": "real9-glib-2-74-6-vi-s01-841/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ hai trường hợp văn bản trống/chỉ ký tự trắng; vế trong ngoặc còn rút gọn và chưa tự nhiên."
+    },
+    {
+      "sample_id": "real9-gnu-coreutils-8-30-vi-s01-301/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ thông báo lỗi tra cứu tệp và placeholder %s; nghĩa lookup attachment được ghi riêng."
+    },
+    {
+      "sample_id": "real9-gnu-coreutils-8-30-vi-s01-301/vi_to_en",
+      "rating": "problem",
+      "note": "File định danh bởi %s thành %s files, dễ hiểu biến là số lượng và đổi số ít sang nhiều; teacher cũng lỗi khoảng trắng % s nhưng khác dạng."
+    },
+    {
+      "sample_id": "1dee0ef00c4e2f38eb2666d971dc488e0a92f47bcb7d342af0627a2d533ad4f0/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ sao chép và cập nhật thời gian thực."
+    },
+    {
+      "sample_id": "1dee0ef00c4e2f38eb2666d971dc488e0a92f47bcb7d342af0627a2d533ad4f0/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ sao chép và cập nhật thời gian thực."
+    },
+    {
+      "sample_id": "e49f4eda08594554cd36c81cbcf541fc6a1b864601194adab2d0599538535e25/en_to_vi",
+      "rating": "problem",
+      "note": "refs/heads/ bị dịch thành tham chiếu/đầu/; mất literal mà teacher giữ."
+    },
+    {
+      "sample_id": "e49f4eda08594554cd36c81cbcf541fc6a1b864601194adab2d0599538535e25/vi_to_en",
+      "rating": "problem",
+      "note": "Quan hệ HEAD trỏ bên ngoài refs/heads/ thành indicates the external refs/heads/, đổi quan hệ; giống teacher."
+    },
+    {
+      "sample_id": "1ac95a17c84a9a3bf6c0feb3941461e1188c8a9a8353128eb300bbf80286a324/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ ý tải dữ liệu đang chạy; diễn đạt tiếng Việt còn cứng."
+    },
+    {
+      "sample_id": "1ac95a17c84a9a3bf6c0feb3941461e1188c8a9a8353128eb300bbf80286a324/vi_to_en",
+      "rating": "problem",
+      "note": "Đang chạy bị gắn sang data; mất phát biểu quá trình tải đang chạy. Teacher giữ ý đúng."
+    },
+    {
+      "sample_id": "real9-gnu-tar-1-35-vi-s01-480/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ phủ định không thể kiểm/xác minh kho lưu trữ đã nén."
+    },
+    {
+      "sample_id": "real9-gnu-tar-1-35-vi-s01-480/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ phủ định và đối tượng compressed archives."
+    },
+    {
+      "sample_id": "real9-gnu-wget-1-25-0-vi-s01-130/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ lỗi tạm thời trong phân giải tên."
+    },
+    {
+      "sample_id": "real9-gnu-wget-1-25-0-vi-s01-130/vi_to_en",
+      "rating": "acceptable",
+      "note": "Câu dịch giữ đúng name resolution; entry glossary về độ phân giải ảnh sai ngữ cảnh được ghi riêng."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-374/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ volume/phân vùng và tiện ích đĩa để quản lý; volume còn tiếng Anh nhưng đúng khái niệm."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-374/vi_to_en",
+      "rating": "problem",
+      "note": "Thêm tin volume và đổi quản lý thành visualization; sai nội dung nguồn. Teacher còn vụng nhưng không thêm visualization."
+    },
+    {
+      "sample_id": "f6ed48a3b3c776d221f46b8531b2eed4e8d15b0b706429407868e8a2f5c22348/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ khả năng tắt tính toàn vẹn tham chiếu."
+    },
+    {
+      "sample_id": "f6ed48a3b3c776d221f46b8531b2eed4e8d15b0b706429407868e8a2f5c22348/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ hành động tắt toàn vẹn tham chiếu; reference integrity chưa chuẩn thuật ngữ bằng referential integrity, hạn chế cũng có ở teacher."
+    },
+    {
+      "sample_id": "c5cfa1ae5fce01090a4d62e02094ff01910664ed82b01542d44c16061af18732/en_to_vi",
+      "rating": "problem",
+      "note": "<locked-ref> bị đổi thành <ref>, không bảo toàn placeholder; teacher giữ nguyên."
+    },
+    {
+      "sample_id": "c5cfa1ae5fce01090a4d62e02094ff01910664ed82b01542d44c16061af18732/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ cấu hình nguồn/máy chủ/đích và <locked-ref>; số ít người quản trị thành administrators là sai khác nhỏ cần lưu ý, cũng có ở teacher."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-511/en_to_vi",
+      "rating": "problem",
+      "note": "Thêm khoảng trắng vào xref=\" files-tilde\"; teacher cũng sai xref=\"file-tilde\". Hai dạng lỗi khác nhau, không quy toàn bộ cho thu nhỏ."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-511/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ mô tả tệp ẩn/sao lưu, các key và xref=\"files-tilde\"."
+    },
+    {
+      "sample_id": "b49f36c8e9bb1c3d24e3eb7c6d2976673e9963f57e02666ded552b889b383449/en_to_vi",
+      "rating": "problem",
+      "note": "Fact models thành mô hình thực tế và Business Builder thành Builder kinh doanh; teacher đã sai mô hình thực tế, A còn đổi tên thành phần."
+    },
+    {
+      "sample_id": "b49f36c8e9bb1c3d24e3eb7c6d2976673e9963f57e02666ded552b889b383449/vi_to_en",
+      "rating": "problem",
+      "note": "Fact models thành event models và Business Builder thành Business Generator; hai lỗi cũng có ở teacher."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-1657/en_to_vi",
+      "rating": "problem",
+      "note": "Thẻ guiseq bị đổi coatq và nhãn GUI chưa dịch như reference; output giống teacher, không coi giống nhau là đúng."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-1657/vi_to_en",
+      "rating": "problem",
+      "note": "Thẻ guiseq bị đổi coatq, In không được chuyển Print; lỗi giống teacher."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-1459/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ kiểm tra ban đầu."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-1459/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ ý kiểm ban đầu nhưng đổi thành câu bị động và audit; còn hạn chế tự nhiên/nhất quán thuật ngữ."
+    },
+    {
+      "sample_id": "055605999c6d5c8fd8f3ae785a813ddd341cbcae3171a95faa8e86dcafaf0572/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ đồng bộ dữ liệu giữa các nền tảng và thiết bị."
+    },
+    {
+      "sample_id": "055605999c6d5c8fd8f3ae785a813ddd341cbcae3171a95faa8e86dcafaf0572/vi_to_en",
+      "rating": "acceptable",
+      "note": "Giữ đồng bộ dữ liệu trên các nền tảng/thiết bị khác nhau."
+    },
+    {
+      "sample_id": "real9-gnu-wget-1-25-0-vi-s01-583/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ CDX không liệt kê ID và thiếu cột u; ids còn tiếng Anh. Lỗi nghĩa glossary recording/attachment được ghi riêng, không gán cho bản dịch."
+    },
+    {
+      "sample_id": "real9-gnu-wget-1-25-0-vi-s01-583/vi_to_en",
+      "rating": "problem",
+      "note": "Lack column u sai ngữ pháp và thừa dấu chấm; còn hiểu được ý thiếu cột nhưng chất lượng diễn đạt có lỗi."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-760/en_to_vi",
+      "rating": "acceptable",
+      "note": "Giữ chuyển cửa sổ sang workspace số 2; thuật ngữ còn tiếng Anh."
+    },
+    {
+      "sample_id": "real9-gnome-user-docs-43-vi-s01-760/vi_to_en",
+      "rating": "problem",
+      "note": "Workspace trong giao diện thành working zone, sai thuật ngữ desktop; teacher đã có cùng lỗi."
+    }
+  ],
+  "phase02_test_already_open": true,
+  "reason": "Chủ dự án chọn A10/10 hiện tại của run a10-10-20261207-001 làm kết quả cuối nhánh chính trên bằng chứng validation/benchmark/lookup và review đã có; không khẳng định tốt nhất trong A/B/C/D. Hồ sơ 60 mẫu do trợ lý đối chiếu nguồn/reference/teacher/A theo ủy quyền, không phải chủ dự án tự chấm từng câu. Chấp nhận giảm chrF++/BLEU (rõ hơn VI→EN/IT communication), các lỗi đổi ý/câu hỏi/literal/markup, 7 output validation lặp đến cap391/không EOS và lỗi có sẵn ở teacher. Chấp nhận glossary tạm v50/r02: 50/240 batch, chưa duyệt nghĩa đầy đủ, matcher không phân nghĩa ngữ cảnh; có entry attachment/resolution/recording không phù hợp câu. Chấp nhận tổng thể không biến mọi mẫu thành acceptable; không đặt ngưỡng chất lượng/tài nguyên, không sửa output/model/package. Test chỉ đánh giá A đã khóa, không tune/chọn lại; bàn giao vẫn cần bằng chứng sau test. Chi tiết và vai trò review: artifacts/phase03/final-selection-20261207-001/REVIEW_DECISION.md; nguồn review002 và CAP_HITS giữ nguyên.",
+  "samples": {
+    "ref": "review/samples.json",
+    "sha256": "9659b577361af4acb19955d073005bbc7107ed99f1d0178cd7c2ccdbc0a0062b"
+  },
+  "schema_version": 1,
+  "test_not_used_for_phase03_selection": true
+}

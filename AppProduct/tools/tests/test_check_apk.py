@@ -138,8 +138,9 @@ def elf(machine: int = 183, align: int = ca.PAGE_16K, elf_class: int = 2) -> byt
     return bytes(head) + struct.pack("<IIQQQQQQ", 1, 5, 0, 0, 0, 120, 120, align) + bytes(64)  # one PT_LOAD
 
 
-def write_zip(path: Path, entries: dict, misaligned: set) -> None:
-    """Like AGP: native libraries stored and 16 KB-aligned, padded in the extra field as zipalign -P 16 does."""
+def write_zip(path: Path, entries: dict, misaligned: set, stored: set = frozenset()) -> None:
+    """Like AGP: native libraries stored and 16 KB-aligned, padded in the extra field as zipalign -P 16 does;
+    the entries of ``stored`` (noCompress) stored, everything else deflated."""
     with zipfile.ZipFile(path, "w") as apk:
         for name, data in entries.items():
             info = zipfile.ZipInfo(name, date_time=(2026, 10, 23, 0, 0, 0))
@@ -148,6 +149,8 @@ def write_zip(path: Path, entries: dict, misaligned: set) -> None:
                 start = apk.start_dir  # where this entry's local header goes
                 pad = -(start + 30 + len(name.encode("utf-8")) + 4) % ca.PAGE_16K + (name in misaligned)
                 info.extra = struct.pack("<HH", 0xD935, pad) + bytes(pad)
+            elif name in stored:
+                info.compress_type = zipfile.ZIP_STORED
             else:
                 info.compress_type = zipfile.ZIP_DEFLATED
             apk.writestr(info, data)
@@ -172,6 +175,7 @@ class FakeBuild:
         self.libs = {f"lib/arm64-v8a/{lib}": elf() for lib in ca.REQUIRED_LIBS}
         self.ocr = {ca.OCR_LATIN_ENGINE: b"engine", ca.OCR_DIR + "taser/detector/rpn_text_detector.tflite": b"tflite"}
         self.misaligned = set()
+        self.stored = set()  # APK entries stored uncompressed besides the native libraries (noCompress)
         self.permissions = ["android.permission.RECORD_AUDIO", RECEIVER]
         self.debuggable = None
         self.extra = {}  # more APK entries
@@ -259,8 +263,85 @@ class FakeBuild:
         if hook is not None:
             hook(entries)
         path = self.repo / name
-        write_zip(path, entries, self.misaligned)
+        write_zip(path, entries, self.misaligned, self.stored)
         return path
+
+
+class FakeBuildV3(FakeBuild):
+    """FakeBuild whose APK carries a schema 3 MT package (Student v2, as tools/mt/package_mt.py writes it) instead of
+    the Marian one, with the evidence run.json of its variant (t5_ref.py record) and the Core 9 handoff in the repo.
+    The tests patch check_apk's Core pins to the hashes of these small files."""
+
+    VARIANT = "q44_b16c"
+    PACKAGE_ID = "vtt-core9-a10-" + VARIANT
+    EVIDENCE = f"evidence/phase04/mt_core9_{VARIANT}/run.json"
+    CANDIDATE_SHA = sha(b"candidate manifest")
+
+    def __init__(self, root: Path):
+        super().__init__(root)
+        golden = "".join(json.dumps({"direction": d, "source": "Hi.", "input_ids": [3, 1], "output_ids": [3, 1],
+                                     "eos_found": True, "raw_text": "x: Hi", "prediction": "Hi", "text": "Hi"}) + "\n"
+                         for d in ca.DIRECTIONS)
+        self.mt = {"LICENSE_NOTES.md": b"# MT licenses (Student v2)\n", "model.onnx": b"t5 graph " * 60,
+                   "tokenizer/vocab.txt": "<pad>\n</s>\n<unk>\n▁a\n".encode("utf-8"),
+                   "tokenizer/merges.txt": "▁ a\n".encode("utf-8"), "tokenizer/charsmap.bin": b"\x08\x00charsmap",
+                   "golden.jsonl": golden.encode("utf-8"), "glossary.json": b'{"kind": "phase03-glossary-bundle", "version": 50}'}
+        self.stored = {ca.MT_DIR + "model.onnx"}  # app/build.gradle.kts noCompress (DR-11)
+        self.handoff = b'{"kind": "phase04-student-handoff"}'
+        self.tables = {"linear": [{"bits": 4, "block_size": 16}] * 2, "lm_head": [{"bits": 4, "block_size": 16}] * 2,
+                       "embedding_lookup": [{"bits": 8, "block_size": 64}]}
+        handoff = self.repo / ca.CORE9_HANDOFF_REL
+        handoff.parent.mkdir(parents=True)
+        handoff.write_bytes(self.handoff)
+        self.run_json = self.app / self.EVIDENCE
+        self.run_json.parent.mkdir(parents=True)
+        model = self.mt["model.onnx"]
+        self.write_run({"stage": "phase04_app_mt_core9_export", "model": "model.onnx", "model_sha256": sha(model),
+                        "model_bytes": len(model), "variant": "q44", "handoff": {"sha256": sha(self.handoff), "match": True},
+                        "quantization": {"variant": "q44", "block": 16, "clip": True, "accuracy_level": 4,
+                                         "quantization": self.tables}})
+
+    def pins(self) -> dict:
+        """check_apk's Core pins for this fake repo."""
+        return {"HANDOFF_SHA256": sha(self.handoff), "GLOSSARY_SHA256": sha(self.mt["glossary.json"]),
+                "CANDIDATE_MANIFEST_SHA256": self.CANDIDATE_SHA}
+
+    def read_run(self) -> dict:
+        return json.loads(self.run_json.read_text(encoding="utf-8"))
+
+    def write_run(self, run: dict) -> None:
+        self.run_json.write_text(json.dumps(run), encoding="utf-8")
+
+    def mt_manifest(self) -> dict:
+        """Contract mt_package_v3.md §3, the values Core 9 and the app use written out."""
+        handoff = {"path": ca.CORE9_HANDOFF_REL, "sha256": sha(self.handoff)}
+        return {
+            "schema_version": "3.0", "package_id": self.PACKAGE_ID, "package_version": "2.0.0",
+            "created_at_utc": "2026-12-11T00:00:00+00:00", "model_role": "main_core", "architecture": "T5",
+            "runtime": {"engine": "onnxruntime", "engine_version": "1.30.0", "execution_provider": "cpu",
+                        "abis": ["arm64-v8a", "x86_64"], "opset": 17, "graph": "tools/mt/build_t5_onnx.py"},
+            "quantization": {"method": "matmul_nbits", "variant": "q44", "block": 16, "clip": True, "accuracy_level": 4,
+                             "quantization": self.tables, "note": "4-bit + 4-bit residual"},
+            "input_normalization": "phase01_nfc_whitespace_v1",
+            "model": {"file": "model.onnx", "layers": 10, "heads": 12, "head_dim": 64, "d_model": 768, "vocab_size": 4},
+            "tokenizer": {"type": "t5_bpe_metaspace", "vocab": "tokenizer/vocab.txt", "merges": "tokenizer/merges.txt",
+                          "charsmap": "tokenizer/charsmap.bin", "vocab_size": 4, "pad_id": 0, "eos_id": 1, "unk_id": 2,
+                          "fuse_unk": True, "special_tokens": [{"id": 0, "content": "<pad>"}, {"id": 1, "content": "</s>"},
+                                                               {"id": 2, "content": "<unk>"}]},
+            "generation": {"strategy": "greedy", "max_new_tokens": 391, "decoder_start_token_id": 0, "eos_token_id": 1,
+                           "pad_token_id": 0},
+            "directions": {"en_to_vi": {"input_prefix": "en: ", "output_prefix": "vi:", "model": "model.onnx", "golden_file": "golden.jsonl"},
+                           "vi_to_en": {"input_prefix": "vi: ", "output_prefix": "en:", "model": "model.onnx", "golden_file": "golden.jsonl"}},
+            "input_length_policy": {"max_input_tokens": 605, "on_exceed": "split_sentences"},
+            "glossary": {"file": "glossary.json", "version": 50, "revision": "r02", "complete": False, "entries": 1,
+                         "sha256": sha(self.mt["glossary.json"])},
+            "source": {"core": "9th core", "run_id": "a10-10-20261207-001", "candidate": "A-10-10", "handoff": handoff,
+                       "candidate_manifest_sha256": self.CANDIDATE_SHA},
+            "quality": {"core_reports": {}, "exported": None},
+            "files": [{"path": p, "bytes": len(b), "sha256": sha(b)} for p, b in sorted(self.mt.items())],
+            "core_refs": [handoff | {"source": "working tree"}],
+            "license_notes": "LICENSE_NOTES.md",
+        }
 
 
 def run_main(argv: list) -> tuple:
@@ -270,11 +351,8 @@ def run_main(argv: list) -> tuple:
     return code, out.getvalue()
 
 
-class CheckApkTest(unittest.TestCase):
-    def setUp(self) -> None:
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.build = FakeBuild(Path(tmp.name))
+class Checks:
+    """Helpers of the test classes; ``self.build`` is the fake repo and APK content."""
 
     def report(self, apk: Path | None = None, **kwargs) -> dict:
         return ca.check(apk or self.build.write_apk(), app_root=self.build.app, repo_root=self.build.repo, **kwargs)
@@ -287,6 +365,13 @@ class CheckApkTest(unittest.TestCase):
         self.assertEqual(len(problems), len(fragments), problems)
         for problem, fragment in zip(problems, fragments):
             self.assertIn(fragment, problem)
+
+
+class CheckApkTest(Checks, unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.build = FakeBuild(Path(tmp.name))
 
     def test_matching_apk_passes_and_reports_what_it_carries(self) -> None:
         report = self.report()
@@ -468,6 +553,10 @@ class CheckApkTest(unittest.TestCase):
         self.report(apk)
         self.assertEqual((apk.read_bytes(), os.stat(apk).st_mtime_ns), before)
 
+    def test_schema_2_package_reports_its_schema_and_evidence(self) -> None:
+        mt = self.report()["mt"]
+        self.assertEqual((mt["schema_version"], mt["evidence"]), ("2.0", ca.Q4R_EVIDENCE))
+
     @unittest.skipUnless(REAL_APK.is_file(), "release APK not built")
     def test_parser_reads_the_real_release_manifest(self) -> None:
         with zipfile.ZipFile(REAL_APK) as apk:
@@ -479,6 +568,185 @@ class CheckApkTest(unittest.TestCase):
         self.assertNotIn("android.permission.INTERNET", permissions)
         application = next(attrs for tag, attrs in elements if tag == "application")
         self.assertIs(application["extractNativeLibs"], False)
+
+
+class CheckApkV3Test(Checks, unittest.TestCase):
+    """Schema 3 MT package (Student v2 = Core 9th A10/10, docs/contracts/mt_package_v3.md)."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.build = FakeBuildV3(Path(tmp.name))
+        for name, value in self.build.pins().items():
+            patcher = mock.patch.object(ca, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def manifest_with(self, change) -> dict:
+        manifest = self.build.mt_manifest()
+        change(manifest)
+        return manifest
+
+    def test_v3_package_passes_and_reports_what_it_carries(self) -> None:
+        report = self.report()
+        self.assertEqual(report["problems"], [])
+        mt = report["mt"]
+        self.assertEqual((mt["schema_version"], mt["package_id"], mt["package_version"], mt["variant"]),
+                         ("3.0", FakeBuildV3.PACKAGE_ID, "2.0.0", "q44_b16c"))
+        self.assertEqual(mt["evidence"], "evidence/phase04/mt_core9_q44_b16c/run.json")
+        self.assertEqual(mt["model_sha256"], sha(self.build.mt["model.onnx"]))
+        self.assertEqual(mt["glossary_sha256"], sha(self.build.mt["glossary.json"]))
+        self.assertEqual([f["path"] for f in mt["files"]], sorted(self.build.mt))
+        self.assertEqual(mt["core_refs"], [{"path": ca.CORE9_HANDOFF_REL, "sha256": sha(self.build.handoff)}])
+        self.assertIn("vtt-core9-a10-q44_b16c 2.0.0 (schema 3.0), 7 files", report["sections"]["mt"]["summary"])
+        # The expected package may be named; another variant is then a problem.
+        self.assertEqual(self.problems(package_id=FakeBuildV3.PACKAGE_ID), [])
+        self.assertProblems(self.problems(package_id="vtt-core9-a10-q4re8_b16c"),
+                            "package_id 'vtt-core9-a10-q44_b16c', expected 'vtt-core9-a10-q4re8_b16c'")
+
+    def test_v3_model_must_be_the_graph_of_the_evidence(self) -> None:
+        run = self.build.read_run()
+        run["model_sha256"] = "0" * 64
+        self.build.write_run(run)
+        problems = self.problems()
+        self.assertProblems(problems, "assets/mt/model.onnx: sha256")
+        self.assertIn("not the graph recorded in evidence/phase04/mt_core9_q44_b16c/run.json (000000000000...)", problems[0])
+        run["model_sha256"] = sha(self.build.mt["model.onnx"])
+        run["quantization"]["block"] = 32  # the evidence measured another build of the graph
+        self.build.write_run(run)
+        problems = self.problems()
+        self.assertProblems(problems, "quantization q44, block 16 + clip, accuracy_level 4")
+        self.assertIn("differs from evidence/phase04/mt_core9_q44_b16c/run.json (q44, block 32", problems[0])
+        # Another evidence file can be named (e.g. the variant study's record of the same graph).
+        other = self.build.app / "evidence/phase04/mt_core9_variants/run_q44_b16c.json"
+        other.parent.mkdir(parents=True)
+        run["quantization"]["block"] = 16
+        other.write_text(json.dumps(run), encoding="utf-8")
+        self.assertEqual(self.problems(evidence_rel="evidence/phase04/mt_core9_variants/run_q44_b16c.json"), [])
+        self.build.run_json.unlink()
+        self.assertProblems(self.problems(), "evidence/phase04/mt_core9_q44_b16c/run.json: missing; cannot link the APK graph")
+
+    def test_v3_model_must_be_stored_uncompressed(self) -> None:
+        self.assertTrue(self.report()["mt"]["model_stored"])
+        self.build.stored.clear()  # a build without noCompress: the app would keep a second copy of the graph
+        self.assertProblems(self.problems(), "assets/mt/model.onnx: compressed in the APK; it must be stored")
+        self.assertFalse(self.report()["mt"]["model_stored"])
+
+    def test_v3_license_notes_must_be_the_ones_in_tools_mt(self) -> None:
+        source = self.build.app / "tools/mt/LICENSE_NOTES.md"
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_bytes(self.build.mt["LICENSE_NOTES.md"].replace(b"\n", b"\r\n"))  # a CRLF checkout of the same text
+        self.assertEqual(self.problems(), [])
+        source.write_bytes(b"# MT licenses (Student v2), checked against the model card\n")  # edited after packaging
+        self.assertProblems(self.problems(), "assets/mt/LICENSE_NOTES.md differs from tools/mt/LICENSE_NOTES.md")
+
+    def test_v3_leftover_files_of_the_old_package_fail(self) -> None:
+        self.build.extra[ca.MT_DIR + "en_to_vi/model.onnx"] = b"marian graph"
+        self.build.extra[ca.MT_DIR + "vi_to_en/source.spm"] = b"spm"
+        self.assertProblems(self.problems(), "assets/mt/en_to_vi/model.onnx: not in assets/mt/manifest.json files[]",
+                            "assets/mt/vi_to_en/source.spm: not in assets/mt/manifest.json files[]")
+
+    def test_v3_tokenizer_files_must_be_there_and_consistent(self) -> None:
+        self.build.drop = {ca.MT_DIR + "tokenizer/merges.txt"}
+        self.assertProblems(self.problems(), "assets/mt/tokenizer/merges.txt: missing (listed in assets/mt/manifest.json)")
+        self.build.drop = set()
+        unlisted = self.manifest_with(lambda m: m.update(files=[f for f in m["files"] if f["path"] != "tokenizer/charsmap.bin"]))
+        apk = self.build.write_apk(mt=unlisted, hook=lambda entries: entries.pop(ca.MT_DIR + "tokenizer/charsmap.bin"))
+        self.assertProblems(self.problems(apk), "tokenizer.charsmap 'tokenizer/charsmap.bin' is not a file of files[]")
+        bigger = self.manifest_with(lambda m: m["tokenizer"].update(vocab_size=5))
+        self.assertProblems(self.problems(self.build.write_apk(mt=bigger)),
+                            "assets/mt/tokenizer/vocab.txt: 4 lines, tokenizer.vocab_size 5, model.vocab_size 4")
+        empty = self.build.write_apk(hook=lambda entries: entries.update({ca.MT_DIR + "tokenizer/merges.txt": b""}))
+        self.assertProblems(self.problems(empty), "assets/mt/tokenizer/merges.txt: 0 bytes", "assets/mt/tokenizer/merges.txt: no merges")
+
+    def test_v3_handoff_must_be_cores(self) -> None:
+        wrong = self.manifest_with(lambda m: m["core_refs"][0].update(sha256="f" * 64))
+        self.assertProblems(self.problems(self.build.write_apk(mt=wrong)),
+                            "core_refs handoff sha256 ffffffffffff... is not the external hash of Core's handoff",
+                            f"{ca.CORE9_HANDOFF_REL}: sha256 {sha(self.build.handoff)[:12]}... in this repo, "
+                            f"core_refs in the APK says ffffffffffff...")
+        apk = self.build.write_apk()  # packaged before Core's handoff changed in this repo
+        (self.build.repo / ca.CORE9_HANDOFF_REL).write_bytes(b'{"kind": "phase04-student-handoff", "rerun": 2}')
+        self.assertProblems(self.problems(apk), "(the package was built from another Core handoff)")
+        (self.build.repo / ca.CORE9_HANDOFF_REL).unlink()  # a repo without Core: only the pinned hash is checked
+        self.assertEqual(self.problems(), [])
+        without = self.manifest_with(lambda m: m.update(core_refs=[]))
+        self.assertProblems(self.problems(self.build.write_apk(mt=without)), "core_refs lacks the Core 9 handoff")
+        other_source = self.manifest_with(lambda m: m["source"]["handoff"].update(sha256="e" * 64))
+        self.assertProblems(self.problems(self.build.write_apk(mt=other_source)), "source.handoff.sha256 eeeeeeeeeeee...")
+
+    def test_v3_schema_must_be_3(self) -> None:
+        for schema in ("2.0", "4.0", "3"):
+            with self.subTest(schema):
+                manifest = self.manifest_with(lambda m: m.update(schema_version=schema))
+                self.assertProblems(self.problems(self.build.write_apk(mt=manifest)),
+                                    f"schema_version '{schema}'; a vtt-core9-a10-* package is schema 3.x")
+        minor = self.manifest_with(lambda m: m.update(schema_version="3.1"))
+        self.assertEqual(self.problems(self.build.write_apk(mt=minor)), [])
+        # A schema 3 manifest under another id is not taken for the Student v2 package.
+        renamed = self.manifest_with(lambda m: m.update(package_id=ca.PACKAGE_ID))
+        self.assertProblems(self.problems(self.build.write_apk(mt=renamed)),
+                            "package_id 'vtt-main-core-phase03-q4r' is not vtt-core9-a10-<variant>",
+                            "no variant in the package_id to find its evidence (pass --evidence)")
+
+    def test_v3_prefixes_decoding_and_glossary_are_cores(self) -> None:
+        cases = {
+            "input prefix": (lambda m: m["directions"]["en_to_vi"].update(input_prefix="en:"),
+                             "en_to_vi prefixes ('en:', 'vi:'), Core 9 uses ('en: ', 'vi:')"),
+            "two models": (lambda m: m["directions"]["vi_to_en"].update(model="vi_to_en/model.onnx"),
+                           "vi_to_en.model 'vi_to_en/model.onnx' is not model.file 'model.onnx'"),
+            "beam search": (lambda m: m["generation"].update(strategy="beam_search"), "generation {'strategy': 'beam_search'"),
+            "longer cap": (lambda m: m["generation"].update(max_new_tokens=512), "'max_new_tokens': 512"),
+            "tokenizer": (lambda m: m["tokenizer"].update(type="marian_sentencepiece_unigram"), "tokenizer {'type': 'marian"),
+            "input limit": (lambda m: m["input_length_policy"].update(max_input_tokens=512), "input_length_policy {'max_input_tokens': 512"),
+            "glossary": (lambda m: m["glossary"].update(sha256="0" * 64), "glossary.sha256 000000000000... is not Core's bundle"),
+            "candidate": (lambda m: m["source"].update(candidate_manifest_sha256="1" * 64), "source.candidate_manifest_sha256 111111111111..."),
+            "architecture": (lambda m: m.update(architecture="MarianMT"), "architecture 'MarianMT', a Student v2 package is T5"),
+        }
+        for label, (change, fragment) in cases.items():
+            with self.subTest(label):
+                self.assertProblems(self.problems(self.build.write_apk(mt=self.manifest_with(change))), fragment)
+
+    def test_v3_golden_rows_cover_both_directions(self) -> None:
+        self.build.mt["golden.jsonl"] = (json.dumps({"direction": "en_to_vi", "source": "Hi.", "input_ids": [3, 1],
+                                                     "output_ids": [3, 1]}) + "\n").encode()
+        self.assertProblems(self.problems(), "assets/mt/golden.jsonl: no golden rows for vi_to_en")
+        self.build.mt["golden.jsonl"] = b'{"source": "Hi.", "input_ids": [3, 1], "output_ids": [3, 1]}\n'
+        self.assertProblems(self.problems(), "assets/mt/golden.jsonl: line 1 lacks direction, source, input_ids or output_ids")
+
+    def test_v3_exported_quality_must_be_this_repos_evidence(self) -> None:
+        summary = self.build.app / "evidence/phase04/mt_core9_q44_b16c/core9_test.summary.json"
+        summary.write_bytes(b'{\n  "by_direction": {}\n}\n')  # LF, as t5_ref.py writes it
+        entry = {"file": "AppProduct/evidence/phase04/mt_core9_q44_b16c/core9_test.summary.json", "sha256": sha(summary.read_bytes())}
+        manifest = self.manifest_with(lambda m: m["quality"].update(exported={"model_sha256": "x", "summaries": [entry]}))
+        apk = self.build.write_apk(mt=manifest)
+        self.assertEqual(self.problems(apk), [])
+        summary.write_bytes(b'{\r\n  "by_direction": {}\r\n}\r\n')  # the same text in a CRLF checkout
+        self.assertEqual(self.problems(apk), [])
+        summary.write_bytes(b'{\n  "by_direction": {"en_to_vi": {}}\n}\n')
+        self.assertProblems(self.problems(apk), "quality.exported AppProduct/evidence/phase04/mt_core9_q44_b16c/core9_test.summary.json differs")
+        summary.unlink()
+        self.assertProblems(self.problems(apk), "core9_test.summary.json': missing (a quality.exported summary")
+
+    def test_v3_main_prints_the_marker_and_records_the_package(self) -> None:
+        apk = self.build.write_apk()
+        records = self.build.app / ca.BUILDS_DIR
+        with mock.patch.object(ca, "APP", self.build.app), mock.patch.object(ca, "REPO", self.build.repo):
+            code, out = run_main([str(apk), "--record"])
+            self.assertEqual((code, out.splitlines()[-1]), (0, "APP_APK_CHECK=PASS"), out)
+            self.assertIn("[mt] vtt-core9-a10-q44_b16c 2.0.0 (schema 3.0), 7 files", out)
+            [record] = records.glob("*.json")
+            data = json.loads(record.read_text(encoding="utf-8"))
+            self.assertEqual((data["schema_version"], data["mt"]["schema_version"], data["mt"]["model_sha256"]),
+                             (ca.REPORT_SCHEMA, "3.0", sha(self.build.mt["model.onnx"])))
+            code, out = run_main([str(apk), "--package-id", "vtt-core9-a10-q4re8_b16c"])
+            self.assertEqual(code, 1)
+            self.assertTrue(out.splitlines()[-1].startswith(
+                "APP_APK_CHECK=FAIL 1 problem(s); first: assets/mt/manifest.json: package_id 'vtt-core9-a10-q44_b16c', "
+                "expected 'vtt-core9-a10-q4re8_b16c'"), out)
+            code, out = run_main([str(apk), "--evidence", "evidence/phase04/none/run.json"])
+            self.assertEqual(code, 1)
+            self.assertIn("evidence/phase04/none/run.json: missing", out.splitlines()[-1])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,231 @@
+{
+  "sentences": 40,
+  "rounds": 3,
+  "intra_op_threads": 2,
+  "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "models": {
+    "q4_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q4_b16c.onnx",
+      "bytes": 190641511,
+      "ms_per_step": 8.368367741940437,
+      "ms_per_sentence": 303.94561249995604,
+      "ms_encoder": 57.49718249981015,
+      "rounds": [
+        {
+          "ms_per_step": 8.368367741940437,
+          "ms_per_sentence": 303.94561249995604,
+          "ms_encoder": 57.49718249981015,
+          "steps": 1178.0
+        },
+        {
+          "ms_per_step": 7.693586587435454,
+          "ms_per_sentence": 280.5305274998318,
+          "ms_encoder": 53.95440249985768,
+          "steps": 1178.0
+        },
+        {
+          "ms_per_step": 9.042528183364873,
+          "ms_per_sentence": 329.24764000017603,
+          "ms_encoder": 62.94518500008053,
+          "steps": 1178.0
+        }
+      ]
+    },
+    "q4r_b32c": {
+      "path": "AppProduct/.cache/mt/core9/q4r_b32c.onnx",
+      "bytes": 205856873,
+      "ms_per_step": 7.140373861716974,
+      "ms_per_sentence": 251.46679500003302,
+      "ms_encoder": 39.75471000012476,
+      "rounds": [
+        {
+          "ms_per_step": 7.109647976397817,
+          "ms_per_sentence": 250.19773500007432,
+          "ms_encoder": 39.39667249987906,
+          "steps": 1186.0
+        },
+        {
+          "ms_per_step": 7.140373861716974,
+          "ms_per_sentence": 251.46679500003302,
+          "ms_encoder": 39.75471000012476,
+          "steps": 1186.0
+        },
+        {
+          "ms_per_step": 7.749134232715236,
+          "ms_per_sentence": 272.4829000000682,
+          "ms_encoder": 42.721070000061445,
+          "steps": 1186.0
+        }
+      ]
+    },
+    "q4re8_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q4re8_b16c.onnx",
+      "bytes": 230879135,
+      "ms_per_step": 9.260890640807563,
+      "ms_per_sentence": 329.63516250019893,
+      "ms_encoder": 53.985280000233615,
+      "rounds": [
+        {
+          "ms_per_step": 9.253629258007017,
+          "ms_per_sentence": 328.35538750014166,
+          "ms_encoder": 53.985280000233615,
+          "steps": 1186.0
+        },
+        {
+          "ms_per_step": 9.43672099494221,
+          "ms_per_sentence": 333.3230299996103,
+          "ms_encoder": 53.52425249957378,
+          "steps": 1186.0
+        },
+        {
+          "ms_per_step": 9.260890640807563,
+          "ms_per_sentence": 329.63516250019893,
+          "ms_encoder": 55.04975500025466,
+          "steps": 1186.0
+        }
+      ]
+    },
+    "q4r_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q4r_b16c.onnx",
+      "bytes": 251903467,
+      "ms_per_step": 9.6424011814269,
+      "ms_per_sentence": 341.62145749978663,
+      "ms_encoder": 55.965322500014736,
+      "rounds": [
+        {
+          "ms_per_step": 9.410844725749591,
+          "ms_per_sentence": 332.9891375000443,
+          "ms_encoder": 54.192862499712646,
+          "steps": 1185.0
+        },
+        {
+          "ms_per_step": 9.6424011814269,
+          "ms_per_sentence": 341.62145749978663,
+          "ms_encoder": 55.965322500014736,
+          "steps": 1185.0
+        },
+        {
+          "ms_per_step": 10.071717046411464,
+          "ms_per_sentence": 358.3008175001851,
+          "ms_encoder": 59.926200000245444,
+          "steps": 1185.0
+        }
+      ]
+    },
+    "q8_b32": {
+      "path": "AppProduct/.cache/mt/core9/q8_b32.onnx",
+      "bytes": 280198223,
+      "ms_per_step": 7.383972727261347,
+      "ms_per_sentence": 257.157604999702,
+      "ms_encoder": 38.31951000011031,
+      "rounds": [
+        {
+          "ms_per_step": 7.595515151509671,
+          "ms_per_sentence": 264.9708799996006,
+          "ms_encoder": 39.384079999763344,
+          "steps": 1188.0
+        },
+        {
+          "ms_per_step": 7.36828602692228,
+          "ms_per_sentence": 257.157604999702,
+          "ms_encoder": 38.31951000011031,
+          "steps": 1188.0
+        },
+        {
+          "ms_per_step": 7.383972727261347,
+          "ms_per_sentence": 257.1130849997644,
+          "ms_encoder": 37.80909500010239,
+          "steps": 1188.0
+        }
+      ]
+    },
+    "q44_b32c": {
+      "path": "AppProduct/.cache/mt/core9/q44_b32c.onnx",
+      "bytes": 302744468,
+      "ms_per_step": 11.389278143476464,
+      "ms_per_sentence": 418.68468750062675,
+      "ms_encoder": 81.2773225001365,
+      "rounds": [
+        {
+          "ms_per_step": 11.887647510553613,
+          "ms_per_sentence": 437.764052500188,
+          "ms_encoder": 85.59249500003716,
+          "steps": 1185.0
+        },
+        {
+          "ms_per_step": 10.828277299569047,
+          "ms_per_sentence": 396.7860574997758,
+          "ms_encoder": 75.99834250004278,
+          "steps": 1185.0
+        },
+        {
+          "ms_per_step": 11.389278143476464,
+          "ms_per_sentence": 418.68468750062675,
+          "ms_encoder": 81.2773225001365,
+          "steps": 1185.0
+        }
+      ]
+    },
+    "q44_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q44_b16c.onnx",
+      "bytes": 360004238,
+      "ms_per_step": 14.380427495774013,
+      "ms_per_sentence": 533.8095850000173,
+      "ms_encoder": 108.86795249989518,
+      "rounds": [
+        {
+          "ms_per_step": 14.380427495774013,
+          "ms_per_sentence": 533.8095850000173,
+          "ms_encoder": 108.86795249989518,
+          "steps": 1182.0
+        },
+        {
+          "ms_per_step": 13.760374703902716,
+          "ms_per_sentence": 509.6875175006062,
+          "ms_encoder": 103.06844500028092,
+          "steps": 1182.0
+        },
+        {
+          "ms_per_step": 20.067955499157712,
+          "ms_per_sentence": 750.1723274999677,
+          "ms_encoder": 157.1642424998572,
+          "steps": 1182.0
+        }
+      ]
+    },
+    "fp32": {
+      "path": "AppProduct/.cache/mt/core9/fp32.onnx",
+      "bytes": 968396265,
+      "ms_per_step": 16.319142881214578,
+      "ms_per_sentence": 522.8194149998671,
+      "ms_encoder": 38.5488499998246,
+      "rounds": [
+        {
+          "ms_per_step": 16.319142881214578,
+          "ms_per_sentence": 522.8194149998671,
+          "ms_encoder": 38.5488499998246,
+          "steps": 1187.0
+        },
+        {
+          "ms_per_step": 16.141763437242197,
+          "ms_per_sentence": 516.0467350000545,
+          "ms_encoder": 37.039904999892315,
+          "steps": 1187.0
+        },
+        {
+          "ms_per_step": 18.28924582982449,
+          "ms_per_sentence": 590.1997050000318,
+          "ms_encoder": 47.46633499999007,
+          "steps": 1187.0
+        }
+      ]
+    }
+  },
+  "created_at_utc": "2026-12-10T17:53:47+00:00"
+}

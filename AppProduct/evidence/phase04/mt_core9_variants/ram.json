@@ -1,0 +1,70 @@
+{
+  "method": "Memory of one ONNX Runtime session per model, each in a fresh process: resident/private memory after loading the ...",
+  "sentence": "The server failed to start because the configuration file is missing after the last update of the system.",
+  "intra_op_threads": 2,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "models": {
+    "fp32": {
+      "path": "AppProduct/.cache/mt/core9/fp32.onnx",
+      "bytes": 968396265,
+      "rss_mb": 943.05859375,
+      "private_mb": 937.9140625,
+      "peak_rss_mb": 1395.35546875
+    },
+    "q44_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q44_b16c.onnx",
+      "bytes": 360004238,
+      "rss_mb": 583.1953125,
+      "private_mb": 584.69140625,
+      "peak_rss_mb": 650.0
+    },
+    "q44_b32c": {
+      "path": "AppProduct/.cache/mt/core9/q44_b32c.onnx",
+      "bytes": 302744468,
+      "rss_mb": 425.6796875,
+      "private_mb": 429.75390625,
+      "peak_rss_mb": 490.31640625
+    },
+    "q8_b32": {
+      "path": "AppProduct/.cache/mt/core9/q8_b32.onnx",
+      "bytes": 280198223,
+      "rss_mb": 342.60546875,
+      "private_mb": 343.59375,
+      "peak_rss_mb": 428.67578125
+    },
+    "q4re8_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q4re8_b16c.onnx",
+      "bytes": 230879135,
+      "rss_mb": 357.3359375,
+      "private_mb": 351.35546875,
+      "peak_rss_mb": 397.11328125
+    },
+    "q4r_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q4r_b16c.onnx",
+      "bytes": 251903467,
+      "rss_mb": 377.015625,
+      "private_mb": 371.30859375,
+      "peak_rss_mb": 416.046875
+    },
+    "q4r_b32c": {
+      "path": "AppProduct/.cache/mt/core9/q4r_b32c.onnx",
+      "bytes": 205856873,
+      "rss_mb": 278.03515625,
+      "private_mb": 271.02734375,
+      "peak_rss_mb": 327.43359375
+    },
+    "q4_b16c": {
+      "path": "AppProduct/.cache/mt/core9/q4_b16c.onnx",
+      "bytes": 190641511,
+      "rss_mb": 301.44140625,
+      "private_mb": 302.1875,
+      "peak_rss_mb": 338.6640625
+    }
+  },
+  "created_at_utc": "2026-12-10T18:00:57+00:00"
+}

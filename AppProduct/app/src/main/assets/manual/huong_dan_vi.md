@@ -49,7 +49,7 @@ App có thể nghe nhầm khi nói nhanh, nhỏ, có tiếng ồn, giọng đị
 
 Nút ✎ tạm mờ khi app đang nghe hoặc đang dịch; đợi xong rồi sửa. Câu bị "dịch lỗi" cũng sửa (hoặc bấm Dịch lại giữ nguyên chữ) để dịch lại.
 
-Khi gõ tiếng Việt, hãy gõ **có dấu** (bật bàn phím tiếng Việt). Mô hình dịch học từ tiếng Việt có dấu, nên câu không dấu thường bị dịch sai: "chao ban" thành "Order", trong khi "chào bạn" thành "Hello". Khi gặp câu như vậy, app vẫn dịch và ghi dưới câu: "Câu tiếng Việt không dấu có thể dịch sai. Hãy thêm dấu nếu có thể."
+Khi gõ tiếng Việt, hãy gõ **có dấu** (bật bàn phím tiếng Việt). Mô hình dịch học từ tiếng Việt có dấu, nên câu không dấu thường bị chép nguyên hoặc dịch sai: "toi can kiem tra loi API" ra "Toi can kiem tra loi API", trong khi "tôi cần kiểm tra lỗi API" ra "I need to check the API error". Khi gặp câu như vậy, app vẫn dịch và ghi dưới câu: "Câu tiếng Việt không dấu có thể dịch sai. Hãy thêm dấu nếu có thể."
 
 ## Chữ gõ: app xử lý thế nào {#rules}
 
@@ -60,11 +60,13 @@ Câu gõ (và câu sửa) đi qua các quy tắc của nhóm (chính sách rule 
 - **Chỉ gõ một từ kỹ thuật nhiều nghĩa** (timeout, production, staging, merge, database connection pool…): app giữ nguyên và nhắc "Từ kỹ thuật ngắn có thể có nhiều nghĩa. Hãy nhập cả câu nếu cần dịch theo ngữ cảnh."
 - **Từ giao tiếp ngắn** (yes, no, hello, thanks / ừ, vâng, chào, cảm ơn, xin lỗi) được dịch bình thường. Một từ khác đứng một mình vẫn được dịch nhưng kèm "Nội dung rất ngắn; kết quả có thể thiếu ngữ cảnh".
 - **Gõ nhầm ngôn ngữ**: ví dụ bấm **Gửi tiếng Việt** với câu "Hello, how are you?". App chưa gửi mà hỏi **Đổi sang English** hay **Vẫn dịch**. App không tự đổi chiều; câu trộn như "Tôi cần deploy API lên production." vẫn dịch bình thường.
-- **Câu có thuật ngữ** được dịch cả câu. Nếu bản dịch làm mất một tên công nghệ hay thuật ngữ quen thuộc (ví dụ "Tôi đang học Javascript" ra "I'm learning Vocabulary"), app vẫn hiện đúng bản dịch của mô hình và ghi "Cần kiểm tra thuật ngữ: JavaScript". Khi đó hãy tự kiểm tra lại, hoặc gõ thuật ngữ riêng.
-- **Bản dịch không hợp lệ**: nếu mô hình trả về rỗng hoặc làm mất địa chỉ web, email, code, mã lỗi HTTP hay đường dẫn (như /api/users) có trong câu, app không hiện bản dịch mà báo "Không thể tạo bản dịch hợp lệ. Hãy thử lại hoặc nhập câu rõ hơn." Câu gốc vẫn còn để bạn bấm ✎ sửa.
+- **Câu có thuật ngữ** được dịch cả câu. Nếu bản dịch làm mất một tên công nghệ hay thuật ngữ quen thuộc (ví dụ "Our company is hiring React developers" ra "Công ty đang thuê các nhà phát triển phản ứng"), app vẫn hiện đúng bản dịch của mô hình và ghi "Cần kiểm tra thuật ngữ: React". Khi đó hãy tự kiểm tra lại, hoặc gõ thuật ngữ riêng.
+- **Ký hiệu mô hình không đọc được**: mô hình dịch chỉ đọc chữ cái tiếng Việt, tiếng Anh, chữ số và các dấu câu thường gặp. Ký hiệu khác bị bỏ khỏi bản dịch, có khi làm đổi nghĩa: "120µs" ra "120s", "500.000₫" ra "500.000 bảng", "25°C ± 2" ra "25C2". Số mũ đứng sau chữ số thì mô hình đọc như số, chữ bình thường: "2³²" ra "232", "10⁹" ra "109", "2ˣ" ra "2x". Khi câu có ký hiệu tiền tệ (₫ € £), dấu toán (× ≥ →), đơn vị (° µ ″), chữ nước ngoài (ü ç) hay số mũ như vậy, app vẫn hiện bản dịch của mô hình và ghi "Câu có ký hiệu mô hình dịch không đọc được hoặc đọc sai…". Hãy kiểm tra số liệu, hoặc viết bằng chữ (đồng, độ C, micro giây, lớn hơn hoặc bằng) rồi dịch lại. Gạch ngang dài (—), ngoặc kép cong (‘) và emoji cũng bị bỏ nhưng không đổi nghĩa câu nên app không báo.
+- **Bản dịch không hợp lệ**: nếu mô hình trả về rỗng hoặc làm mất hay làm sai địa chỉ web, email, code, mã lỗi HTTP hay đường dẫn (như /api/users) có trong câu (kể cả thêm chữ số: "192.168.1.10" ra "192.168.1.100"), app không hiện bản dịch mà báo "Không thể tạo bản dịch hợp lệ. Hãy thử lại hoặc nhập câu rõ hơn." Câu gốc vẫn còn để bạn bấm ✎ sửa. Riêng các ký hiệu </s>, <pad>, <unk>, <extra_id_0>… là ký hiệu điều khiển của mô hình dịch: mô hình không đọc chúng như chữ nên không bao giờ giữ được trong bản dịch, và app báo rõ ký hiệu nào cần bỏ hoặc viết khác. App cũng báo rõ như vậy khi địa chỉ web, email, code hay đường dẫn bị mất vì có ký hiệu mô hình không đọc được (như ≥ trong đoạn code `x ≥ 0`; app chỉ coi là code khi đặt giữa hai dấu `, còn x ≥ 0 viết thường thì app dịch và ghi chú ký hiệu ≥) hoặc đọc thành ký tự khác (dấu … trong `fetch(…)` được mô hình đọc và viết thành ba dấu chấm, nên hãy gõ `fetch(...)`). Khi địa chỉ web đứng cuối câu, hãy gõ dấu cách sau dấu chấm (example.com. Sau đó…): gõ liền thì app có thể không nhận ra địa chỉ.
 - Nếu mô hình lặp một cụm từ nhiều lần ("ứng ứng ứng ứng dụng"), app gộp lại và ghi "Đã gộp cụm từ lặp trong bản dịch".
+- **Bản dịch có thể chưa hết**: nếu bản dịch dài tới giới hạn (khoảng gấp đôi câu gốc, xem mục "Giới hạn của app") mà mô hình chưa kết thúc câu, thường do lặp từ hoặc chuỗi ký hiệu dài, app vẫn hiện phần đã dịch, không cắt bớt hay viết tiếp, và ghi "⚠ Bản dịch có thể chưa hết: mô hình dừng ở giới hạn độ dài trước khi kết thúc câu." Nếu trong đó có cụm từ lặp, app vẫn gộp lại như mục trên và hiện cả hai ghi chú. Khi đó hãy tách thành câu ngắn hơn rồi dịch lại.
 
-Các trường hợp "Cần kiểm tra thuật ngữ", "bản dịch không hợp lệ" và "Vẫn dịch" được ghi vào **Cài đặt → Nhật ký rule dịch** (chỉ lưu trên máy) để nhóm kiểm tra mô hình.
+Các trường hợp "Cần kiểm tra thuật ngữ", "ký hiệu mô hình dịch không đọc được", "bản dịch có thể chưa hết", "bản dịch không hợp lệ" và "Vẫn dịch" được ghi vào **Cài đặt → Nhật ký rule dịch** (chỉ lưu trên máy) để nhóm kiểm tra mô hình.
 
 ## Lịch sử và cuộc trò chuyện mới {#history}
 
@@ -86,6 +88,8 @@ Mở **☰ → Dịch** để dịch một chiều (ví dụ đọc biển báo,
 4. Dưới bản dịch: **Sao chép**, **Chia sẻ** sang app khác, **Phóng to** cho người đối diện đọc.
 
 Chữ có nhiều dòng (tiêu đề và đoạn văn, danh sách) được dịch từng dòng và giữ nguyên các dòng. Các câu ở màn Dịch không lưu vào lịch sử.
+
+Nếu bản dịch có thuật ngữ công nghệ thông tin, thẻ **Thuật ngữ trong bản dịch** hiện dưới bản dịch: mỗi dòng là thuật ngữ trong bản dịch → thuật ngữ tương ứng ở ngôn ngữ kia, kèm định nghĩa tiếng Việt (ví dụ "bản sao lưu → backup"). Thẻ hiện tối đa 6 thuật ngữ và ghi số thuật ngữ còn lại. Danh sách lấy từ bộ thuật ngữ của nhóm (Core 9 v50/r02), còn là **bản tạm** nên nghĩa có thể không hợp ngữ cảnh. Thẻ chỉ để tham khảo: app không sửa bản dịch theo danh sách này.
 
 ## Dịch ảnh {#image}
 
@@ -113,7 +117,7 @@ App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (ho
 - **Giọng đọc**: tốc độ đọc bản dịch **Chậm**, **Bình thường** hoặc **Nhanh**. Đọc chậm giúp người nghe theo kịp khi nói chuyện.
 - **Kiểm tra máy này**: đo máy của bạn (nạp mô hình, tốc độ dịch, đọc và nghe, RAM) và cho biết máy có đạt cấu hình tối thiểu không. Mất khoảng 1–2 phút. Bấm **Sao chép kết quả** để gửi cho nhóm phát triển.
 - **Bộ case rule dịch (v1)**: chạy các câu kiểm tra cố định của chính sách rule dịch qua đúng luồng của app và lưu kết quả để nhóm đối chiếu.
-- **Nhật ký rule dịch**: các câu cần kiểm tra thuật ngữ, bản dịch không hợp lệ và các lần chọn "Vẫn dịch"; sao chép hoặc xoá được.
+- **Nhật ký rule dịch**: các câu cần kiểm tra thuật ngữ, câu có ký hiệu mô hình dịch không đọc được, bản dịch có thể chưa hết, bản dịch không hợp lệ và các lần chọn "Vẫn dịch"; sao chép hoặc xoá được.
 - **Lịch sử trò chuyện**: số cuộc đã lưu, dung lượng, xoá toàn bộ (xoá cả nhật ký rule dịch).
 - **Chẩn đoán**: RAM đang dùng, lần thoát trước, lỗi gần nhất (gửi kèm khi báo lỗi).
 - **Giới thiệu**: phiên bản app và gói mô hình dịch.
@@ -129,7 +133,8 @@ App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (ho
 | Im lặng để kết thúc lượt nói | 1,5 giây | App tự dừng nghe |
 | Chờ người bắt đầu nói | 6 giây | Dừng, báo "Không nghe thấy giọng nói" |
 | Độ dài một lần dịch | 500 token của mô hình | Tự tách theo câu, rồi theo dấu cách (không tách giữa địa chỉ web, email, code), dịch từng phần, không cắt chữ |
-| Độ dài bản dịch | Khoảng gấp đôi câu gốc (2 × số token câu gốc + 20) | Dừng tại đó; chỉ xảy ra khi mô hình lặp từ |
+| Ký tự mô hình dịch đọc được | Chữ cái tiếng Việt, tiếng Anh, chữ số, dấu câu thường gặp | Ký hiệu khác (₫ € × ≥ → ° µ ü, emoji…) bị bỏ khỏi bản dịch; nếu là ký hiệu làm đổi nghĩa, app ghi chú dưới bản dịch |
+| Độ dài bản dịch | Khoảng gấp đôi câu gốc (2 × số token câu gốc + 20, tối đa 391 token) | Dừng tại đó, hiện phần đã dịch kèm "⚠ Bản dịch có thể chưa hết…"; thường do mô hình lặp từ hoặc chuỗi ký hiệu dài |
 | Số câu trong một cuộc trò chuyện | 500 câu | Báo đầy, bấm ＋ để tạo cuộc mới |
 | Số cuộc trò chuyện lưu | Không giới hạn (mỗi câu khoảng 1 KB) | Phụ thuộc bộ nhớ máy |
 | Tên cuộc trò chuyện | 60 ký tự | Ô nhập không nhận thêm |
@@ -141,7 +146,9 @@ App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (ho
 - Tránh nơi ồn; không nói chồng lên người kia hoặc lên tiếng app đang đọc.
 - Câu dài nên tách thành vài câu ngắn.
 - Thuật ngữ tiếng Anh trong câu tiếng Việt dễ bị nghe nhầm: nếu sai, bấm ✎ để sửa.
-- Gõ tiếng Việt có dấu. Câu chỉ một hai từ ("vâng", "không") đôi khi dịch kém hơn cả câu ("vâng, tôi đồng ý").
+- Gõ tiếng Việt có dấu. Câu chỉ một hai từ đôi khi dịch lệch nghĩa ("chào" ra "The greeting is welcome."), còn cả câu thì đúng hơn ("Chào bạn, bạn khỏe không?" ra "Hello, how are you?").
+- Thêm ngữ cảnh giúp dịch đúng thuật ngữ: "The app crashes when I open the camera." có thể bị dịch sai chữ "crashes", còn "The app crashes when I open the camera, can you fix this bug?" ra "Ứng dụng bị lỗi khi tôi mở camera, bạn sửa lỗi này nhé?".
+- Với giá tiền, nhiệt độ, đơn vị đo hay phép so sánh, viết bằng chữ ("25 độ C", "500 nghìn đồng", "lớn hơn hoặc bằng 2.0") thay cho ký hiệu °, ₫, ≥: mô hình dịch không đọc được các ký hiệu này.
 - Mỗi người chỉ dùng nút đúng ngôn ngữ mình nói. App không tự đổi ngôn ngữ; với câu gõ, app chỉ hỏi lại khi câu có vẻ là ngôn ngữ kia.
 
 ## Lỗi thường gặp và cách xử lý {#errors}
@@ -152,12 +159,16 @@ App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (ho
 | "Không nghe thấy giọng nói" | Nói quá nhỏ, chưa nói trong 6 giây, micro bị che | Chạm lại nút và nói to, rõ hơn |
 | Câu nghe được bị sai | Ồn, nói nhanh, giọng địa phương, trộn Anh–Việt | Bấm ✎ sửa câu rồi Dịch lại |
 | Bản dịch sai hẳn nghĩa, kèm "Câu tiếng Việt không dấu có thể dịch sai…" | Gõ tiếng Việt không dấu | Bật bàn phím tiếng Việt, bấm ✎ gõ lại có dấu rồi Dịch lại |
-| "Cần kiểm tra thuật ngữ: …" dưới bản dịch | Mô hình làm mất một tên công nghệ ("Javascript" thành "Vocabulary", "React" thành "phản ứng") | Tự kiểm tra bản dịch; gõ riêng tên đó thì app giữ nguyên |
-| "Không thể tạo bản dịch hợp lệ…" | Mô hình làm mất địa chỉ web, email, code hoặc mã lỗi HTTP, hoặc trả về rỗng | Bấm ✎, viết câu rõ hơn (có thể tách phần code ra riêng) rồi Dịch lại |
+| "Cần kiểm tra thuật ngữ: …" dưới bản dịch | Mô hình làm mất một tên công nghệ ("React" thành "phản ứng") | Tự kiểm tra bản dịch; gõ riêng tên đó thì app giữ nguyên |
+| "Câu có ký hiệu mô hình dịch không đọc được…" dưới bản dịch | Câu có ký hiệu tiền tệ, dấu toán, đơn vị (₫ € × ≥ ° µ ″) hay chữ như ü ç; mô hình bỏ mất ký hiệu đó, số liệu có thể bị đổi ("120µs" ra "120s"); hoặc số mũ sau chữ số bị đọc như số bình thường ("2³²" ra "232") | Kiểm tra số liệu trong bản dịch; bấm ✎ viết bằng chữ (độ C, micro giây, đồng, "2 mũ 32") rồi Dịch lại |
+| "⚠ Bản dịch có thể chưa hết…" dưới bản dịch | Bản dịch dài tới giới hạn mà mô hình chưa kết thúc câu (lặp từ, chuỗi ký hiệu hoặc mã dài) | Kiểm tra phần cuối bản dịch; bấm ✎ tách thành câu ngắn hơn rồi Dịch lại |
+| "Không thể tạo bản dịch hợp lệ…" | Mô hình làm mất hay làm sai địa chỉ web, email, code hoặc mã lỗi HTTP (cả khi chỉ thêm chữ số: cổng 80 ra 8080), hoặc trả về rỗng | Bấm ✎, viết câu rõ hơn (có thể tách phần code ra riêng) rồi Dịch lại |
+| "…câu có ký hiệu điều khiển của mô hình dịch (</s>…)" | Câu có </s>, <pad>, <unk> hoặc <extra_id_…>: mô hình đọc chúng như lệnh, không như chữ | Bỏ ký hiệu đó hoặc viết khác (như "thẻ đóng s", "pad token") rồi Dịch lại; thử lại nguyên câu sẽ không được |
+| "…mô hình dịch không đọc hoặc không viết lại được ký hiệu … trong địa chỉ web, email, code hoặc đường dẫn…" | Địa chỉ web, email, code hay đường dẫn có ký hiệu mô hình không đọc được (≥ trong code `x ≥ 0`, ü trong địa chỉ web ".../wiki/Müller") hoặc đọc thành ký tự khác (… trong `fetch(…)` thành ba dấu chấm) nên bản dịch làm mất phần đó; ký tự không hiện ra được ghi dạng U+200D | Bỏ ký hiệu đó hoặc viết khác (`x >= 0`, `fetch(...)`) rồi Dịch lại; thử lại nguyên câu sẽ không được |
 | App hỏi "Đổi sang …" hay "Vẫn dịch" | Câu có vẻ là ngôn ngữ kia | Chọn **Đổi sang …** nếu bấm nhầm nút, **Vẫn dịch** nếu đúng là câu trộn |
 | Nút gửi bị khoá, "Nội dung tối đa 500 ký tự." | Câu dài hơn 500 ký tự | Rút gọn hoặc tách thành nhiều câu |
 | "Đang chuẩn bị mô hình…" lâu | Lần đầu mở app, máy yếu | Đợi; vẫn gõ chữ được |
-| "Mô hình dịch chưa phản hồi…" | Câu dài, máy yếu, máy đang nóng | Đợi thêm; nếu treo, đóng và mở lại app |
+| "Mô hình dịch chưa phản hồi…" | Câu dài (gần 500 ký tự có thể mất trên 10 giây), máy yếu, máy đang nóng | Đợi thêm hoặc bấm Huỷ (màn Dịch) rồi tách câu ngắn hơn; nếu treo, đóng và mở lại app |
 | Nhãn "dịch lỗi" trên câu | Lỗi khi dịch, hoặc app bị đóng giữa chừng | Bấm ✎ rồi Dịch lại |
 | Nhãn "chưa phát" | Người khác chạm nút khi câu đang được xử lý | Bấm 🔊 để nghe lại |
 | Không nghe thấy tiếng đọc | Âm lượng nhỏ, đang bật tai nghe Bluetooth | Tăng âm lượng phương tiện, kiểm tra tai nghe |
@@ -178,4 +189,4 @@ App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (ho
 
 ## Giấy phép {#licenses}
 
-Mô hình dịch: Student MarianMT của nhóm (khởi tạo từ Helsinki-NLP OPUS-MT, Apache-2.0; chưng cất từ VietAI EnViT5, giấy phép OpenRAIL). Nhận dạng giọng nói và đọc: sherpa-onnx (Apache-2.0), Zipformer tiếng Việt (CC BY-NC-ND 4.0), Moonshine (MIT), giọng Piper. Đọc chữ trong ảnh: Google ML Kit Text Recognition (bản có sẵn mô hình trong app, theo Điều khoản ML Kit). App dùng cho mục đích học tập, phi thương mại.
+Mô hình dịch: Student v2 của nhóm (T5 10/10 lớp, một mô hình cho cả hai chiều), rút gọn từ teacher là VietAI EnViT5 được nhóm tinh chỉnh LoRA cho hai chiều (giấy phép OpenRAIL); bộ thuật ngữ Core 9 v50/r02 do nhóm xây dựng (bản tạm). Nhận dạng giọng nói và đọc: sherpa-onnx (Apache-2.0), Zipformer tiếng Việt (CC BY-NC-ND 4.0), Moonshine (MIT), giọng Piper. Đọc chữ trong ảnh: Google ML Kit Text Recognition (bản có sẵn mô hình trong app, theo Điều khoản ML Kit). App dùng cho mục đích học tập, phi thương mại.

@@ -77,6 +77,24 @@ class AppSmokeTest {
         assertTrue(exists(str(R.string.conv_new_title)))
     }
 
+    /**
+     * A second tap on ← while the screen is still sliding away must be ignored: it used to pop the
+     * conversation too and leave a blank screen (seen on the emulator with a quick double tap).
+     */
+    @Test
+    fun doubleTapOnBackKeepsTheConversation() {
+        openPanelItem(str(R.string.nav_translate))
+        compose.mainClock.autoAdvance = false
+        val backButton = compose.onNode(hasContentDescription(str(R.string.cd_back)))
+        backButton.performClick()
+        compose.mainClock.advanceTimeByFrame()
+        backButton.performClick()
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertTrue(exists(str(R.string.conv_new_title)))
+        compose.onNode(hasContentDescription(str(R.string.party_vi_speak))).assertExists()
+    }
+
     @Test
     fun typedSentenceIsShownAndSavedInHistory() {
         compose.onNode(hasContentDescription(str(R.string.conv_type))).performClick()

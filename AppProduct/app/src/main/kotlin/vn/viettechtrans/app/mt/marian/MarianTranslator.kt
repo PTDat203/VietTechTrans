@@ -45,6 +45,9 @@ class MarianTranslator(
     private val _status = MutableStateFlow<TranslatorStatus>(TranslatorStatus.NotPrepared)
     override val status: StateFlow<TranslatorStatus> = _status
 
+    /** The pieces MarianTokenizer splits out of any text (vocab EOS, unk and pad of the OPUS-MT models). */
+    override val controlTokens: Set<String> = setOf("</s>", "<unk>", "<pad>")
+
     private val executor = Executors.newSingleThreadExecutor { r -> Thread(r, "mt").apply { isDaemon = true } }
     private val dispatcher = executor.asCoroutineDispatcher()
     private val engines = HashMap<Direction, MarianEngine>() // touched on the "mt" thread only

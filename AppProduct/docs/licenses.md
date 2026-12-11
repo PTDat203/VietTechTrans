@@ -1,9 +1,9 @@
 # Giấy phép thành phần bên thứ ba
 
 Bảng này gồm mọi thành phần bên thứ ba dự kiến dùng trong app. Phiên bản, URL và
-SHA-256 chính xác của từng file model và AAR: `artifacts.lock.json`. Nội dung
-này cũng hiển thị trong app (Cài đặt → Mô hình & giấy phép; mục Giấy phép trong
-Hướng dẫn).
+SHA-256 chính xác của AAR sherpa-onnx và các model giọng nói: `artifacts.lock.json`;
+của mô hình dịch và bộ thuật ngữ: `assets/mt/manifest.json` (gói MT, DR-11). Nội dung
+chính cũng hiển thị trong app (mục Giấy phép trong Hướng dẫn).
 
 **Giả định mặc định (cần thầy xác nhận):** app chỉ dùng cho đồ án, phi thương
 mại. Chấp nhận espeak-ng GPL-3.0 (link tĩnh trong runtime) và giọng Việt có
@@ -26,7 +26,8 @@ giọng khác (cũng cần kiểm license).
 | `vits-piper-vi_VN-vais1000-medium` (fp32 của k2-fsa, trọng số nén int8 bằng `tools/tts/piper_weight_only.py`, DR-04) | TTS tiếng Việt | Trọng số: MIT (repo piper-voices). Dữ liệu VAIS-1000: CC BY 4.0. Fine-tune từ giọng lessac, dữ liệu Blizzard 2013 chỉ cho nghiên cứu, cấm dùng thương mại | Ghi công VAIS-1000; chỉ dùng phi thương mại (đồ án) |
 | `vits-piper-en_US-ljspeech-medium` (fp32 của k2-fsa, trọng số nén int8 bằng `tools/tts/piper_weight_only.py`, DR-04) | TTS tiếng Anh | Trọng số: MIT (repo piper-voices). Dữ liệu LJ Speech: public domain | Ghi nguồn |
 | ONNX Runtime Android 1.30.0 (`com.microsoft.onnxruntime:onnxruntime-android`) | Chạy gói MT | MIT | Giữ thông báo bản quyền |
-| Main-Core MT: Student MarianMT EN→VI, VI→EN (`assets/mt/`) | Dịch | Apache-2.0 (khởi tạo từ `Helsinki-NLP/opus-mt-en-vi`, `opus-mt-vi-en`) + giới hạn sử dụng OpenRAIL | Chưng cất từ đầu ra của `VietAI/envit5-translation` (OpenRAIL): OpenRAIL coi đây là "Derivative", nên giới hạn sử dụng đi kèm; ghi trong `assets/mt/LICENSE_NOTES.md` |
+| Main-Core MT: Student v2 (Core 9th A10/10), một mô hình T5 cho cả EN→VI và VI→EN (`assets/mt/`: `model.onnx`, `tokenizer/`; gói `vtt-core9-a10-q44_b16c`, chuyển ONNX và lượng tử hoá bằng `tools/mt/build_t5_onnx.py`, DR-11) | Dịch | OpenRAIL (mô hình nền `VietAI/envit5-translation`: model card ở revision `840bc88104d5a4277af740eaedb024df8c3093e7` khai báo `license: openrail`, đối chiếu 2026-12-11) | Dẫn xuất từ EnViT5: teacher là EnViT5 được nhóm tinh chỉnh một LoRA chung cho hai chiều, Student v2 là teacher giảm từ 12/12 xuống 10/10 block, chép nguyên trọng số; tokenizer của EnViT5. Giới hạn sử dụng (use-based restrictions) của OpenRAIL áp dụng cho mọi mô hình dẫn xuất: teacher, Student v2 và gói trong app. Ghi công VietAI (EnViT5; dữ liệu train của EnViT5 là MTet và PhoMT, model card trích MTet, arXiv 2210.05610). Chi tiết trong `assets/mt/LICENSE_NOTES.md`; sha256 từng file trong `assets/mt/manifest.json` |
+| Bộ thuật ngữ Core 9 v50/r02 (`assets/mt/glossary.json`, 3 105 mục; giữ nguyên byte bundle `lookup/package.json` của Core 9) | Thẻ "Thuật ngữ trong bản dịch" ở màn Dịch nhanh | Nhóm xây dựng (Core 9), có AI hỗ trợ tìm thuật ngữ, bản dịch và định nghĩa | Bản tạm (`complete=false`): mới xong 50/240 batch, chưa duyệt nghĩa toàn bộ; thẻ ghi rõ là bản tạm. Chỉ hiển thị: không đưa vào đầu vào dịch, không sửa bản dịch |
 | AndroidX, Jetpack Compose, Navigation | Toàn app | Apache-2.0 | Giữ file license |
 | Material Symbols (icon vector trong `res/drawable`) | Icon điều hướng, nút | Apache-2.0 | Giữ thông báo bản quyền |
 | Be Vietnam Pro (4 độ đậm, `res/font`, ~0.5 MB) | Font chữ toàn app (thiết kế cho dấu tiếng Việt) | SIL OFL 1.1 | Kèm file license `third_party/fonts/BeVietnamPro-OFL.txt`; không bán riêng font |
@@ -40,6 +41,12 @@ GTCRN (`gtcrn_simple.onnx`, MIT, khử nhiễu cho TN-02) đã bỏ khỏi APK n
 vì app không nạp (`tools/check_apk.py` báo là model thừa). Khi làm TN-02 thì thêm lại
 vào `artifacts.lock.json` (<https://github.com/Xiaobin-Rong/gtcrn>).
 
+Student MarianMT EN→VI, VI→EN (khởi tạo từ `Helsinki-NLP/opus-mt-en-vi`, `opus-mt-vi-en`,
+Apache-2.0) đã bỏ khỏi APK ngày 2026-12-11, thay bằng Student v2 (DR-11). Mã Marian
+(`mt/marian/`) chỉ còn để app chạy được gói Marian cũ (hợp đồng gói MT v2); nếu đóng gói
+lại Student v1 (`tools/mt/package_mt.py --source phase03`) thì thêm lại dòng Apache-2.0 của
+OPUS-MT vào bảng.
+
 ## Nguồn
 
 - sherpa-onnx: <https://github.com/k2-fsa/sherpa-onnx>
@@ -50,8 +57,7 @@ vào `artifacts.lock.json` (<https://github.com/Xiaobin-Rong/gtcrn>).
 - Giọng vais1000: <https://huggingface.co/rhasspy/piper-voices/raw/main/vi/vi_VN/vais1000/medium/MODEL_CARD>
 - Dữ liệu lessac (Blizzard 2013): <https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html>
 - Giọng ljspeech: <https://huggingface.co/rhasspy/piper-voices/raw/main/en/en_US/ljspeech/medium/MODEL_CARD>
-- OPUS-MT: <https://huggingface.co/Helsinki-NLP/opus-mt-en-vi>, <https://huggingface.co/Helsinki-NLP/opus-mt-vi-en>
-- EnViT5: <https://huggingface.co/VietAI/envit5-translation>
+- EnViT5 (mô hình nền của Student v2): <https://huggingface.co/VietAI/envit5-translation>
+- MTet (bài báo được model card EnViT5 trích): <https://arxiv.org/abs/2210.05610>
 - ONNX Runtime: <https://github.com/microsoft/onnxruntime>
 - ML Kit Text Recognition v2: <https://developers.google.com/ml-kit/vision/text-recognition/v2/android>; điều khoản: <https://developers.google.com/ml-kit/terms>
-- EnViT5: <https://huggingface.co/VietAI/envit5-translation>

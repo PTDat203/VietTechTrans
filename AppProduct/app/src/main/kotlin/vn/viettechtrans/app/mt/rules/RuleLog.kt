@@ -10,8 +10,10 @@ import kotlinx.serialization.json.JsonObject
 
 /**
  * Local evidence of the text-rule policy at run time (`files/mt_rules/log.jsonl`, one JSON object per line):
- * R06 "Vẫn dịch" (flag language_mismatch_overridden), R08 lost terms ("lưu ca này vào evidence") and R12 rejected
- * outputs ("ghi lỗi và thông tin package vào log"). Text only, on the phone; Settings shows, copies and clears it,
+ * R06 "Vẫn dịch" (flag language_mismatch_overridden), R08 lost terms ("lưu ca này vào evidence") and unreadable
+ * symbols (R08_unreadable_symbols: characters the model reads as `<unk>`, so the output lost them), R10 outputs cut
+ * at the length limit (greedy v3 packages, R10_unfinished_output) and R12 rejected outputs ("ghi lỗi và thông tin
+ * package vào log"). Text only, on the phone; Settings shows, copies and clears it,
  * and "Xoá toàn bộ lịch sử" clears it too. The newest [MAX_LINES] entries are kept.
  */
 class RuleLog(private val dir: File) {

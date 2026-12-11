@@ -1,6 +1,7 @@
 package vn.viettechtrans.app
 
 import android.content.Context
+import android.util.Log
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -9,6 +10,7 @@ import vn.viettechtrans.app.history.ConversationStore
 import vn.viettechtrans.app.mt.CoreMt
 import vn.viettechtrans.app.mt.CoreMtProvider
 import vn.viettechtrans.app.mt.TranslatorRegistry
+import vn.viettechtrans.app.mt.glossary.Glossary
 import vn.viettechtrans.app.mt.rules.RuleLexicon
 import vn.viettechtrans.app.mt.rules.RuleLog
 import vn.viettechtrans.app.mt.rules.TextRules
@@ -48,12 +50,28 @@ class AppContainer(context: Context) {
         CoreMtProvider.open(appContext) { text -> textRules.literals.spans(text).map { it.start until it.end } }.also { coreMtCache = it }
     }
 
+    /** Parsed once, on first use; any failure (no v3 package, unreadable or invalid bundle) gives null. */
+    private val glossaryLoad = lazy {
+        try {
+            appContext.assets.open(Glossary.ASSET).use { Glossary.parse(it.readBytes().decodeToString()) }
+        } catch (e: Exception) {
+            Log.w("Glossary", "no glossary: ${e.javaClass.simpleName} ${e.message}")
+            null
+        }
+    }
+
+    /**
+     * Core 9 glossary of the MT package (assets/mt/glossary.json, docs/contracts/mt_package_v3.md §7), loaded off
+     * the main thread (about 0.7 MB of JSON); null when absent or invalid. Display only: never part of a translation.
+     */
+    suspend fun glossary(): Glossary? = withContext(Dispatchers.IO) { glossaryLoad.value }
+
     /** Text-input rules of docs/contracts/mt_app_rule_policy_v1.md with the reviewed lexicon (assets/text). */
     val textRules: TextRules by lazy {
         TextRules(RuleLexicon.parse(appContext.assets.open(RuleLexicon.ASSET).use { it.readBytes().decodeToString() }))
     }
 
-    /** Run-time evidence of R06 overrides, R08 lost terms and R12 rejected outputs. */
+    /** Run-time evidence of R06 overrides, R08 lost terms, R10 outputs cut at the length limit and R12 rejected outputs. */
     val ruleLog = RuleLog(File(appContext.filesDir, "mt_rules"))
 
     val speechEngines = SpeechEngines(appContext)

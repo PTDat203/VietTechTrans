@@ -1,21 +1,35 @@
-# Giấy phép gói dịch (Main-Core Phase 03)
+# Giấy phép và nguồn gốc gói dịch (Student v2 = Core 9th A10/10)
 
-Gói này chứa hai mô hình dịch đã chuyển sang ONNX và lượng tử hoá 8-bit cho điện thoại.
-Trọng số gốc nằm ở `Core/models/phase03/` (không phát tán trong repo).
+Gói này chứa một mô hình dịch T5 dùng cho cả hai chiều Anh↔Việt (chọn chiều bằng tiền tố `en: ` / `vi: `), đã chuyển
+sang ONNX và lượng tử hoá để chạy trên điện thoại, kèm tokenizer và bộ thuật ngữ (glossary) của Core. Biến thể lượng
+tử hoá ghi trong `manifest.json` (`package_id`, `quantization`). Trọng số gốc nằm ở
+`Core/local_experiments/9th core/jobs/phase03/a10-10-20261207-001/candidate/`; gói chỉ chứa bản đã chuyển đổi.
 
-| Thành phần | Nguồn | Giấy phép |
+| Thành phần | Nguồn | Giấy phép / điều kiện |
 |---|---|---|
-| Kiến trúc và trọng số khởi tạo Student EN→VI | `Helsinki-NLP/opus-mt-en-vi` rev `989c9fb9ec63987901022baf0182dcec3e149be6` | Apache-2.0 |
-| Kiến trúc và trọng số khởi tạo Student VI→EN | `Helsinki-NLP/opus-mt-vi-en` rev `c8d2853e77f5fae31124d993e0b35176b1c8914e` | Apache-2.0 |
-| Teacher dùng để chưng cất (sequence-level KD) | `VietAI/envit5-translation` + LoRA Phase 02 | OpenRAIL |
-| Tokenizer (`source.spm`, `vocab.txt`) | Đi kèm hai checkpoint OPUS-MT | Apache-2.0 |
-| Dữ liệu IT dùng để train | Core Phase 01 (xem manifest dữ liệu của Core) | Theo từng nguồn dữ liệu |
+| Mô hình nền (kiến trúc T5, trọng số khởi tạo, tokenizer) | `VietAI/envit5-translation`, revision `840bc88104d5a4277af740eaedb024df8c3093e7` (Core 9: `docs/phase02/current/PREPARATION.md`) | OpenRAIL: model card ở revision này (đầu nhánh main, 2022-11-21) khai báo `license: openrail` (đối chiếu 2026-12-11). Card không thêm điều khoản riêng; giới hạn sử dụng là của văn bản OpenRAIL. Tài liệu Core 9 không ghi giấy phép này. |
+| Teacher (Phase 2 của Core 9) | Nhóm fine-tune EnViT5 bằng một LoRA chung cho hai chiều (q/v, r 4, alpha 8, một epoch) trên tập train của Core 9, rồi gộp adapter vào trọng số (snapshot ORIGINAL) | Mô hình dẫn xuất của EnViT5: theo giấy phép của mô hình nền |
+| Student v2 = A10/10 (Phase 3 của Core 9) | Nhóm giảm từ 12/12 xuống 10/10 block (bỏ block 3 và 8 ở mỗi phía) và chép nguyên trọng số tương ứng từ teacher; không train lại, không phục hồi, không dùng bản dịch của teacher làm nhãn (Core 9: `docs/trinh_bay/PHASE03.md`) | Như trên |
+| `model.onnx` | App Product chuyển sang ONNX và lượng tử hoá (`AppProduct/tools/mt/build_t5_onnx.py`), đóng gói bằng `AppProduct/tools/mt/package_mt.py` | Như trên |
+| `tokenizer/` | Xuất nguyên từ `tokenizer.json` của candidate (tokenizer của EnViT5, không đổi) | Như mô hình nền |
+| `glossary.json` | Bundle `lookup/package.json` của Core 9, giữ nguyên byte: v50/r02, 3 105 mục | Nhóm xây dựng, có AI hỗ trợ (mục Dữ liệu) |
 
-Ghi chú:
+## Dữ liệu
 
-- Student học từ bản dịch do Teacher sinh ra. Giấy phép OpenRAIL coi mô hình tạo ra bằng
-  chưng cất từ đầu ra của mô hình gốc là "Derivative of the Model", nên các giới hạn sử dụng
-  (use-based restrictions) của OpenRAIL đi kèm gói này. App là đồ án phi thương mại.
-- Giữ thông báo Apache-2.0 và ghi công Helsinki-NLP (OPUS-MT), VietAI (EnViT5).
-- Chuyển đổi và lượng tử hoá: `AppProduct/tools/mt/build_marian_onnx.py`; đóng gói:
-  `AppProduct/tools/mt/package_mt.py`.
+- **Train** (71 791 cặp; General, IT communication, IT technical): raw do AI sinh theo ba nhóm, Python làm sạch và
+  kiểm tra (Core 9: `docs/AI_VA_NGUON_GOC.md`, `docs/phase01/`). Gói không chứa câu train nào.
+- **Validation / test** (mỗi tập 4 000 cặp): câu thật lấy từ đúng 16 nguồn công khai có đóng góp, mỗi nguồn đã được
+  kiểm quyền và giữ ghi công, phạm vi sử dụng là đánh giá nội bộ (Core 9: `docs/phase01/current/STATUS.md`). Hai tập
+  này chỉ dùng để chấm điểm, không dùng để train và không có trong gói.
+- **Glossary** v50/r02 (`complete=false`): mới xong 50/240 batch; AI hỗ trợ tìm thuật ngữ, bản dịch và định nghĩa;
+  chưa duyệt nghĩa toàn bộ, một số nghĩa không hợp ngữ cảnh IT. App chỉ tra trên bản dịch để hiển thị (ghi rõ là bản
+  tạm), không đưa vào đầu vào dịch và không sửa bản dịch.
+
+## Ghi chú
+
+- App là đồ án tốt nghiệp, dùng cho học tập, phi thương mại.
+- Giữ ghi công VietAI (EnViT5; dữ liệu train của EnViT5 là MTet và PhoMT, model card trích MTet, arXiv 2210.05610).
+  Các giới hạn sử dụng (use-based restrictions) của OpenRAIL áp dụng cho mọi mô hình dẫn xuất: teacher, A10/10 và
+  gói này.
+- Giấy phép và ghi công từng nguồn của validation/test nằm trong hồ sơ dữ liệu của Core; dữ liệu đó không phát tán
+  trong app.

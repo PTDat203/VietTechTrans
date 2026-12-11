@@ -14,11 +14,12 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import vn.viettechtrans.app.AppContainer
 import vn.viettechtrans.app.mt.CoreMt
+import vn.viettechtrans.app.mt.CoreMtProvider
 import vn.viettechtrans.app.mt.Direction
 import vn.viettechtrans.app.mt.Lang
 import vn.viettechtrans.app.mt.MtInputNormalizer
 import vn.viettechtrans.app.mt.Translator
-import vn.viettechtrans.app.mt.marian.MarianTranslator
+import vn.viettechtrans.app.mt.t5.removeOutputPrefix
 import vn.viettechtrans.app.speech.EngineRole
 import vn.viettechtrans.app.speech.nowMs
 
@@ -68,21 +69,26 @@ class DeviceCheck(private val c: AppContainer, private val context: Context) {
             mtLines += "Dịch: chưa có gói mô hình dịch trong APK"
         } else {
             translator.release(Direction.entries.toSet())
+            // A v3 package has one model for both directions: the first prepare loads it, the second finds it loaded.
+            val shared = core.manifest.directions.values.map { it.model }.distinct().size == 1
             for (d in Direction.entries) {
                 line("Đang nạp mô hình dịch ${d.label}…")
                 val t0 = nowMs()
                 translator.prepare(setOf(d))
-                loads += "MT ${d.label} ${sec(nowMs() - t0)}"
-                val golden = readGolden(core.manifest.directions.getValue(d.id).goldenFile)
+                when {
+                    !shared -> loads += "MT ${d.label} ${sec(nowMs() - t0)}"
+                    d == Direction.entries.first() -> loads += "MT (chung 2 chiều) ${sec(nowMs() - t0)}"
+                }
+                val golden = readGolden(core.manifest.directions.getValue(d.id).goldenFile, d)
                 mtLines += timeMt(translator, d, golden, "2 luồng") { line(it) }
             }
             // Same sentences with 4 threads, one direction at a time (the app's engines are freed first).
             translator.release(Direction.entries.toSet())
-            val four = MarianTranslator(context.assets, core.manifest, threads = 4)
+            val four = CoreMtProvider.translator(context, core.manifest, threads = 4)
             try {
                 for (d in Direction.entries) {
                     four.prepare(setOf(d))
-                    val golden = readGolden(core.manifest.directions.getValue(d.id).goldenFile)
+                    val golden = readGolden(core.manifest.directions.getValue(d.id).goldenFile, d)
                     mtLines += timeMt(four, d, golden, "4 luồng") { line(it) }
                     four.release(setOf(d))
                 }
@@ -117,14 +123,18 @@ class DeviceCheck(private val c: AppContainer, private val context: Context) {
         out.appendLine("Nạp mô hình: ${loads.joinToString(" · ")}")
         mtLines.forEach { out.appendLine(it) }
         loop.forEach { out.appendLine("Đọc → nghe lại $it") }
-        out.appendLine("RAM của app khi đủ 6 mô hình: $pssMb MB (PSS)")
+        out.appendLine("RAM của app khi đã nạp đủ mô hình: $pssMb MB (PSS)")
         out.appendLine("Kết luận: ${verdict(mem.totalMem, freeBytes)}")
         out.appendLine("Bản app ${c.buildInfo.versionName} · ${c.buildInfo.gitSha}")
         progress(out.toString())
         return out.toString()
     }
 
-    /** Average / slowest ms per sentence, decoder ms per step (beam search), matches with the PC output. */
+    /**
+     * Average / slowest ms per sentence, decoder ms per step (beam search for v2, greedy for v3), matches with the PC
+     * output. The golden text is the decoded output before the app's repeat cleanup (R11), so it is compared with
+     * [vn.viettechtrans.app.mt.TranslationResult.rawText].
+     */
     private suspend fun timeMt(
         translator: Translator,
         d: Direction,
@@ -143,7 +153,7 @@ class DeviceCheck(private val c: AppContainer, private val context: Context) {
             times += nowMs() - t
             steps += r.details["decode_steps"] ?: 0
             decoderMs += r.details["decoder_ms"] ?: 0
-            if (r.text == expected) match++
+            if ((r.rawText ?: r.text) == expected) match++
         }
         if (times.isEmpty()) return "Dịch ${d.label} ($label): không có câu mẫu"
         val perStep = if (steps > 0) String.format(Locale.ROOT, "%.1f", decoderMs.toDouble() / steps) else "–"
@@ -168,10 +178,22 @@ class DeviceCheck(private val c: AppContainer, private val context: Context) {
         "CPU: $soc · $layout · ${has.joinToString(" ")}"
     }
 
-    private suspend fun readGolden(path: String): List<Pair<String, String>> = withContext(Dispatchers.IO) {
-        context.assets.open("mt/$path").bufferedReader().readLines().filter { it.isNotBlank() }.map { l ->
+    /**
+     * (source, expected text) of [d]'s golden rows. v2: one file per direction, text in "text". v3: one golden.jsonl for
+     * both directions whose rows carry "direction"; the text is "prediction" (Core's output B, output prefix removed, as
+     * tools/mt/t5_ref.py `translate` writes it), else "text" with the "vi:"/"en:" prefix removed if it is still there.
+     */
+    private suspend fun readGolden(path: String, d: Direction): List<Pair<String, String>> = withContext(Dispatchers.IO) {
+        context.assets.open("mt/$path").bufferedReader().use { it.readLines() }.filter { it.isNotBlank() }.mapNotNull { l ->
             val o = Json.parseToJsonElement(l).jsonObject
-            o.getValue("source").jsonPrimitive.content to o.getValue("text").jsonPrimitive.content
+            val direction = o["direction"]?.jsonPrimitive?.content
+            val text = o["text"]?.jsonPrimitive?.content
+            val expected = when {
+                direction == null -> text
+                direction != d.id -> null
+                else -> o["prediction"]?.jsonPrimitive?.content ?: text?.let { removeOutputPrefix(it, d.target.code) }
+            }
+            expected?.let { o.getValue("source").jsonPrimitive.content to it }
         }
     }
 
@@ -189,7 +211,7 @@ class DeviceCheck(private val c: AppContainer, private val context: Context) {
         /** RAM is compared in decimal GB: a "4 GB" phone reports about 3.6-3.8 GiB usable. */
         fun verdict(totalRam: Long, freeBytes: Long): String = when {
             totalRam < MIN_RAM_BYTES * 85 / 100 -> "DƯỚI cấu hình tối thiểu (RAM dưới 3 GB): app có thể bị hệ thống đóng ở màn Hội thoại"
-            freeBytes < MIN_FREE_BYTES -> "Bộ nhớ trong còn ít (dưới 500 MB): lịch sử và cập nhật có thể lỗi"
+            freeBytes < MIN_FREE_BYTES -> "Bộ nhớ trong còn ít (dưới 500 MB): lịch sử có thể lỗi, không đủ chỗ cài bản cập nhật (cần khoảng 1,1 GB)"
             totalRam < RECOMMENDED_RAM_BYTES * 85 / 100 -> "ĐẠT tối thiểu (3 GB); nên đóng app khác khi dùng Hội thoại"
             else -> "ĐẠT cấu hình khuyến nghị (từ 4 GB RAM)"
         }

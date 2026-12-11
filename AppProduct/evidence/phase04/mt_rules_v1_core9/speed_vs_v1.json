@@ -1,0 +1,193 @@
+{
+ "note": "MT time (mt_ms) per case of the rule case set on the Pixel_10a emulator (x86_64, 4 cores), RuleCaseRunner (Settings -> Bo case rule dich). Emulator only: runs of the same APK differ a lot, so this is an estimate, not a phone measurement. r02-500 and r09-ids hit the length limit and decode very differently (v1 beam search, v2 greedy with the R10 cap): kept out of the ratios.",
+ "runs": {
+  "v2_20261126T101333Z": {
+   "source": "evidence/phase04/mt_rules_v1_core9/tier3_apk_emulator.jsonl",
+   "package_id": "vtt-core9-a10-q44_b16c",
+   "manifest_sha256": "49bf42206311282311e0c4fa292ef1e6555cec96e75a858073545d6e00f16599",
+   "git_sha": "acd86f521915",
+   "device": "Google sdk_gphone16k_x86_64",
+   "mt_ms": {
+    "r02-500": 10415,
+    "r05-cam-on": 200,
+    "r05-hello": 231,
+    "r05-khong": 151,
+    "r05-no": 299,
+    "r05-short": 183,
+    "r05-u": 193,
+    "r05-yes": 399,
+    "r06-dialogue-word": 147,
+    "r06-english-as-vi": 248,
+    "r06-mixed-ok": 394,
+    "r06-vietnamese-as-en": 254,
+    "r07-no-diacritics": 349,
+    "r07-not-for-jargon": 291,
+    "r08-react": 388,
+    "r08-sentence": 484,
+    "r08-user-report": 280,
+    "r09-ids": 18716,
+    "r11-repeat": 670,
+    "r11-repeat-vi": 399,
+    "r12-code": 435,
+    "r12-status-path": 671,
+    "r12-url": 538
+   }
+  },
+  "v2_20261126T103216Z": {
+   "source": "earlier tier 3 of this package (same APK flow, replaced in tier3_apk_emulator.jsonl)",
+   "package_id": "vtt-core9-a10-q44_b16c",
+   "manifest_sha256": "1ef78a07fe5e1fd33062e4b7d027bcf9e762833971932a9d9f8169b53ce21e71",
+   "git_sha": "acd86f521915",
+   "device": "Google sdk_gphone16k_x86_64",
+   "mt_ms": {
+    "r02-500": 10012,
+    "r05-cam-on": 224,
+    "r05-hello": 252,
+    "r05-khong": 176,
+    "r05-no": 171,
+    "r05-short": 235,
+    "r05-u": 249,
+    "r05-yes": 315,
+    "r06-dialogue-word": 145,
+    "r06-english-as-vi": 269,
+    "r06-mixed-ok": 373,
+    "r06-vietnamese-as-en": 237,
+    "r07-no-diacritics": 383,
+    "r07-not-for-jargon": 371,
+    "r08-react": 339,
+    "r08-sentence": 443,
+    "r08-user-report": 247,
+    "r09-ids": 15455,
+    "r11-repeat": 527,
+    "r11-repeat-vi": 367,
+    "r12-code": 416,
+    "r12-status-path": 487,
+    "r12-url": 527
+   }
+  },
+  "v1_20261022T163440Z": {
+   "source": "evidence/phase04/mt_rules_v1/tier3_apk_emulator.jsonl",
+   "package_id": "vtt-main-core-phase03-q4r",
+   "manifest_sha256": "7b090679516872f0975bffa4c299c49518a43eb776258d2957b8b8d7d1694a07",
+   "git_sha": "c1efeac49ce4",
+   "device": "Google sdk_gphone16k_x86_64",
+   "mt_ms": {
+    "r02-500": 5681,
+    "r05-cam-on": 173,
+    "r05-hello": 102,
+    "r05-khong": 866,
+    "r05-no": 144,
+    "r05-short": 216,
+    "r05-u": 720,
+    "r05-yes": 92,
+    "r06-dialogue-word": 106,
+    "r06-english-as-vi": 322,
+    "r06-mixed-ok": 468,
+    "r06-vietnamese-as-en": 290,
+    "r07-no-diacritics": 359,
+    "r07-not-for-jargon": 293,
+    "r08-react": 461,
+    "r08-sentence": 527,
+    "r08-user-report": 182,
+    "r09-ids": 2447,
+    "r11-repeat": 802,
+    "r11-repeat-vi": 678,
+    "r12-code": 414,
+    "r12-status-path": 503,
+    "r12-url": 596
+   }
+  },
+  "v1_20261024T040046Z": {
+   "source": "APK run of git 45bbd9937221 (not kept elsewhere in the repo; times copied here)",
+   "package_id": "vtt-main-core-phase03-q4r",
+   "manifest_sha256": "7b090679516872f0975bffa4c299c49518a43eb776258d2957b8b8d7d1694a07",
+   "git_sha": "45bbd9937221",
+   "device": "Google sdk_gphone16k_x86_64",
+   "mt_ms": {
+    "r02-500": 3180,
+    "r05-cam-on": 84,
+    "r05-hello": 33,
+    "r05-khong": 360,
+    "r05-no": 58,
+    "r05-short": 98,
+    "r05-u": 385,
+    "r05-yes": 29,
+    "r06-dialogue-word": 52,
+    "r06-english-as-vi": 109,
+    "r06-mixed-ok": 219,
+    "r06-vietnamese-as-en": 105,
+    "r07-no-diacritics": 224,
+    "r07-not-for-jargon": 135,
+    "r08-react": 174,
+    "r08-sentence": 263,
+    "r08-user-report": 160,
+    "r09-ids": 808,
+    "r11-repeat": 278,
+    "r11-repeat-vi": 207,
+    "r12-code": 201,
+    "r12-status-path": 235,
+    "r12-url": 222
+   }
+  }
+ },
+ "summary": {
+  "v2_20261126T101333Z": {
+   "cases": 21,
+   "min_ms": 147,
+   "median_ms": 299,
+   "max_ms": 671,
+   "long_ms": {
+    "r02-500": 10415,
+    "r09-ids": 18716
+   }
+  },
+  "v2_20261126T103216Z": {
+   "cases": 21,
+   "min_ms": 145,
+   "median_ms": 315,
+   "max_ms": 527,
+   "long_ms": {
+    "r02-500": 10012,
+    "r09-ids": 15455
+   }
+  },
+  "v1_20261022T163440Z": {
+   "cases": 21,
+   "min_ms": 92,
+   "median_ms": 359,
+   "max_ms": 866,
+   "long_ms": {
+    "r02-500": 5681,
+    "r09-ids": 2447
+   }
+  },
+  "v1_20261024T040046Z": {
+   "cases": 21,
+   "min_ms": 29,
+   "median_ms": 174,
+   "max_ms": 385,
+   "long_ms": {
+    "r02-500": 3180,
+    "r09-ids": 808
+   }
+  }
+ },
+ "paired_median_ratio_v2_over_v1": {
+  "v2_20261126T101333Z/v1_20261022T163440Z": {
+   "cases": 21,
+   "median_ratio": 0.92
+  },
+  "v2_20261126T101333Z/v1_20261024T040046Z": {
+   "cases": 21,
+   "median_ratio": 2.23
+  },
+  "v2_20261126T103216Z/v1_20261022T163440Z": {
+   "cases": 21,
+   "median_ratio": 0.97
+  },
+  "v2_20261126T103216Z/v1_20261024T040046Z": {
+   "cases": 21,
+   "median_ratio": 2.07
+  }
+ }
+}

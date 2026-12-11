@@ -162,11 +162,11 @@ class ConversationReducerTest {
         assertEquals(ConvPhase.Listening(Party.A, 1), s.phase)
     }
 
-    /** R12: an invalid output is not shown as a translation; the source stays for "Sửa". */
+    /** R12: an invalid output is not shown as a translation; the source stays for "Sửa", the bubble keeps the reason. */
     @Test
     fun invalidOutputIsRejected() {
         val (s, fx) = run(ConvEvent.Typed(Party.A, "Xem https://example.com"), ConvEvent.Translated(1, MtOutcome.Invalid("bad", 4)))
-        assertEquals(listOf(SetTranslation(1, null, MessageStatus.INVALID, 4), Notice("bad")), fx.drop(2))
+        assertEquals(listOf(SetTranslation(1, null, MessageStatus.INVALID, 4, message = "bad"), Notice("bad")), fx.drop(2))
         assertEquals(ConvPhase.Idle, s.phase)
     }
 

@@ -87,7 +87,10 @@ sealed interface ConvEffect {
     data class ReplaceSource(val turn: Int, val text: String, val party: Party, val notes: List<RuleNote> = emptyList()) : ConvEffect
     data class Translate(val turn: Int, val party: Party, val text: String) : ConvEffect
 
-    /** [notes]/[checkTerms]: output rules that fired (R08 lost terms, R11 repeats collapsed). */
+    /**
+     * [notes]/[checkTerms]: output rules that fired (R08 lost terms, R11 repeats collapsed). [message]: why R12 rejected
+     * the output (status INVALID), shown on the bubble; it names what to change when retrying cannot help.
+     */
     data class SetTranslation(
         val turn: Int,
         val text: String?,
@@ -95,6 +98,7 @@ sealed interface ConvEffect {
         val mtMs: Long? = null,
         val notes: List<RuleNote> = emptyList(),
         val checkTerms: List<String> = emptyList(),
+        val message: String? = null,
     ) : ConvEffect
     data class Speak(val speakId: Int, val turn: Int?, val lang: Lang, val text: String) : ConvEffect
     data object StopSpeak : ConvEffect
@@ -216,7 +220,7 @@ object ConversationReducer {
             is MtOutcome.Ok -> ConvEffect.SetTranslation(e.turn, r.text, status, r.mtMs, r.notes, r.checkTerms)
             MtOutcome.NoTranslator -> ConvEffect.SetTranslation(e.turn, null, MessageStatus.NO_TRANSLATOR)
             is MtOutcome.Failed -> ConvEffect.SetTranslation(e.turn, null, MessageStatus.FAILED)
-            is MtOutcome.Invalid -> ConvEffect.SetTranslation(e.turn, null, MessageStatus.INVALID, r.mtMs)
+            is MtOutcome.Invalid -> ConvEffect.SetTranslation(e.turn, null, MessageStatus.INVALID, r.mtMs, message = r.message)
         }
         val notice = when (r) {
             is MtOutcome.Failed -> ConvEffect.Notice(r.message)

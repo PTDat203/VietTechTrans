@@ -1,0 +1,122 @@
+{
+  "rows": 15252,
+  "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+  "inputs": [
+    {
+      "input": "AppProduct/evidence/phase04/mt_export_q4r/vi_to_en_selection_validation.predictions.jsonl",
+      "input_sha256": "369d8cade76e66a315af01f645073b8614a7c7309d53854e371dd6e034b1ae27",
+      "direction": "vi_to_en",
+      "rows": 15252,
+      "shards": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_selection_validation.predictions.jsonl",
+      "sha256": "dafd584588b31994e054da4b4a4842bfe85659b20f235380937f980219a74d1a"
+    }
+  ],
+  "metric_config": {
+    "bleu": {
+      "effective_order": false,
+      "lowercase": false,
+      "tokenize": "none"
+    },
+    "cap_hit_policy": "record_and_score",
+    "chrf": {
+      "beta": 2,
+      "word_order": 2
+    },
+    "decoding": {
+      "do_sample": false,
+      "max_new_tokens": 391,
+      "num_beams": 1,
+      "use_cache": false
+    },
+    "directions": [
+      "en_to_vi",
+      "vi_to_en"
+    ],
+    "glossary_in_generation": false,
+    "primary_metric": "chrf++",
+    "review_ids_ref": "artifacts/phase02/r4-check-20261204-001/validation-review-ids.json",
+    "review_ids_sha256": "4d712a280ddf34464a3aadf571407217b58ad285443c0663b97df62df2f67f68",
+    "sacrebleu_version": "2.6.0"
+  },
+  "by_direction": {
+    "vi_to_en": {
+      "all": {
+        "uncapped_391": {
+          "rows": 15252,
+          "core9": {
+            "chrF++": 56.00921110226148,
+            "BLEU": 23.572309778455054
+          },
+          "phase03": {
+            "chrF++": 56.00921110226148,
+            "BLEU": 23.572309778455054
+          }
+        },
+        "app_policy": {
+          "rows": 15252,
+          "core9": {
+            "chrF++": 56.084130059812296,
+            "BLEU": 23.65413140584341
+          },
+          "phase03": {
+            "chrF++": 56.084130059812296,
+            "BLEU": 23.65413140584341
+          }
+        }
+      },
+      "cap": {
+        "rows": 15252,
+        "over_app_cap": 13,
+        "cap_hit_391": 12,
+        "without_eos": 12,
+        "app_unfinished": 13
+      },
+      "timing": {
+        "ms_per_step": 29.37052689836119,
+        "ms_encoder_mean": 166.31413978494624,
+        "ms_per_sentence": {
+          "mean": 729.9867820613689,
+          "p50": 716.3050000000001,
+          "p95": 1304.493
+        },
+        "steps_mean": 19.191778127458694
+      },
+      "baselines": {
+        "student_v1_app_q4r": {
+          "all": {
+            "rows": 15252,
+            "core9": {
+              "chrF++": 61.31162110298494,
+              "BLEU": 36.30157237388164
+            },
+            "phase03": {
+              "chrF++": 61.31162110298494,
+              "BLEU": 36.30157237388164
+            }
+          },
+          "exact_with_prediction": 0.06595856281143457
+        },
+        "student_v1_pytorch": {
+          "all": {
+            "rows": 15252,
+            "core9": {
+              "chrF++": 61.30055256774961,
+              "BLEU": 36.29519808936608
+            },
+            "phase03": {
+              "chrF++": 61.30055256774961,
+              "BLEU": 36.29519808936608
+            }
+          },
+          "exact_with_prediction": 0.06648308418568057
+        }
+      }
+    }
+  },
+  "created_at_utc": "2026-12-10T21:18:50+00:00"
+}

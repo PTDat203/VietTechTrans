@@ -6,8 +6,13 @@ test JVM; evidence ở `evidence/phase04/mt_rules_v1/`, ghi ở DR-07 §16
 **Giới hạn:** chưa phải bằng chứng Student v1 tăng chất lượng dịch. So sánh trên toàn bộ cohort sau rule đã có
 (DR-07 §18, `evidence/phase04/mt_rules_v1_cohort/`) nhưng chạy trên PC (bộ giải mã Python + code rule Kotlin),
 chưa chạy trên điện thoại  
-**Phạm vi:** AppProduct, luồng nhập bằng text EN↔VI, chạy offline với gói `vtt-main-core-phase03-q4r`  
-**Không thuộc phạm vi:** train, checkpoint, tokenizer, prefix, metric lịch sử của Student v1 Core
+**Phạm vi:** AppProduct, luồng nhập bằng text EN↔VI, chạy offline với gói `vtt-main-core-phase03-q4r`; từ 2026-12-11
+áp dụng cả cho gói mặc định `vtt-core9-a10-q44_b16c` (Student v2, giải mã greedy; DR-11), điểm khác ghi ở phần bổ sung
+của R10  
+**Không thuộc phạm vi:** train, checkpoint, tokenizer, prefix, metric lịch sử của Student v1 Core  
+**Ghi chú 2026-12-11:** các chỗ "Student v2" trong thân tài liệu viết khi chưa có Student v2, nghĩa là student kế tiếp
+của Core. Student v2 hiện là Core 9th A10/10 (DR-11); kết quả trên bộ case ở `evidence/phase04/mt_rules_v1_core9/`,
+trong đó hai ví dụ `staging` và `React` vẫn dịch sai
 
 ## 1. Mục đích và nguyên tắc
 
@@ -93,6 +98,14 @@ Ví dụ: `API`, `CI/CD`, `JavaScript`, `Docker`, `404`, `dev@example.com`,
 
 Không dùng R03 cho một câu có literal kỹ thuật, ví dụ `API returns timeout`. Câu này vẫn đi qua R08.
 
+Bổ sung 2026-12-11 (Student v2): một URL (có scheme, `www.` hoặc đường dẫn), đường dẫn ổ đĩa hay flag có giá trị gõ
+riêng, có dấu câu, ký hiệu hay emoji không phải ASCII dính sát ở cuối mà mẫu nhận dạng chạy qua được các dấu đó
+(`https://vnexpress.net/thời-sự👍`, `--output=báo-cáo.pdf👍`, `D:\Nhạc🎵`), vẫn được giữ nguyên như đã gõ
+(`TechLiterals.whole`), như trước khi R12 tách các dấu này khỏi literal (xem R12). Dạng mà mẫu dừng trước dấu đó
+(`vnexpress.net👍`, `/api/users👍`, `--force👍`, `192.168.1.1👍`), dấu đứng sau dấu cách, hay dấu dính vào chữ không phải
+địa chỉ, đường dẫn, flag, thì vẫn đi qua mô hình như trước: `Python 3.12 👍`, `• https://example.com`,
+`tien = hanh phuc 💰`, `goodMorning☀️`.
+
 ### R04 — Cụm kỹ thuật ngắn phụ thuộc ngữ cảnh
 
 Nếu toàn bộ input là một từ hoặc cụm kỹ thuật ngắn trong `keep_with_context_warning`, không gọi Marian.
@@ -156,6 +169,26 @@ Với câu tự nhiên chứa thuật ngữ, gọi Marian cho cả câu. Không 
 Ví dụ: `Deploy CI/CD lên staging trước khi merge vào main.` được dịch như một câu; nếu `staging` thành
 `stash`, đây là lỗi cần ghi nhận cho Student v2/glossary đã kiểm chứng, không phải lý do thay từ sau dịch.
 
+Bổ sung 2026-12-11 (Student v2, DR-11 §9): tokenizer Core 9 chỉ có ASCII, chữ cái tiếng Việt và `– ’ “ ”` (234 ký
+tự; Student v1: 557). Ký tự khác thành `<unk>` nên không bản dịch nào giữ được. Mất gạch ngang dài, ngoặc kép cong hay
+emoji thì câu không đổi nghĩa; mất ký hiệu tiền tệ, dấu toán, đơn vị hay chữ cái thì có: `120µs` thành `120s`,
+`500.000₫` thành `500.000 bảng`, `25°C ± 2` thành `25C2`. Khi câu nguồn có ký tự như vậy, app gắn ghi chú
+`Câu có ký hiệu mô hình dịch không đọc được hoặc đọc sai (…)` (`RuleNote.UNREADABLE_SYMBOLS`) và ghi `R08_unreadable_symbols`
+(trường `symbols`) vào nhật ký rule. Đầu vào: `TranslationResult.unreadableContent` (`T5Tokenizer.unreadable(text).content`:
+các cụm ký tự encode thành `<unk>`, trừ cụm chỉ mất dấu đổi cách vẽ như biến thể emoji, khung keycap của `2️⃣`, ZWJ: mô
+hình vẫn đọc chữ hay số trong cụm đó), lọc bằng `TextRules.unreadableSymbols` (chữ cái, chữ số, ký hiệu tiền tệ và toán học,
+`° ′ ″ ‴ ‰ ‱ ℃ ℉`; emoji vừa là dấu toán như `◽ ◾`, hay `↔️ ⤴️ ◻️` viết với dấu kiểu emoji U+FE0F, vẫn tính là emoji,
+còn `↔` viết thường là dấu toán). Cùng ghi chú đó cho số mũ hay chỉ số dưới (ký tự có ánh xạ tương thích `<super>` hay
+`<sub>`: `² ⁹ ⁿ ₂`, cả chữ như `ˣ ᵏ`; trừ `ª º ™ ℠`) đứng ngay sau chữ số, hay sau `)` mà ngay trước nó là chữ số (hay sau
+một chuỗi ký tự như vậy bắt đầu ở đó): tokenizer đọc chúng thành chữ số hay chữ cái bình thường (không còn là số mũ) nên số bị đổi (`2³²` thành `232`, `10⁹` thành
+`109`, `2ⁿ` thành `2n`, `2ˣ` thành `2x`, `(n+1)²` thành `(n+1)2`); đầu vào là `TranslationResult.rewritten`, lọc bằng
+`TextRules.rewrittenNumbers`. Sau chữ cái thì đó là đơn vị hay công thức vẫn giữ nghĩa (`50m²` đọc thành `50m2`, `CO₂`
+thành `CO2`, `Ca(OH)₂` thành `Ca(OH)2`), không ghi chú; `(a+b)²` cũng không, như `x²`. Đuôi số thứ tự tiếng Anh (`1ˢᵗ`,
+`2ⁿᵈ`, `3ʳᵈ`, `4ᵗʰ`) đọc thành `2nd`, giữ nghĩa, không ghi chú. `TextRules.symbolsToNote`
+gộp hai nguồn cho cả lượt dịch lẫn Bộ case rule dịch. Bản dịch vẫn hiện đúng như mô hình trả về; không thay ký hiệu trước khi dịch, không vá sau khi
+dịch. Trên 32 498 câu nguồn Phase 03 Validation, 0,31 % câu có ghi chú này (2,4 % có ký tự không đọc được, phần lớn là
+`— ‘ « »`). Chỉ gói T5 báo các ký tự này; Marian không báo.
+
 ## 5. Rule runtime q4r
 
 ### R09 — Tách đoạn theo token
@@ -182,6 +215,41 @@ max_output_ids = min(512, 2 × source_ids + 20)
 Khi chạm ngưỡng, trả hypothesis hoàn thành tốt nhất nếu có. Chỉ ép EOS nếu chưa có hypothesis hoàn
 thành. Đây là policy hiện hữu trong `GenerationParams.maxLengthFor` và `BeamSearch(preferFinished = true)`.
 
+**Bổ sung 2026-12-10: gói greedy (Student v2, `mt_package_v3.md` §6, DR-11).** Hai đoạn trên áp dụng cho gói beam v2.
+Gói v3 giải mã greedy đúng protocol đánh giá của Core 9 (`protocol.decoding` trong report validation/test:
+`num_beams=1`, `do_sample=false`, `max_new_tokens=391`), ghi ở khối `generation` của manifest; app không đổi các
+giá trị này, chỉ thêm cap R10 dưới đây.
+
+- Cùng công thức, 512 thay bằng `max_new_tokens` của gói:
+
+  ```text
+  max_output_ids = min(max_new_tokens, 2 × source_ids + 20)
+  ```
+
+  `source_ids` gồm tiền tố `en: `/`vi: ` và `</s>`.
+- Greedy chỉ giữ một hypothesis nên không có hypothesis hoàn thành để chọn. Chạm ngưỡng mà chưa sinh `</s>` thì output
+  chưa kết thúc (`TranslationResult.unfinished`). App hiển thị đúng output đã sinh, gắn cảnh báo
+  `Bản dịch có thể chưa hết: mô hình dừng ở giới hạn độ dài trước khi kết thúc câu.` và ghi sự kiện
+  `R10_unfinished_output` vào nhật ký rule trên máy (`files/mt_rules/log.jsonl`, Cài đặt → Nhật ký rule dịch): output
+  thô, `source_ids`, số đoạn, số bước giải mã, package ID, hash manifest/model. Không ép EOS, không viết tiếp, không sửa
+  output. Hướng dẫn tiếp nhận Core 9 (§4) yêu cầu UI hiển thị trạng thái chưa kết thúc khi thiếu EOS, không coi đó là
+  bản dịch hoàn tất.
+- Input nhiều dòng hoặc nhiều đoạn R09: chỉ cần một đoạn bị cắt là cả bản dịch mang cảnh báo.
+- R11 và R12 vẫn chạy sau R10 như cũ. Output bị cắt mà mất literal bất biến thì R12 vẫn từ chối; log ghi cả hai sự kiện,
+  mọi sự kiện R08/R10/R12 đều có cờ `unfinished`.
+- R09 giữ 500 `source_ids` mỗi lần gọi, dưới giới hạn 605 Core đã đánh giá trên test (`mt_package_v3.md` §3).
+- Số hiệu chỉnh R08/R12 (DR-07 §16, `TextRulesCalibrationTest`) và phép so theo rule (DR-07 §18) đo trên output
+  Student v1 q4r. Đã đo lại hiệu chỉnh trên output của gói Student v2 (2026-12-11,
+  `evidence/phase04/mt_rules_v1_core9/calibration.json`, DR-11 §10): đạt ngân sách, R12 115 câu (v1: 145), R08 169 câu
+  (v1: 272) trên 32 498 câu Phase 03 Validation. Phép so theo rule (DR-07 §18) chưa chạy lại cho Student v2.
+
+Kiểm chứng: `TurnRunnerTest` (translator giả trả `unfinished = true`: ghi chú, sự kiện log, thứ tự R08/R10/R11, input
+nhiều dòng, R12 trên output bị cắt, ghi chú đi theo tin nhắn và lưu trong lịch sử; output đã kết thúc giữ nguyên kết quả
+cũ). Bộ case cố định của §8 chạy lại cho Student v2 (2026-12-11), evidence ở `evidence/phase04/mt_rules_v1_core9/`:
+tầng 1–2 bằng `tools/mt/run_rule_tiers_t5.py` (tầng 1: candidate fp32 qua `generate()` của Hugging Face, giải mã như
+Core 9; tầng 2: graph đã đóng gói chạy trên PC, giải mã thuần và theo cap R10 + R11 của app), tầng 3 từ APK (Cài đặt →
+Bộ case rule dịch) trên emulator: 41/41 case đúng quyết định của chính sách (DR-11 §10).
+
 ### R11 — Gộp lặp output
 
 Sau giải mã, nếu một cụm từ dài 1–3 từ lặp liên tiếp từ bốn lần trở lên, chỉ giữ một lần và đặt cờ
@@ -202,6 +270,68 @@ Nếu output rỗng, chỉ có whitespace, hoặc làm mất URL/email/code/HTTP
 - Hiện `Không thể tạo bản dịch hợp lệ. Hãy thử lại hoặc nhập câu rõ hơn.`
 - Giữ nguyên source để người dùng sửa/gửi lại.
 - Ghi lỗi và thông tin package vào log.
+
+URL, email, đường dẫn và code phải đứng nguyên trong output (`TextRules.wholeIn`, bổ sung 2026-12-11 sau vòng rà soát 6
+đến 10). Nếu literal bắt đầu hay kết thúc bằng chữ cái, chữ số hoặc `_` thì ở đầu hay cuối đó output không được dính thêm
+chữ, số hay `_` (với URL, email và đường dẫn cũng không được thêm một dấu chấm rồi chữ). Vì vậy `10.0.0.2` → `10.0.0.25`,
+`192.168.1.10` → `192.168.1.100`, cổng `:80` → `:8080`, `--port=80` → `--port=8080`, `…\desktop` → `…\desktop2`,
+`getUserById` → `getUserByIds`, `dat@example.com` → `mr.dat@example.com` và `example.com` → `example.com.vn` đều bị từ
+chối. Dấu câu, ngoặc, dấu nháy hay cổng ngay sau literal thì vẫn được (`192.168.1.10.`, `(192.168.1.10)`,
+`example.com:8080`). Phần chính câu nguồn đã dính liền literal cũng được giữ, nên output giữ nguyên câu nguồn không bao
+giờ mất literal (`TextRulesCalibrationTest.everySourceKeepsItsOwnLiterals` kiểm trên mọi câu Validation). Code vẫn được
+thêm hay bớt khoảng trắng, kể cả khoảng trắng giữa nó và từ kề bên trong câu nguồn: `Name=ExternalTaskbar` vẫn giữ
+`Name=External` của `Name=External Taskbar`. Mã HTTP chỉ đổi khi thêm chữ số (`504` → `5040` bị từ chối, `504s` thì
+không); chữ số câu nguồn đã dính liền ngay trước mã thì không tính (`HTTP/1.1404`). Tên miền không bị cắt trước
+`.nhãn`: `dantri.com.vn`, `tuyensinh.hust.edu.vn`, `www.lazada.com.my`, `www.india.gov.in/hoi-dap` là một địa chỉ (bản
+dịch giữ nguyên thì hợp lệ, bản dịch còn `dantri.com` thì bị từ chối); `docker-compose.dev.yml`, `socket.io.js`,
+`localhost.localdomain` không phải địa chỉ (hai tên đầu là tên tệp, không bất biến); tên lớp, gói, khóa cấu hình như
+`java.io.File`, `android.app.Activity`, `info.app.name=payment-service` là một khối code. Chỉ khi sau dấu chấm là từ mở
+đầu câu tiếp theo gõ liền không cách thì địa chỉ dừng ở đó (`TechLiterals.proseAfterHost`): từ có chữ ngoài ASCII
+(`example.com.Đăng`, `example.com.Bật/Tắt`), hoặc từ ASCII chỉ viết hoa chữ cái đầu, không có `=` hay `/` ngay sau, là từ
+thường gặp tiếng Việt hay tiếng Anh (cả `I`, `A`) hay, nếu dài từ hai chữ cái, là âm tiết tiếng Việt không dấu hoặc đuôi
+tệp. Với `example.com.Sau đó`, `example.com.Vui lòng`, `example.com.Then`, `example.com.I think`, `example.com.Log in` thì
+`example.com` là địa chỉ, nên bản dịch `See example.com. Then log in.` hợp lệ. Nhãn viết thường không dấu luôn thuộc cả
+tên (mã quốc gia `.my`, `.in`, khóa `.name=`, gói `.work`), từ ASCII có `=` hay `/` ngay sau cũng vậy
+(`info.app.Name=…`); tên lớp viết hoa trùng các dạng trên (`com.example.app.Dao`) thì cũng bị tách như vậy (đánh đổi đã
+chấp nhận). Từ khác (`example.com.Click`, `example.com.sau`) thì cả cụm thường vẫn là một khối: code (bản dịch phải giữ
+đủ cả cụm, chỉ được thêm dấu cách, nên bản dịch tách câu mà giữ nguyên từ đó vẫn hợp lệ, còn dịch hay đổi hoa thường từ
+đó thì bị từ chối), URL nếu có `www.` (bản dịch tách câu bị từ chối), tên tệp nếu là đuôi tệp viết thường
+(`example.com.so`, không bất biến nên R12 không kiểm địa chỉ); một chữ cái viết thường (`example.com.i`) thì không thành
+literal nào. Vì vậy nên gõ dấu cách sau dấu chấm. Cổng vẫn thuộc địa chỉ (`localhost:3000.Sau đó`, `dantri.com.vn:8080.Sau đó`: bản dịch đổi thành `:3001` hay
+tách thành `: 8080` bị từ chối).
+
+Bổ sung 2026-12-11: literal bị mất là ký hiệu điều khiển của tokenizer có trong source (`</s>`, `<pad>`, `<unk>`, với
+T5 cả `<extra_id_N>`; `Translator.controlTokens`). Tokenizer đọc các chuỗi này thành id điều khiển cả khi nằm trong
+chữ người dùng (mặc định của Hugging Face, đúng cách Core chấm), nên output không bao giờ giữ được chúng và "thử lại"
+vô ích. R12 vẫn từ chối như trên, nhưng thông báo nêu tên ký hiệu và bảo bỏ hoặc viết khác
+(`TurnRunner.controlTokenMessage`); log có thêm `control_tokens`. Không đổi cách tách token (hợp đồng
+`mt_package_v3.md` §5). Tương tự khi literal bị mất chứa ký tự tokenizer đọc thành `<unk>` (bổ sung R08 ở trên), ví dụ
+`` `x ≥ 0` `` hay địa chỉ web có `ü`: thông báo nêu ký hiệu (`TurnRunner.unreadableLiteralMessage`), log có `unreadable`.
+Ở đây dùng `TranslationResult.unreadable`, gồm cả cụm chỉ mất dấu đổi cách vẽ: `` `2️⃣` `` trong code thành `` `2` `` thì
+R12 vẫn nêu `2️⃣`, dù R08 không ghi chú cho cụm đó. Cả `TranslationResult.rewritten`: ký tự tokenizer đọc thành ký tự
+khác (`…` thành `...`, `²` thành `2`, `™` thành `TM`, khoảng trắng độ rộng 0, khoảng trắng không ngắt và `▁` thành dấu
+cách; tokenizer không bỏ hẳn ký tự nào). Nghĩa thường không đổi nên R08 không báo (trừ số mũ sau chữ số, xem bổ sung R08),
+nhưng không bản dịch nào viết lại đúng như đã gõ: `` `fetch(…)` `` luôn bị R12 từ chối, và thông báo nêu `…`. Hàm
+`TurnRunner.unwritableInLost` chọn các ký tự này cho cả lượt dịch lẫn Bộ case rule dịch. Ký tự không hiện ra (ZWJ, gạch
+nối mềm, dấu chọn kiểu, ký tự tag, dấu hướng chữ, ký tự lấp chỗ Hangul, ô chữ nổi trống) được ghi dạng `U+200D` trong
+thông báo (`TurnRunner.shown`; tối đa 4 ký tự mỗi cụm, sau đó `…`), trừ khi nó chỉ đổi cách vẽ một emoji hay ký hiệu
+(`❤️`, `‼️`, cờ England, `#️⃣`); chữ cái hay ký hiệu ASCII kèm ký tự ẩn vẫn được ghi rõ (`ệ (U+FE0F)`, `= (U+200D)`). Tên có chữ viết từ phải sang trái
+hay chữ số Ả Rập–Ấn được bọc giữa U+2068 và U+2069 để danh sách giữ đúng thứ tự trong câu thông báo.
+Dấu câu, ký hiệu hay emoji không phải ASCII dính sát cuối URL, đường dẫn hay flag (`…/docs👍`, `«…/a»`, `…/docs…`)
+không thuộc literal (`TechLiterals.trimEnd`): Student v2 không viết được chúng nên giữ chúng trong literal thì R12 từ
+chối cả bản dịch đã giữ đúng địa chỉ. Ký tự mà bộ Unicode của máy chưa biết (emoji mới hơn bản Android) và ký tự dùng
+riêng cũng vậy. Chữ cái (kể cả `ü`), chữ số và dấu kết hợp vẫn thuộc literal, trừ dấu chỉ đổi cách vẽ (biến thể emoji,
+khung keycap, dấu nối CGJ). Cả chuỗi dấu như vậy bắt đầu ngay sau `=` (kể cả dấu nháy mở; dấu nháy ASCII đóng vẫn bị cắt
+như dấu câu) cũng thuộc literal vì đó là giá trị (`--sep=•`, `--sep='•` của `--sep='•'`, `?q=€`, `--icon=❤️` giữ trọn
+emoji): bản dịch mất nó thì R12 vẫn từ chối và nêu ký hiệu. Token dạng `x=y` có emoji dính (`Gia=150k😍`) vẫn là chat như
+trước, không phải code. Địa chỉ IPv4 đứng trước dấu chấm cuối câu vẫn là địa chỉ (`Máy chủ ở 192.168.1.10.`, cả cổng như
+`192.168.1.1:8080.`), nên bản dịch đổi hay thêm số bị R12 từ chối. Số tiền viết như IPv4 (`1.000.000.000/tháng`: có nhóm
+`000` bắt đầu bằng 0) không phải địa chỉ (chỉ là số phiên bản, không bất biến). `k:/`, `k:/.` hay `k:/)` trong chat không
+phải literal: ổ đĩa chữ thường phải có tên sau `:/` hay `:\`, tên có thể bắt đầu bằng `. $ % ~ @ # ( [` (`c:\.vscode`,
+`c:\$Recycle.Bin`, `d:\[Phim]`). Gạch đôi quanh lời văn cũng không phải flag: tên flag phải kết thúc bằng chữ cái, chữ
+số hoặc `_`, không dính chữ tiếng Việt hay `-` (`--hết--`, `--het--`), và flag không có `=` mà `--` kế tiếp trên dòng
+dính sau một từ là cặp gạch quanh lời văn (`--anh trai tôi--`, `--as I said--`); mũi tên `-->` (`Settings-->General`)
+không đóng cặp nào.
 
 Không có rule tự động đáng tin để kết luận mọi output “vô nghĩa” như `Name` hay `Commodorescript`.
 R03–R04 ngăn các ca thuật ngữ đơn lẻ; các lỗi còn lại phải được ghi thành test/evidence.

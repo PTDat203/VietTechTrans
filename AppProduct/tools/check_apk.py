@@ -6,14 +6,26 @@ installed. A build can pass every JVM test and still ship another model, or no M
 package at all (the app then only shows the source text). This tool opens the APK
 as a ZIP and checks:
 
-1. MT (``assets/mt/``): the manifest is package ``vtt-main-core-phase03-q4r``,
-   schema 2.x, with the quantization of the q4r evidence and the APK's ABI; every
-   file of ``files[]`` is in the APK with its size and SHA-256; each direction has
-   its model, ``source.spm``, ``vocab.txt`` (one line per id) and golden file, and
-   the package has its license notes; nothing else is there. Each ``model.onnx`` is
-   the graph scored in evidence/phase04/mt_export_q4r/run.json, the quality block
-   points to that run's summaries, and the checkpoints and decision hash match
-   Core/evidence/phase03/main_core_decision.json.
+1. MT (``assets/mt/``), by the schema of its manifest (the app reads both):
+   - Student v2, schema 3.x (docs/contracts/mt_package_v3.md, the default package):
+     package ``vtt-core9-a10-<variant>``; the APK's ``assets/mt`` holds exactly the
+     manifest and its ``files[]`` (no leftover, such as the old ``en_to_vi/``), each
+     with its size and SHA-256; the model, the three tokenizer files (``vocab.txt``
+     one line per id), the golden file (rows of both directions), the glossary and
+     the license notes are among them; the prefixes, the greedy decoding, the
+     tokenizer ids and the input limit are Core 9's; ``model.onnx`` is the graph
+     recorded in ``evidence/phase04/mt_core9_<variant>/run.json`` (t5_ref.py record:
+     ``model_sha256`` and the same quantization); the handoff in ``core_refs`` has
+     the external SHA-256 of Core's handoff guide and, when the repo has the file,
+     its bytes; the glossary is Core's bundle.
+   - Student v1, schema 2.x (docs/contracts/mt_package_v2.md): package
+     ``vtt-main-core-phase03-q4r`` with the quantization of the q4r evidence; every
+     file of ``files[]`` is in the APK with its size and SHA-256; each direction has
+     its model, ``source.spm``, ``vocab.txt`` (one line per id) and golden file, and
+     the package has its license notes; nothing else is there. Each ``model.onnx`` is
+     the graph scored in evidence/phase04/mt_export_q4r/run.json, the quality block
+     points to that run's summaries, and the checkpoints and decision hash match
+     Core/evidence/phase03/main_core_decision.json.
 2. Speech models (``assets/models/``): the manifest was written from this repo's
    artifacts.lock.json; its files and espeak-ng-data match; it has exactly the
    roles the app loads (speech/ModelManifest.kt).
@@ -24,16 +36,18 @@ as a ZIP and checks:
    INTERNET), not debuggable.
 
 It answers "is this APK the right artifact"; the JVM tests (is the Kotlin right),
-DeviceCheck (how a phone runs it) and the cohort evaluation (how far q4r + rules
-are from Student v1) answer other questions.
+DeviceCheck (how a phone runs it) and the evaluations (how far the packaged graph is
+from the reference) answer other questions.
 
 Standard library only (Python 3.9+). Run from ``AppProduct`` with the repo .venv::
 
     ..\\.venv\\Scripts\\python.exe tools\\check_apk.py             # app-arm64-v8a-release.apk
     ..\\.venv\\Scripts\\python.exe tools\\check_apk.py app\\build\\outputs\\apk\\release\\app-x86_64-release.apk
+    ..\\.venv\\Scripts\\python.exe tools\\check_apk.py --evidence evidence/phase04/mt_core9_variants/run_q44_b16c.json
     ..\\.venv\\Scripts\\python.exe tools\\check_apk.py --record    # on PASS, also write evidence/builds/<apk>_<sha12>.json
 
-Prints ``APP_APK_CHECK=PASS``, or ``APP_APK_CHECK=FAIL <reason>`` and exits with code 1.
+Prints ``APP_APK_CHECK=PASS``, or ``APP_APK_CHECK=FAIL <reason>`` and exits with code 1,
+whatever the MT schema; the report's ``mt`` block says which package was checked.
 """
 from __future__ import annotations
 
@@ -59,16 +73,37 @@ BUILDS_DIR = "evidence/builds"
 LOCK_NAME = "artifacts.lock.json"
 Q4R_EVIDENCE = "evidence/phase04/mt_export_q4r/run.json"
 DECISION_REL = "Core/evidence/phase03/main_core_decision.json"
-REPORT_SCHEMA = "1.0"
+REPORT_SCHEMA = "1.1"  # 1.1: the mt block also reports schema 3 packages (schema_version, variant, model/glossary sha256)
 CHUNK = 1 << 20
 SHA256_RE = re.compile(r"[0-9a-f]{64}\Z")
+SCHEMA_RE = re.compile(r"(\d+)\.\d+\Z")
 
 MT_DIR = "assets/mt/"
 MT_MANIFEST = MT_DIR + "manifest.json"
-PACKAGE_ID = "vtt-main-core-phase03-q4r"
+PACKAGE_ID = "vtt-main-core-phase03-q4r"  # the schema 2 package (Student v1)
 MT_SCHEMA_MAJOR = 2  # MtPackageValidator.SUPPORTED_MAJOR
 DIRECTIONS = ("en_to_vi", "vi_to_en")
 SPLITS = ("selection_validation", "general_validation")
+
+# Student v2 = Core 9th A10/10 (schema 3, docs/contracts/mt_package_v3.md), written by tools/mt/package_mt.py.
+V3_PACKAGE_PREFIX = "vtt-core9-a10-"  # + variant, e.g. vtt-core9-a10-q44_b16c
+V3_SCHEMA_MAJOR = 3  # MtPackageV3Validator.SUPPORTED_MAJOR
+V3_EVIDENCE = "evidence/phase04/mt_core9_{variant}/run.json"  # t5_ref.py record of the packaged graph
+V3_VARIANT_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*\Z")
+CORE9_HANDOFF_REL = "Core/local_experiments/9th core/jobs/phase03/a10-10-20261207-001/handoff/phase04-handoff.json"
+# Pins of Core's handoff guide (Core/local_experiments/9th core/docs/phase03/TIEP_NHAN_APP_PRODUCT.md): the external
+# hash of the handoff manifest's bytes, the candidate manifest and the glossary bundle (package_mt.py checks them too).
+HANDOFF_SHA256 = "88fe083bb492393468d7c6ab80b161239b9d53d81d263ad6a28cafc83bfca6a2"
+CANDIDATE_MANIFEST_SHA256 = "7eb59ceda217f983474de8ca3ec04ffffb0cec048724673330294b552352df9c"
+GLOSSARY_SHA256 = "5e08fe3fefe665d7732d91197ecaffad11166a0108650f562c4370d1540af472"
+# What t5.T5Engine / t5.T5Tokenizer implement (contract §1, §5, §6): direction prefixes (input, output), Core 9's
+# greedy decoding, the pinned tokenizer's ids, Core's evaluated source limit.
+V3_PREFIXES = {"en_to_vi": ("en: ", "vi:"), "vi_to_en": ("vi: ", "en:")}
+V3_GENERATION = {"strategy": "greedy", "max_new_tokens": 391, "decoder_start_token_id": 0, "eos_token_id": 1, "pad_token_id": 0}
+V3_TOKENIZER = {"type": "t5_bpe_metaspace", "pad_id": 0, "eos_id": 1, "unk_id": 2}
+V3_INPUT_POLICY = {"max_input_tokens": 605, "on_exceed": "split_sentences"}
+V3_QUANT_KEYS = ("variant", "block", "clip", "accuracy_level", "quantization")  # = the run.json "quantization" keys
+
 MODELS_DIR = "assets/models/"
 MODELS_MANIFEST = MODELS_DIR + "manifest.json"
 APP_ROLES = ("vad", "stt_vi", "stt_en", "tts_vi", "tts_en")  # ModelManifest.kt: the roles the app loads
@@ -209,8 +244,30 @@ def entry_problems(apk: zipfile.ZipFile, entries: dict, name: str, size: int, di
     return []
 
 
+def listed_files_problems(apk, entries: dict, listed: dict) -> list:
+    """Every file of the MT manifest's files[], byte for byte; nothing else in assets/mt/ (an old package's files)."""
+    problems = []
+    for path, entry in listed.items():
+        problems += entry_problems(apk, entries, MT_DIR + path, entry["bytes"], entry["sha256"], MT_MANIFEST)
+    for name in sorted(entries):
+        if name.startswith(MT_DIR) and name != MT_MANIFEST and name[len(MT_DIR):] not in listed:
+            problems.append(f"{name}: not in {MT_MANIFEST} files[] (old package or leftover file)")
+    return problems
+
+
+def abi_problems(manifest: dict, abis) -> list:
+    declared = dig(manifest, "runtime", "abis")
+    return [f"{MT_MANIFEST}: runtime.abis {declared} lacks {abi}" for abi in abis
+            if not isinstance(declared, list) or abi not in declared]
+
+
 def count_lines(data: bytes) -> int:
     return data.count(b"\n") + (0 if not data or data.endswith(b"\n") else 1)
+
+
+def schema_major(manifest: dict):
+    match = SCHEMA_RE.match(str(manifest.get("schema_version")))
+    return int(match.group(1)) if match else None
 
 
 # ---------------------------------------------------------------- binary XML
@@ -283,7 +340,14 @@ def parse_axml(data: bytes) -> list:
 
 # ---------------------------------------------------------------- sections
 
-def check_mt(apk, entries, abis, app_root: Path, repo_root: Path, package_id: str, evidence_rel: str) -> dict:
+def is_v3(manifest: dict) -> bool:
+    """A Student v2 package: schema 3.x or a vtt-core9-a10-* id (then its schema is checked as 3.x)."""
+    package_id = manifest.get("package_id")
+    return schema_major(manifest) == V3_SCHEMA_MAJOR or (isinstance(package_id, str) and package_id.startswith(V3_PACKAGE_PREFIX))
+
+
+def check_mt(apk, entries, abis, app_root: Path, repo_root: Path, package_id=None, evidence_rel=None) -> dict:
+    """``package_id``/``evidence_rel`` None: the defaults of the manifest's schema (module docstring)."""
     problems, report = [], {}
     if MT_MANIFEST not in entries:
         problems.append(f"{MT_MANIFEST}: missing; the app would only show the source text "
@@ -294,29 +358,25 @@ def check_mt(apk, entries, abis, app_root: Path, repo_root: Path, package_id: st
     manifest = parse_json(raw, MT_MANIFEST, problems)
     if manifest is None:
         return {"summary": "unreadable manifest", "problems": problems, "report": report}
-    report.update(package_id=manifest.get("package_id"), package_version=manifest.get("package_version"),
-                  evidence=evidence_rel)
+    report.update(schema_version=manifest.get("schema_version"), package_id=manifest.get("package_id"),
+                  package_version=manifest.get("package_version"))
+    if is_v3(manifest):
+        return check_mt_v3(apk, entries, abis, manifest, report, app_root, repo_root, package_id, evidence_rel)
+    package_id, evidence_rel = package_id or PACKAGE_ID, evidence_rel or Q4R_EVIDENCE
+    report["evidence"] = evidence_rel
 
     # Which package: id, schema, quantization (compared with the q4r evidence below), ABIs.
     if manifest.get("package_id") != package_id:
         problems.append(f"{MT_MANIFEST}: package_id {manifest.get('package_id')!r}, expected {package_id!r} "
                         f"(an old or other MT package)")
-    major = re.match(r"(\d+)\.\d+\Z", str(manifest.get("schema_version")))
-    if not major or int(major.group(1)) != MT_SCHEMA_MAJOR:
+    if schema_major(manifest) != MT_SCHEMA_MAJOR:
         problems.append(f"{MT_MANIFEST}: schema_version {manifest.get('schema_version')!r}, "
                         f"the app reads {MT_SCHEMA_MAJOR}.x")
-    declared_abis = dig(manifest, "runtime", "abis")
-    for abi in abis:
-        if not isinstance(declared_abis, list) or abi not in declared_abis:
-            problems.append(f"{MT_MANIFEST}: runtime.abis {declared_abis} lacks {abi}")
+    problems += abi_problems(manifest, abis)
 
     # Every listed file, byte for byte; nothing else in assets/mt/.
     listed = file_entries(manifest.get("files"), MT_MANIFEST, problems)
-    for path, entry in listed.items():
-        problems += entry_problems(apk, entries, MT_DIR + path, entry["bytes"], entry["sha256"], MT_MANIFEST)
-    for name in sorted(entries):
-        if name.startswith(MT_DIR) and name != MT_MANIFEST and name[len(MT_DIR):] not in listed:
-            problems.append(f"{name}: not in {MT_MANIFEST} files[] (old package or leftover file)")
+    problems += listed_files_problems(apk, entries, listed)
     report["files"] = [{"path": p, "bytes": e["bytes"], "sha256": e["sha256"]} for p, e in sorted(listed.items())]
 
     # Required files: model, tokenizer, vocab and golden per direction, plus the license notes.
@@ -433,6 +493,191 @@ def mt_core_problems(manifest: dict, directions: dict, repo_root: Path) -> list:
         if (dig(frozen, "run_id"), dig(frozen, "checkpoint", "sha256_tree")) != (dig(packaged, "run_id"), dig(packaged, "sha256_tree")):
             problems.append(f"{MT_MANIFEST}: {direction} checkpoint {dig(packaged, 'run_id')!r} is not the one frozen "
                             f"in {DECISION_REL} ({dig(frozen, 'run_id')!r})")
+    return problems
+
+
+def check_mt_v3(apk, entries, abis, manifest: dict, report: dict, app_root: Path, repo_root: Path, package_id,
+                evidence_rel) -> dict:
+    """Student v2 (schema 3): one T5 graph for both directions (module docstring, contract mt_package_v3.md)."""
+    problems = []
+    found_id = manifest.get("package_id")
+    variant = found_id[len(V3_PACKAGE_PREFIX):] if isinstance(found_id, str) and found_id.startswith(V3_PACKAGE_PREFIX) else None
+    if variant is None or not V3_VARIANT_RE.match(variant):
+        problems.append(f"{MT_MANIFEST}: package_id {found_id!r} is not {V3_PACKAGE_PREFIX}<variant> (a Student v2 package)")
+        variant = None
+    elif package_id is not None and found_id != package_id:
+        problems.append(f"{MT_MANIFEST}: package_id {found_id!r}, expected {package_id!r} (another variant or package)")
+    if schema_major(manifest) != V3_SCHEMA_MAJOR:
+        problems.append(f"{MT_MANIFEST}: schema_version {manifest.get('schema_version')!r}; a {V3_PACKAGE_PREFIX}* package "
+                        f"is schema {V3_SCHEMA_MAJOR}.x (MtPackageV3Validator)")
+    if manifest.get("architecture") != "T5":
+        problems.append(f"{MT_MANIFEST}: architecture {manifest.get('architecture')!r}, a Student v2 package is T5")
+    problems += abi_problems(manifest, abis)
+    evidence_rel = evidence_rel or (V3_EVIDENCE.format(variant=variant) if variant else None)
+    report.update(variant=variant, evidence=evidence_rel)
+
+    # Exactly the listed files, byte for byte.
+    listed = file_entries(manifest.get("files"), MT_MANIFEST, problems)
+    problems += listed_files_problems(apk, entries, listed)
+    report["files"] = [{"path": p, "bytes": e["bytes"], "sha256": e["sha256"]} for p, e in sorted(listed.items())]
+
+    # The files T5Engine, T5Tokenizer, the glossary and DeviceCheck open.
+    model = manifest.get("model") if isinstance(manifest.get("model"), dict) else {}
+    tokenizer = manifest.get("tokenizer") if isinstance(manifest.get("tokenizer"), dict) else {}
+    directions = manifest.get("directions") if isinstance(manifest.get("directions"), dict) else {}
+    glossary = manifest.get("glossary") if isinstance(manifest.get("glossary"), dict) else {}
+    required = {"license_notes": manifest.get("license_notes"), "model.file": model.get("file"),
+                "tokenizer.vocab": tokenizer.get("vocab"), "tokenizer.merges": tokenizer.get("merges"),
+                "tokenizer.charsmap": tokenizer.get("charsmap"), "glossary.file": glossary.get("file")}
+    required.update({f"{d}.golden_file": dig(directions, d, "golden_file") for d in DIRECTIONS})
+    for what, path in required.items():
+        if not isinstance(path, str) or path not in listed:
+            problems.append(f"{MT_MANIFEST}: {what} {path!r} is not a file of files[]")
+
+    def readable(path) -> bool:
+        return isinstance(path, str) and path in listed and MT_DIR + path in entries
+
+    vocab, size = required["tokenizer.vocab"], tokenizer.get("vocab_size")
+    if readable(vocab):
+        lines = count_lines(apk.read(MT_DIR + vocab))
+        if lines != size or size != model.get("vocab_size"):
+            problems.append(f"{MT_DIR}{vocab}: {lines} lines, tokenizer.vocab_size {size!r}, "
+                            f"model.vocab_size {model.get('vocab_size')!r} (one line per id of the graph)")
+    if readable(required["tokenizer.merges"]) and not count_lines(apk.read(MT_DIR + required["tokenizer.merges"])):
+        problems.append(f"{MT_DIR}{required['tokenizer.merges']}: no merges")
+    # package_mt.py copies tools/mt/LICENSE_NOTES.md only when it packages: an edit after that needs a repackage, or
+    # the APK ships the old notes (line endings aside, as git may check the source out with CRLF).
+    notes, source_notes = required["license_notes"], app_root / "tools/mt/LICENSE_NOTES.md"
+    if readable(notes) and source_notes.is_file() and sha256_lf(apk.read(MT_DIR + notes)) != sha256_lf(source_notes.read_bytes()):
+        problems.append(f"{MT_DIR}{notes} differs from tools/mt/LICENSE_NOTES.md (run tools/mt/package_mt.py, then rebuild)")
+    for golden in sorted({required[f"{d}.golden_file"] for d in DIRECTIONS if readable(required[f"{d}.golden_file"])}):
+        problems += golden_problems_v3(apk.read(MT_DIR + golden), MT_DIR + golden)
+
+    # What the Kotlin engine implements: prefixes of the shared model, greedy decoding, tokenizer ids, input limit.
+    if sorted(directions) != sorted(DIRECTIONS):
+        problems.append(f"{MT_MANIFEST}: directions {sorted(directions)}, expected {list(DIRECTIONS)}")
+    for direction, prefixes in V3_PREFIXES.items():
+        spec = directions.get(direction)
+        found = (dig(spec, "input_prefix"), dig(spec, "output_prefix"))
+        if spec is not None and found != prefixes:
+            problems.append(f"{MT_MANIFEST}: {direction} prefixes {found}, Core 9 uses {prefixes}")
+        if spec is not None and dig(spec, "model") != model.get("file"):
+            problems.append(f"{MT_MANIFEST}: {direction}.model {dig(spec, 'model')!r} is not model.file "
+                            f"{model.get('file')!r} (one model for both directions)")
+    for block, expected in (("generation", V3_GENERATION), ("tokenizer", V3_TOKENIZER), ("input_length_policy", V3_INPUT_POLICY)):
+        found = {key: dig(manifest, block, key) for key in expected}
+        if found != expected:
+            problems.append(f"{MT_MANIFEST}: {block} {found}, Core 9 / the app use {expected}")
+
+    # The glossary is Core's locked bundle.
+    report["glossary_sha256"] = glossary.get("sha256")
+    if glossary.get("sha256") != GLOSSARY_SHA256:
+        problems.append(f"{MT_MANIFEST}: glossary.sha256 {short(glossary.get('sha256'))} is not Core's bundle "
+                        f"lookup/package.json ({short(GLOSSARY_SHA256)})")
+    elif glossary.get("file") in listed and listed[glossary["file"]]["sha256"] != GLOSSARY_SHA256:
+        problems.append(f"{MT_MANIFEST}: files[] {glossary['file']} has sha256 {short(listed[glossary['file']]['sha256'])}, "
+                        f"glossary.sha256 says {short(GLOSSARY_SHA256)}")
+
+    model_entry = listed.get(model.get("file"))
+    report["model_sha256"] = model_entry["sha256"] if model_entry else None
+    # The build stores the graph uncompressed (noCompress, DR-11) so T5Translator maps it from the APK; a compressed
+    # graph still works but the app then keeps a second copy of it on the phone's storage.
+    model_zip = entries.get(MT_DIR + model["file"]) if isinstance(model.get("file"), str) else None
+    report["model_stored"] = model_zip is not None and model_zip.compress_type == zipfile.ZIP_STORED
+    if model_zip is not None and not report["model_stored"]:
+        problems.append(f"{MT_DIR}{model['file']}: compressed in the APK; it must be stored (noCompress in "
+                        f"app/build.gradle.kts, DR-11) to be mapped without a copy on storage")
+    problems += v3_evidence_problems(manifest, model_entry, app_root, evidence_rel)
+    problems += v3_core_problems(manifest, repo_root)
+    report["core_refs"] = [{"path": dig(r, "path"), "sha256": dig(r, "sha256")} for r in manifest.get("core_refs") or []
+                           if isinstance(r, dict)]
+    total = sum(entry["bytes"] for entry in listed.values())
+    summary = (f"{found_id} {manifest.get('package_version')} (schema {manifest.get('schema_version')}), "
+               f"{len(listed)} files, {total / 1e6:.1f} MB")
+    return {"summary": summary, "problems": problems, "report": report}
+
+
+def golden_problems_v3(data: bytes, name: str) -> list:
+    """One golden file serves both directions: every row names its direction, and both have rows."""
+    seen = Counter()
+    for number, line in enumerate(data.decode("utf-8", "replace").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            return [f"{name}: line {number} is not JSON"]
+        if not isinstance(row, dict) or not {"direction", "source", "input_ids", "output_ids"} <= set(row):
+            return [f"{name}: line {number} lacks direction, source, input_ids or output_ids"]
+        seen[str(row["direction"])] += 1
+    missing = [d for d in DIRECTIONS if not seen[d]]
+    return [f"{name}: no golden rows for {', '.join(missing)}"] if missing else []
+
+
+def quantization_text_v3(quantization) -> str:
+    if not isinstance(quantization, dict):
+        return repr(quantization)
+    clip = " + clip" if quantization.get("clip") else ""
+    return (f"{quantization.get('variant')}, block {quantization.get('block')}{clip}, "
+            f"accuracy_level {quantization.get('accuracy_level')}, tables {json.dumps(quantization.get('quantization'))}")
+
+
+def v3_evidence_problems(manifest: dict, model_entry, app_root: Path, evidence_rel) -> list:
+    """model.onnx is the graph recorded in the evidence run.json (t5_ref.py record) and was built the same way."""
+    if evidence_rel is None:
+        return [f"{MT_MANIFEST}: no variant in the package_id to find its evidence (pass --evidence)"]
+    problems = []
+    run = read_repo_json(app_root / evidence_rel, evidence_rel, problems)
+    if run is None:
+        return [f"{problems[0]}; cannot link the APK graph to its evidence (t5_ref.py record, or pass --evidence)"]
+    want = run.get("model_sha256")
+    if model_entry is not None and (model_entry["sha256"] != want
+                                    or ("model_bytes" in run and model_entry["bytes"] != run["model_bytes"])):
+        problems.append(f"{MT_DIR}{model_entry['path']}: sha256 {short(model_entry['sha256'])}, "
+                        f"not the graph recorded in {evidence_rel} ({short(want)})")
+    found, recorded = manifest.get("quantization"), run.get("quantization")
+    if not isinstance(found, dict) or not isinstance(recorded, dict) or any(found.get(k) != recorded.get(k) for k in V3_QUANT_KEYS):
+        problems.append(f"{MT_MANIFEST}: quantization {quantization_text_v3(found)} differs from {evidence_rel} "
+                        f"({quantization_text_v3(recorded)})")
+    handoff = dig(run, "handoff", "sha256")
+    if handoff is not None and handoff != HANDOFF_SHA256:
+        problems.append(f"{evidence_rel}: handoff sha256 {short(handoff)}, not the Core 9 handoff ({short(HANDOFF_SHA256)})")
+    return problems
+
+
+def v3_core_problems(manifest: dict, repo_root: Path) -> list:
+    """The package comes from Core 9's handoff: its external hash, and the repo's bytes when the repo has the file."""
+    problems = []
+    refs = manifest.get("core_refs") if isinstance(manifest.get("core_refs"), list) else []
+    if not any(dig(ref, "path") == CORE9_HANDOFF_REL for ref in refs):
+        problems.append(f"{MT_MANIFEST}: core_refs lacks the Core 9 handoff {CORE9_HANDOFF_REL}")
+    for ref in refs:
+        path, want = dig(ref, "path"), dig(ref, "sha256")
+        if path == CORE9_HANDOFF_REL and want != HANDOFF_SHA256:
+            problems.append(f"{MT_MANIFEST}: core_refs handoff sha256 {short(want)} is not the external hash of Core's "
+                            f"handoff ({short(HANDOFF_SHA256)}, TIEP_NHAN_APP_PRODUCT.md §1)")
+        target = repo_root / path if isinstance(path, str) else None
+        if target is not None and target.is_file():
+            actual = sha256_file(target)  # exact bytes: the external hash is over the file as Core wrote it
+            if actual != want:
+                problems.append(f"{path}: sha256 {short(actual)} in this repo, core_refs in the APK says {short(want)} "
+                                f"(the package was built from another Core handoff)")
+    pins = {"source.handoff.sha256": (dig(manifest, "source", "handoff", "sha256"), HANDOFF_SHA256),
+            "source.candidate_manifest_sha256": (dig(manifest, "source", "candidate_manifest_sha256"), CANDIDATE_MANIFEST_SHA256)}
+    for what, (found, expected) in pins.items():
+        if found != expected:
+            problems.append(f"{MT_MANIFEST}: {what} {short(found)}, Core's handoff guide pins {short(expected)}")
+    # quality.exported (optional): the summaries it was taken from are this repo's evidence files. package_mt.py
+    # records the bytes it read; the same text after a CRLF checkout is the same evidence.
+    for entry in dig(manifest, "quality", "exported", "summaries") or []:
+        file, want = dig(entry, "file"), dig(entry, "sha256")
+        target = repo_root / file if isinstance(file, str) else None
+        if target is None or not target.is_file():
+            problems.append(f"{file!r}: missing (a quality.exported summary of {MT_MANIFEST})")
+            continue
+        data = target.read_bytes()
+        if want not in (hashlib.sha256(data).hexdigest(), sha256_lf(data)):
+            problems.append(f"{MT_MANIFEST}: quality.exported {file} differs from the file in this repo")
     return problems
 
 
@@ -623,8 +868,11 @@ def expected_abis(apk_path: Path, given) -> list:
 
 
 def check(apk_path: Path, abis=None, app_root: Path | None = None, repo_root: Path | None = None,
-          package_id: str = PACKAGE_ID, evidence_rel: str = Q4R_EVIDENCE) -> dict:
-    """Run every check. ``report["problems"]`` empty means PASS; CheckError when the file cannot be read as an APK."""
+          package_id: str | None = None, evidence_rel: str | None = None) -> dict:
+    """Run every check. ``report["problems"]`` empty means PASS; CheckError when the file cannot be read as an APK.
+
+    ``package_id`` / ``evidence_rel`` None: the MT defaults of the manifest's schema (module docstring).
+    """
     app_root, repo_root = app_root or APP, repo_root or REPO
     if not apk_path.is_file():
         raise CheckError(f"{apk_path}: not found; build it with {BUILD_HINT}")
@@ -698,9 +946,10 @@ def parse_args(argv):
     parser.add_argument("--abi", action="append", choices=sorted(ABI_MACHINE),
                         help="ABI the APK must carry, repeatable (default: from the name app-<abi>-release.apk, "
                              "else arm64-v8a).")
-    parser.add_argument("--package-id", default=PACKAGE_ID, help=f"Expected MT package (default: {PACKAGE_ID}).")
-    parser.add_argument("--evidence", default=Q4R_EVIDENCE,
-                        help=f"Export evidence the MT graphs must match, relative to AppProduct (default: {Q4R_EVIDENCE}).")
+    parser.add_argument("--package-id", help=f"Expected MT package (default: any {V3_PACKAGE_PREFIX}<variant> for a "
+                                             f"schema 3 package, {PACKAGE_ID} for a schema 2 package).")
+    parser.add_argument("--evidence", help=f"Evidence the MT graph must match, relative to AppProduct (default: "
+                                           f"{V3_EVIDENCE} for schema 3, {Q4R_EVIDENCE} for schema 2).")
     parser.add_argument("--record", action="store_true",
                         help=f"On PASS, write the report to {BUILDS_DIR}/<apk name>_<first 12 of sha256>.json.")
     return parser.parse_args(argv)

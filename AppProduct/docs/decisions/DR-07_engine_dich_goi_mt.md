@@ -1,6 +1,6 @@
 # DR-07 — Engine dịch và gói MT trên app
 
-**Trạng thái:** đã chốt; bổ sung mục 12 (chính sách giải mã), mục 13 (4-bit khối 16), mục 14 (lớp đầu ra 4+4 bit) · **Ngày:** 2026-10-07 · **Người viết:** Đạt ·
+**Trạng thái:** đã chốt; bổ sung mục 12 (chính sách giải mã), mục 13 (4-bit khối 16), mục 14 (lớp đầu ra 4+4 bit); model và gói (Student v1 MarianMT, §6–7, §13–14) thay thế bởi [DR-11](DR-11_student_v2_core9.md) (Student v2, gói v3), giữ §12 R10, §16 rule dịch text v1, §17 kiểm APK · **Ngày:** 2026-10-07 · **Người viết:** Đạt ·
 **Liên quan:** Phase 04 (phía app), [mt_package_v2.md](../contracts/mt_package_v2.md),
 Core `evidence/phase03/main_core_decision.json` (commit `50fb865`), `tools/mt/`, `app/.../mt/marian/`
 
@@ -513,7 +513,7 @@ Vì vậy `TermProtector` được gỡ khỏi luồng dịch. Model nhận đú
 
 | Tập (câu) | R03 giữ nguyên | R04 | R06 hỏi khi chọn đúng chiều | R06 bắt câu chọn sai chiều | R07 trên câu bỏ hết dấu | R12 từ chối | R08 gắn cờ |
 |---|---|---|---|---|---|---|---|
-| EN→VI IT (15 252) | 153 | 4 | 1 | 11 725 (76,9 %) | – | 56 (0,37 %) | 120 (0,79 %) |
+| EN→VI IT (15 252) | 153 | 4 | 1 | 11 725 (76,9 %) | – | 58 (0,38 %) | 120 (0,79 %) |
 | EN→VI General (997) | 0 | 0 | 0 | 995 (99,8 %) | – | 0 | 0 |
 | VI→EN IT (15 252) | 137 | 25 | 45 | 14 344 (94,0 %) | 13 480 / 14 447 (93,3 %) | 86 (0,56 %) | 149 (0,98 %) |
 | VI→EN General (997) | 0 | 0 | 0 | 997 (100 %) | 997 / 997 | 1 | 3 |
@@ -536,11 +536,14 @@ dịch tham chiếu của người: nếu tham chiếu vẫn giữ literal hay t
 - **R06 bắt câu chọn sai chiều** ở EN→VI IT chỉ đạt 77 %: tiêu đề tin công nghệ viết hoa từng từ có ít từ chức năng
   tiếng Anh, nên bộ đoán trả "uncertain" và không hỏi.
 - **R12.**
-  - Dòng mà bản tham chiếu cũng không có literal đó: 65/86 ở VI→EN và 20/56 ở EN→VI. Phần lớn là rác của dữ liệu
-    (chuỗi KDE dính "…Name/…Comment", URL bị tách dấu cách).
-  - Còn lại 21 dòng (VI→EN) và 36 dòng (EN→VI) là model làm hỏng literal thật: "UNSUPPORTED_PROCESSOR" →
+  - Dòng mà bản tham chiếu cũng không có literal đó (cùng phép kiểm R12): 65/86 ở VI→EN và 23/58 ở EN→VI. Phần lớn
+    là rác của dữ liệu (chuỗi KDE dính "…Name/…Comment", URL bị tách dấu cách).
+  - Còn lại 21 dòng (VI→EN) và 35 dòng (EN→VI) là model làm hỏng literal thật: "UNSUPPORTED_PROCESSOR" →
     "UNSUPAD_PROCESSOR" / "UNUMPED_PROCOR", "gWaei" → "gWreai", "South_Georgia" → "Nam_ Georgeragia", "--install" bị
-    mất, "Better.com" → "Builder.com".
+    mất, "Better.com" → "Builder.com", "digiKam" → "digiKamName".
+  - Từ vòng rà soát thứ 6 (2026-12), URL, email, đường dẫn và code phải đứng nguyên trong bản dịch, không dính thêm
+    chữ hay số ("192.168.1.10" → "192.168.1.100" bị từ chối); mã HTTP chỉ xét chữ số thêm vào. EN→VI vì thế thêm 2 dòng "digiKamName" (56 → 58); 3 bản tham chiếu dính rác
+    KDE ("ImagePlugin_ AdjustCurvesComment", "…Sl=50Name") nay cũng tính là mất literal.
   - Câu General duy nhất bị từ chối có thẻ `<sup>`, model đưa ra "km họp>2".
 - **R08.**
   - Cờ có bản tham chiếu vẫn giữ thuật ngữ, tức model làm mất thật: 77/120 (EN→VI) và 90/149 (VI→EN). Ví dụ: "TLS" →

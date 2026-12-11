@@ -45,6 +45,11 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         // A call is code as a whole, even with a URL or path argument: fetch('/api/users').
         CALL.findAll(text).forEach { m -> if (callOk(m.value)) add(m.range.first, m.range.last + 1, LiteralKind.CODE) }
         EMAIL.findAll(text).forEach { add(it.range.first, it.range.last + 1, LiteralKind.EMAIL) }
+        // "Xem example.com.Sau đó đăng nhập", "www.example.com.Sau đó": the address, then the next sentence typed on
+        // without a space. Before the URL patterns, as the one for "www." runs on to the next space.
+        HOST_THEN_WORD.findAll(text).forEach { m ->
+            if (proseAfterHost(m.groupValues[2], text.getOrNull(m.range.last + 1))) m.groups[1]?.let { add(it.range.first, it.range.last + 1, LiteralKind.URL) }
+        }
         for (re in URLS) re.findAll(text).forEach { addTrimmed(it, LiteralKind.URL) }
         IPV4.findAll(text).forEach { m -> if (ipOk(text, m)) addTrimmed(m, LiteralKind.URL) }
         // Dates before paths: "25/8/2023" is a date, translated as "August 25, 2023".
@@ -57,11 +62,13 @@ class TechLiterals(private val lexicon: RuleLexicon) {
             val v = trimEnd(m.value)
             val value = v.substringAfter('=', "")
             val emoticon = re === ASSIGNMENT && (value.isEmpty() || value.length == 1 && value[0].isLetter() || value[0] in ")(]")
-            if (v.isNotEmpty() && v.all { it.code < 128 } && !emoticon && !PLUS_NAME.matches(v) && lexicon.wholeTerm(v) == null) {
+            // ASCII only, the marks trimEnd leaves out included: "Gia=150k😍" is chat, not code.
+            if (v.isNotEmpty() && m.value.all { it.code < 128 } && !emoticon && !PLUS_NAME.matches(v) && lexicon.wholeTerm(v) == null) {
                 add(m.range.first, m.range.first + v.length, LiteralKind.CODE)
             }
         }
-        LONG_FLAG.findAll(text).forEach { addTrimmed(it, LiteralKind.CODE) }
+        // "--anh trai tôi--", "--as I said--": a dash pair around prose, whose next "--" on the line closes it.
+        LONG_FLAG.findAll(text).forEach { m -> if ('=' in m.value || !CLOSING_DASHES.containsMatchIn(restOfLine(text, m.range.last + 1))) addTrimmed(m, LiteralKind.CODE) }
         SNAKE.findAll(text).forEach { add(it.range.first, it.range.last + 1, LiteralKind.CODE) }
         CAMEL.findAll(text).forEach { m -> if (camelOk(m.value)) add(m.range.first, m.range.last + 1, LiteralKind.CODE) }
         DOTTED.findAll(text).forEach { add(it.range.first, it.range.last + 1, LiteralKind.CODE) }
@@ -110,7 +117,7 @@ class TechLiterals(private val lexicon: RuleLexicon) {
     /** One whitespace-free token that is entirely a literal. */
     private fun token(t: String): LiteralKind? {
         lexicon.wholeTerm(t)?.let { return kindOf(it) }
-        val full = spans(t).singleOrNull()?.takeIf { it.start == 0 && it.end == t.length }
+        val full = spans(t).singleOrNull()?.takeIf { it.start == 0 && (it.end == t.length || gluedTail(t, it.end)) }
         if (full != null) {
             // "download/install/remove", "Hình ảnh/Video/Âm thanh": a list of words, not a path to keep.
             if (full.kind == LiteralKind.RELATIVE_PATH && t.split('/').filter { it.isNotEmpty() }.all { seg -> seg.all { it.isLetter() } }) return null
@@ -120,6 +127,34 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         if (SHORT_FLAG.matches(t)) return LiteralKind.CODE
         return null
     }
+
+    /**
+     * "https://vnexpress.net/thời-sự👍", "--output=báo-cáo.pdf👍", "D:\Nhạc🎵": a URL with a scheme, "www." or a path, a
+     * drive path or a flag with a value, whose match runs on through the glued marks to the end of the token (marks that
+     * [trimEnd] leaves out of the literal). R03 still keeps such a token as typed, as before those marks were left out.
+     * A form whose match stops at such a mark ("vnexpress.net👍", "/api/users👍", "--force👍", "192.168.1.1👍"), a mark
+     * after a space ("Python 3.12 👍") or glued to a token no such match covers ("goodMorning☀️") leaves the input to the
+     * model, as before.
+     */
+    private fun gluedTail(t: String, end: Int): Boolean = trimEnd(t).length == end && GLUED_TAIL.any { it.matches(t) }
+
+    /**
+     * The first word of the next sentence, glued after a host by a missing space: a word with a letter outside ASCII
+     * ("example.com.Đăng", "example.com.Bật/Tắt"), or a capitalized ASCII word that [next] ("=" or "/": a key or a path
+     * goes on, "info.app.Name=…") does not follow and that is a frequent Vietnamese or English word ("Sau", "Then", "I",
+     * "A") or, of two letters or more, a Vietnamese syllable without its marks or a file extension ("Vui", "Con", "So",
+     * "Log"). A lowercase ASCII label goes on with the name: a country code ("www.lazada.com.my", "www.india.gov.in"), a
+     * key ("info.app.name=…"), a package ("com.example.app.work"), an extension ("dantri.com.vn.html"); so does a class
+     * name that is no such word ("java.io.File", "android.app.Activity", "com.example.app.R").
+     */
+    private fun proseAfterHost(word: String, next: Char?): Boolean {
+        if (word.any { it.code > 127 }) return true
+        if (next == '=' || next == '/' || !word[0].isUpperCase() || !word.drop(1).all { it.isLowerCase() }) return false
+        val w = word.lowercase()
+        return WordLists.isWord(w) || word.length >= 2 && (VietnameseSyllable.isUnaccented(w) || EXT_WORD.matches(w))
+    }
+
+    private fun restOfLine(text: String, from: Int): String = text.substring(from, text.indexOf('\n', from).let { if (it < 0) text.length else it })
 
     /** "Hello.World", "ok.thanks": two words with a missing space, not an identifier like os.path or console.log. */
     private fun wordsJoinedByDot(t: String): Boolean {
@@ -216,10 +251,15 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         return !proseArgs
     }
 
-    /** An IPv4 address, not a 4-part version ("OxygenOS 14.0.0.304"): octets ≤ 255 and a port, a path, a private range or an IP word before it. */
+    /**
+     * An IPv4 address, not a 4-part version ("OxygenOS 14.0.0.304") or an amount ("1.000.000.000/tháng"): octets ≤ 255
+     * written without a leading zero, and a port, a path, a private range or an IP word before it.
+     */
     private fun ipOk(text: String, m: MatchResult): Boolean {
         val core = m.value.substringBefore(':').substringBefore('/')
-        val octets = core.split('.').map { it.toIntOrNull() ?: return false }
+        val parts = core.split('.')
+        if (parts.any { it.length > 1 && it[0] == '0' }) return false
+        val octets = parts.map { it.toIntOrNull() ?: return false }
         if (octets.any { it > 255 }) return false
         if (m.value.length > core.length) return true
         val o = octets
@@ -241,6 +281,8 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         private val TRIM = ".,!?;:…\"'“”‘’()[]{}".toCharArray()
 
         private const val URL_CHAR = "[^\\s<>\"'`]"
+        /** What a lowercase drive needs after "c:\" or "c:/" to be a path: a name, maybe after . $ % ~ @ # ( [. */
+        private const val DRIVE_NAME = "[$W]|[.\$%~@#(\\[]+[$W\\\\/]"
         private val BACKTICK = Regex("```[\\s\\S]+?```|`[^`\\n]+`")
         private val HTML_TAG = Regex("</?[A-Za-z][A-Za-z0-9-]*(?:\\s+[^<>\\n]*)?/?>")
         private val EMAIL = Regex(
@@ -251,12 +293,28 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         private val URLS = listOf(
             Regex("(?i)(?<![$W.])(?:https?|ftps?|sftp|wss?|file)://$URL_CHAR+"),
             Regex("(?i)(?<![$W.])www\\.$URL_CHAR+"),
-            Regex("(?<![$W.])localhost(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W])"),
-            Regex("(?<![$W.@/-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+(?:$TLD)(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W-])"),
+            // A host is never cut before ".label": "dantri.com.vn" is one host (the .vn pattern below); "java.io.File",
+            // "docker-compose.dev.yml", "socket.io.js" and "localhost.localdomain" are no "java.io", "docker-compose.dev",
+            // "socket.io", "localhost". Checked before the port, so "localhost:3000.Sau" keeps its port. A word of the next
+            // sentence typed on without a space ("example.com.Sau") is left to HOST_THEN_WORD.
+            Regex("(?<![$W.])localhost(?!\\.[$W])(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W])"),
+            Regex("(?<![$W.@/-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+(?:$TLD)(?!\\.[$W])(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W-])"),
             // .vn: "chinhphu.gov.vn", "abc.vn/tin" (not "nha.vn" typed for "nhà. Vn…").
-            Regex("(?<![$W.@/-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.){2,}vn(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W-])|(?<![$W.@/-])[A-Za-z0-9-]{2,}\\.vn/$URL_CHAR*"),
+            Regex("(?<![$W.@/-])(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.){2,}vn(?!\\.[$W])(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W-])|(?<![$W.@/-])[A-Za-z0-9-]{2,}\\.vn/$URL_CHAR*"),
         )
-        private val IPV4 = Regex("(?<![$W.])\\d{1,3}(?:\\.\\d{1,3}){3}(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W.])")
+        /**
+         * A host (group 1) that a period and a word (group 2) follow, the end of a dotted run. [proseAfterHost] tells the
+         * next sentence typed on without a space ("example.com.Sau đó") from a name that goes on ("java.io.File").
+         */
+        private val HOST_THEN_WORD = Regex(
+            "((?<![$W.@/-])(?:(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+(?:$TLD)|(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.){2,}vn)" +
+                "|(?<![$W.])localhost)\\.([\\p{L}\\p{M}]+)(?![$W\\p{M}]|\\.[$W])",
+        )
+        /**
+         * A period after the address ends the sentence ("Máy chủ ở 192.168.1.10."); one before a letter or digit right after
+         * the four numbers does not ("1.2.3.4.5"). Checked before the port, so "10.0.0.1:8080.Sau" keeps its port.
+         */
+        private val IPV4 = Regex("(?<![$W.])\\d{1,3}(?:\\.\\d{1,3}){3}(?!\\.[$W])(?::\\d{1,5})?(?:/$URL_CHAR*)?(?![$W])")
         private val IP_WORDS = Regex("(?iu)(?:\\bip|address|địa\\s+chỉ|host|server|máy\\s+chủ|ping|dns|gateway)\\W*$")
         private val DATE = Regex("(?<![$W.,:/-])\\d{1,4}[-/]\\d{1,2}[-/]\\d{1,4}(?![$W/])")
         /**
@@ -266,8 +324,12 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         private val PATHS = listOf(
             Regex("(?<![$W./~:\\\\-])/[$AW.@%+~-]+(?:/[$AW.@%+~-]+)+/?(?![$W])"),
             Regex("(?<![$W./~-])(?:~|\\.\\.?)(?:/[$AW.@%+~-]+)+/?(?![$W])"),
-            Regex("(?<![$W])[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\s]+\\\\?)*"),
-            Regex("(?<![$W])[A-Za-z]:/(?:[^\\\\/:*?\"<>|\\s]+/?)*"),
+            // Drive paths. A lowercase drive letter with no name after it is chat ("Thôi k:/", "k:/.", "k:/)"), not a path;
+            // a name may start with . $ % ~ @ # ( [ ("c:\.vscode", "c:\$Recycle.Bin", "d:\[Phim]"). The loops are
+            // possessive: gluedTail matches a whole token against them, and Android's backtracking engine (ICU) would
+            // otherwise try every way to cut "C:\aaa…a?" into runs before failing.
+            Regex("(?<![$W])(?:[A-Z]:\\\\|[a-z]:\\\\(?=$DRIVE_NAME))(?:[^\\\\/:*?\"<>|\\s]++\\\\?)*+"),
+            Regex("(?<![$W])(?:[A-Z]:/|[a-z]:/(?=$DRIVE_NAME))(?:[^\\\\/:*?\"<>|\\s]++/?)*+"),
         )
         private val RELATIVE_PATH = Regex("(?<![$W./~:@-])[$AW.-]+(?:/[$AW.-]+){2,}/?(?![$W])")
         private const val EXT = "html|htm|css|scss|sass|less|js|mjs|cjs|jsx|ts|tsx|vue|svelte|json|jsonl|xml|yml|yaml|toml|ini|cfg|conf|env|properties|" +
@@ -275,6 +337,7 @@ class TechLiterals(private val lexicon: RuleLexicon) {
             "sh|bash|zsh|bat|cmd|ps1|sql|db|sqlite|proto|graphql|tf|plist|apk|aab|ipa|exe|msi|dll|so|dylib|jar|war|class|zip|rar|7z|tar|gz|tgz|" +
             "bz2|xz|iso|dmg|deb|rpm|png|jpg|jpeg|gif|bmp|svg|webp|ico|pdf|doc|docx|xls|xlsx|ppt|pptx|odt|mp3|mp4|wav|flac|ogg|avi|mov|mkv|" +
             "webm|ttf|otf|woff|woff2|onnx|pt|pth|h5|pkl|safetensors|bin|lock|whl"
+        private val EXT_WORD = Regex("(?:$EXT)", RegexOption.IGNORE_CASE)
         private val FILE_NAME = Regex("(?<![$W./\\\\@-])\\.?[$AW-]+(?:\\.[$AW-]+)*\\.(?i:$EXT)(?![$W-])")
         private val SPECIAL_FILES = Regex(
             "(?<![$W./\\\\-])(?:Dockerfile|Makefile|Jenkinsfile|Procfile|Gemfile|Podfile|Vagrantfile|Rakefile|Brewfile|Caddyfile|" +
@@ -287,7 +350,16 @@ class TechLiterals(private val lexicon: RuleLexicon) {
         private val OPERATOR_TOKEN = Regex("(?<!\\S)(?=\\S*(?:[$AW)\\]'\"](?:$OPS)|(?:$OPS)[$AW(\\['\"]))\\S+")
         private val PLUS_NAME = Regex("[A-Za-z]\\+\\+\\d*") // C++, C++17 are names
         private val ASSIGNMENT = Regex("(?<![$W-])[A-Za-z_][$AW.-]*=[^\\s=]\\S*")
-        private val LONG_FLAG = Regex("(?<![$W-])--[A-Za-z][$AW-]*(?:=\\S+)?")
+        /**
+         * "--force", "--dry-run", "--sep=•". A name ends with a letter, digit or "_" and runs into neither a letter of
+         * another script nor "-": not the "--h" of "--hết--", nor "--het--".
+         */
+        private val LONG_FLAG = Regex("(?<![$W-])--[A-Za-z](?:[$AW-]*[$AW])?(?![$W\\p{M}-])(?:=\\S+)?")
+        /** The next "--" of the line glued to the end of a word and to no further one ("tôi--", "said--"; not "Settings-->"). */
+        private val CLOSING_DASHES = Regex("^(?:(?!--).)*?[\\p{L}\\p{N}\\p{M}]--(?![$W>-])")
+
+        /** The matches [spans] cuts with [trimEnd] whose characters may run into a glued mark ([gluedTail]). */
+        private val GLUED_TAIL = URLS + IPV4 + PATHS + LONG_FLAG
         private val SHORT_FLAG = Regex("-[A-Za-z]{1,3}")
         private val SNAKE = Regex("(?<![$W.$-])_*[A-Za-z][A-Za-z0-9]*(?:_+[A-Za-z0-9]+)+_*(?![$W-])")
         private val CAMEL = Regex("(?<![$W.$-])[a-z][a-z0-9]*(?:[A-Z][a-z0-9]+)+[A-Z]?(?![$W-])")
@@ -402,7 +474,14 @@ class TechLiterals(private val lexicon: RuleLexicon) {
                 "drop alter print println echo yield lambda with pass break continue switch case default package interface extends implements"
             ).split(' ').toSet()
 
-        /** Trailing sentence punctuation and unbalanced closing brackets are not part of a URL, path or code token. */
+        /**
+         * Trailing sentence punctuation and unbalanced closing brackets are not part of a URL, path or code token. Nor is
+         * a non-ASCII punctuation mark, symbol, emoji, space or format character glued to its end ("…/docs👍", "«…/a»",
+         * "…/docs…"): Student v2 cannot write those, so keeping them would make R12 reject a translation that kept the
+         * address. Letters, digits and diacritics stay ("…/wiki/Müller"). So does a run of such marks (and quotes) that
+         * starts right after "=": it is the value ("--sep=•", "--sep='•'", "?q=€", "--icon=❤️", whole emoji included),
+         * whose loss R12 must still catch.
+         */
         fun trimEnd(value: String): String {
             var v = value
             while (v.isNotEmpty()) {
@@ -412,10 +491,39 @@ class TechLiterals(private val lexicon: RuleLexicon) {
                     c == ')' && v.count { it == '(' } < v.count { it == ')' } -> v.dropLast(1)
                     c == ']' && v.count { it == '[' } < v.count { it == ']' } -> v.dropLast(1)
                     c == '}' && v.count { it == '{' } < v.count { it == '}' } -> v.dropLast(1)
-                    else -> return v
+                    else -> {
+                        val cp = v.codePointBefore(v.length)
+                        if (!gluedAfterAddress(cp) || valueAfterEquals(v)) return v
+                        v.substring(0, v.length - Character.charCount(cp))
+                    }
                 }
             }
             return v
         }
+
+        /** Whether the marks and ASCII quotes that end [v] start right after "=" ([trimEnd] keeps them: the value). */
+        private fun valueAfterEquals(v: String): Boolean {
+            var i = v.length
+            while (i > 0) {
+                val cp = v.codePointBefore(i)
+                if (!gluedAfterAddress(cp) && cp != '\''.code && cp != '"'.code) break
+                i -= Character.charCount(cp)
+            }
+            return i > 0 && v[i - 1] == '='
+        }
+
+        private val ADDRESS_TYPES: Set<Int> = listOf(
+            Character.UPPERCASE_LETTER, Character.LOWERCASE_LETTER, Character.TITLECASE_LETTER, Character.MODIFIER_LETTER,
+            Character.OTHER_LETTER, Character.DECIMAL_DIGIT_NUMBER, Character.LETTER_NUMBER, Character.OTHER_NUMBER,
+            Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK,
+        ).map { it.toInt() }.toSet()
+
+        /**
+         * A non-ASCII [cp] that ends an address it is glued to: anything but a letter, number or combining mark, so
+         * punctuation, symbols, emoji and their style marks (variation selectors, the grapheme joiner), spaces, and code
+         * points this Unicode version does not know yet (a newer emoji on an older phone counts as one too).
+         */
+        private fun gluedAfterAddress(cp: Int): Boolean =
+            cp >= 128 && (Character.getType(cp) !in ADDRESS_TYPES || cp in 0xFE00..0xFE0F || cp in 0xE0100..0xE01EF || cp == 0x034F)
     }
 }

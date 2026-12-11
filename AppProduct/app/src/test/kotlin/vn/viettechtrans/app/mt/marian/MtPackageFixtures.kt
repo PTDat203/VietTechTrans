@@ -8,22 +8,26 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assume.assumeTrue
+import vn.viettechtrans.app.mt.MtPackage
 import vn.viettechtrans.app.mt.MtPackageManifest
+import vn.viettechtrans.app.mt.MtPackageValidator
 
 /**
  * The packaged MT (app/src/main/assets/mt, built by tools/mt/package_mt.py) and its Hugging Face
  * fixtures (.cache/mt/fixtures). Neither is in git, like the speech models: tests using them are
  * skipped on a clean clone. Unit tests run with the app module as working directory.
+ * These are the Marian (schema 2) tests: with a v3 (T5) package installed they are skipped too.
  */
 object MtPackageFixtures {
     val assetsDir = File("src/main/assets/mt")
     private val fixturesDir = File("../.cache/mt/fixtures")
+    private val manifestFile = File(assetsDir, "manifest.json")
 
-    val manifest: MtPackageManifest by lazy { MtPackageManifest.parse(File(assetsDir, "manifest.json").readText()) }
+    val manifest: MtPackageManifest by lazy { MtPackageManifest.parse(manifestFile.readText()) }
 
     fun requirePackage() = assumeTrue(
-        "MT package missing: run python -I tools/mt/package_mt.py",
-        File(assetsDir, "manifest.json").isFile && fixturesDir.isDirectory,
+        "No MT package v2 (MarianMT) in src/main/assets/mt (none, or a v3 T5 package) or no .cache/mt/fixtures: Marian tests skipped",
+        manifestFile.isFile && MtPackage.schemaMajor(manifestFile.readText()) == MtPackageValidator.SUPPORTED_MAJOR && fixturesDir.isDirectory,
     )
 
     fun tokenizer(direction: String): MarianTokenizer {

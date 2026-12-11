@@ -244,21 +244,25 @@ fun TranslateScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> U
             enter = fadeIn() + slideInVertically { it / 3 },
             exit = fadeOut(),
         ) {
-            ResultCard(
-                target = s.direction.target,
-                translation = s.translation.orEmpty(),
-                // R13: typed text shows only "MT … ms" (nothing when the model was not called).
-                timings = if (s.typedResult) s.timings?.formatTextOnly() else s.timings?.format(),
-                notes = s.notes,
-                checkTerms = s.checkTerms,
-                speaking = s.phase == Phase.SPEAKING,
-                enabled = !s.busy,
-                onPlay = vm::playTranslation,
-                onStop = vm::stopSpeaking,
-                onCopy = { TextActions.copy(context, s.translation.orEmpty()) },
-                onShare = { TextActions.share(context, s.translation.orEmpty()) },
-                onShow = { showing = s.translation },
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                ResultCard(
+                    target = s.direction.target,
+                    translation = s.translation.orEmpty(),
+                    // R13: typed text shows only "MT … ms" (nothing when the model was not called).
+                    timings = if (s.typedResult) s.timings?.formatTextOnly() else s.timings?.format(),
+                    notes = s.notes,
+                    checkTerms = s.checkTerms,
+                    speaking = s.phase == Phase.SPEAKING,
+                    enabled = !s.busy,
+                    onPlay = vm::playTranslation,
+                    onStop = vm::stopSpeaking,
+                    onCopy = { TextActions.copy(context, s.translation.orEmpty()) },
+                    onShare = { TextActions.share(context, s.translation.orEmpty()) },
+                    onShow = { showing = s.translation },
+                )
+                // Core glossary terms of a model translation (display only, mt_package_v3.md §7).
+                s.terms?.let { TermsCard(it) }
+            }
         }
         if (s.translation == null && s.phase == Phase.SPEAKING) {
             TextButton(onClick = vm::stopSpeaking) { Text(stringResource(R.string.action_stop_speaking)) }

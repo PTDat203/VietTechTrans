@@ -1,0 +1,53 @@
+{
+  "kind": "onnx",
+  "path": "AppProduct/.cache/mt/core9/q44_b32c.onnx",
+  "bytes": 302744468,
+  "sha256": "b2da04fb65ea44a6fc6ccb5997a0560ca501ca6a78ccf8a45245f4237f872065",
+  "build": {
+    "candidate": "Core 9th A10/10 (a10-10-20261207-001)",
+    "model_safetensors_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+    "variant": "q44",
+    "block": 32,
+    "clip": true,
+    "accuracy_level": 4,
+    "quantization": {
+      "linear": [
+        {
+          "bits": 4,
+          "block_size": 32
+        },
+        {
+          "bits": 4,
+          "block_size": 32
+        }
+      ],
+      "lm_head": [
+        {
+          "bits": 4,
+          "block_size": 32
+        },
+        {
+          "bits": 4,
+          "block_size": 32
+        }
+      ],
+      "embedding_lookup": [
+        {
+          "bits": 8,
+          "block_size": 64
+        }
+      ]
+    }
+  },
+  "intra_op_threads": 2,
+  "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+  "rows": 400,
+  "seconds": 135.7,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "created_at_utc": "2026-12-10T17:44:25+00:00"
+}

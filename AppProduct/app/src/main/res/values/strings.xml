@@ -60,6 +60,13 @@
     <string name="translate_speak">Nói</string>
     <string name="result_title">Bản dịch (%1$s)</string>
     <string name="translate_subtitle">Dịch một chiều, không lưu lịch sử</string>
+    <!-- Core glossary terms found in the translation (mt_package_v3.md §7), display only -->
+    <string name="glossary_title">Thuật ngữ trong bản dịch</string>
+    <!-- Read by TalkBack for one entry: term, its translation, Vietnamese definition -->
+    <string name="glossary_item">%1$s, dịch là %2$s. %3$s</string>
+    <string name="glossary_more">Còn %1$d thuật ngữ khác trong bản dịch.</string>
+    <string name="glossary_note_temporary">Danh sách thuật ngữ Core 9 %1$s là bản tạm, nghĩa có thể không hợp ngữ cảnh.</string>
+    <string name="glossary_note">Danh sách thuật ngữ Core 9 %1$s; nghĩa có thể không hợp ngữ cảnh.</string>
 
     <!-- Dịch ảnh (DR-10) -->
     <string name="image_camera">Chụp ảnh</string>
@@ -221,7 +228,7 @@
     <string name="diag_none">Không có</string>
     <string name="diag_refresh">Làm mới</string>
     <string name="rules_log_title">Nhật ký rule dịch</string>
-    <string name="rules_log_text">Câu cần kiểm tra thuật ngữ (R08), bản dịch không hợp lệ (R12) và các lần chọn \"Vẫn dịch\" (R06) được ghi trên máy để kiểm tra lại. Đã ghi %1$d mục.</string>
+    <string name="rules_log_text">Câu cần kiểm tra thuật ngữ hoặc có ký hiệu mô hình không đọc được (R08), bản dịch có thể chưa hết (R10), bản dịch không hợp lệ (R12) và các lần chọn \"Vẫn dịch\" (R06) được ghi trên máy để kiểm tra lại. Đã ghi %1$d mục.</string>
     <string name="rules_log_copy">Sao chép nhật ký</string>
     <string name="rules_log_clear">Xoá nhật ký</string>
     <string name="rules_cases_title">Bộ case rule dịch (v1)</string>

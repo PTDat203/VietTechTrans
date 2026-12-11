@@ -1,0 +1,99 @@
+{
+  "sentences": 10,
+  "rounds": 2,
+  "intra_op_threads": 2,
+  "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "models": {
+    "q4re8_b16c_a0": {
+      "path": "AppProduct/.cache/mt/core9/q4re8_b16c_a0.onnx",
+      "bytes": 230879135,
+      "ms_per_step": 44.58567967032363,
+      "ms_per_sentence": 1262.9651649998777,
+      "ms_encoder": 45.776110000042536,
+      "rounds": [
+        {
+          "ms_per_step": 45.91131831502035,
+          "ms_per_sentence": 1302.1851600002265,
+          "ms_encoder": 48.80617000017082,
+          "steps": 273.0
+        },
+        {
+          "ms_per_step": 43.26004102562691,
+          "ms_per_sentence": 1223.745169999529,
+          "ms_encoder": 42.74604999991425,
+          "steps": 273.0
+        }
+      ]
+    },
+    "q44_b32c_a0": {
+      "path": "AppProduct/.cache/mt/core9/q44_b32c_a0.onnx",
+      "bytes": 302744468,
+      "ms_per_step": 53.916354243537214,
+      "ms_per_sentence": 1540.3493449999587,
+      "ms_encoder": 79.21614500010037,
+      "rounds": [
+        {
+          "ms_per_step": 54.36250996308277,
+          "ms_per_sentence": 1552.8792199995223,
+          "ms_encoder": 79.65519999997923,
+          "steps": 271.0
+        },
+        {
+          "ms_per_step": 53.47019852399165,
+          "ms_per_sentence": 1527.819470000395,
+          "ms_encoder": 78.7770900002215,
+          "steps": 271.0
+        }
+      ]
+    },
+    "q44_b16c_a0": {
+      "path": "AppProduct/.cache/mt/core9/q44_b16c_a0.onnx",
+      "bytes": 360004238,
+      "ms_per_step": 68.16648670414243,
+      "ms_per_sentence": 1905.294695000157,
+      "ms_encoder": 85.24949999955425,
+      "rounds": [
+        {
+          "ms_per_step": 69.23507790266291,
+          "ms_per_sentence": 1936.6532500003814,
+          "ms_encoder": 88.07666999928188,
+          "steps": 267.0
+        },
+        {
+          "ms_per_step": 67.09789550562195,
+          "ms_per_sentence": 1873.9361399999325,
+          "ms_encoder": 82.42232999982662,
+          "steps": 267.0
+        }
+      ]
+    },
+    "q8_b32_a0": {
+      "path": "AppProduct/.cache/mt/core9/q8_b32_a0.onnx",
+      "bytes": 280198141,
+      "ms_per_step": 291.7024256457606,
+      "ms_per_sentence": 8132.259264999811,
+      "ms_encoder": 227.1235299996988,
+      "rounds": [
+        {
+          "ms_per_step": 292.59378523986817,
+          "ms_per_sentence": 8157.716739999887,
+          "ms_encoder": 228.42515999946045,
+          "steps": 271.0
+        },
+        {
+          "ms_per_step": 290.8110660516531,
+          "ms_per_sentence": 8106.801789999736,
+          "ms_encoder": 225.82189999993716,
+          "steps": 271.0
+        }
+      ]
+    }
+  },
+  "created_at_utc": "2026-12-10T17:58:27+00:00"
+}

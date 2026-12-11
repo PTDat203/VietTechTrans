@@ -5,9 +5,9 @@
         "en_to_vi/selection_validation": {
             "rows": 15252,
             "R08": 120,
-            "R12_CODE": 53,
+            "R12_CODE": 55,
             "R12_URL": 3,
-            "R12_lost_literal": 56,
+            "R12_lost_literal": 58,
             "guess_en_high": 11733,
             "guess_mixed": 9,
             "guess_uncertain": 3509,

@@ -1,0 +1,29 @@
+{
+  "kind": "onnx",
+  "path": "AppProduct/.cache/mt/core9/fp32.onnx",
+  "bytes": 968396265,
+  "sha256": "875bab5e55506b7acf4e8d58727d08d46018c7fd90ffc6d7dbc0ca30ea4e1234",
+  "build": {
+    "candidate": "Core 9th A10/10 (a10-10-20261207-001)",
+    "model_safetensors_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+    "variant": "fp32",
+    "block": null,
+    "clip": null,
+    "accuracy_level": null,
+    "quantization": {
+      "method": "none"
+    },
+    "graph_sha256": "575bb121879f507578596ccfe03e513c34f968ee37c59446e8597157386d32d3"
+  },
+  "intra_op_threads": 2,
+  "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+  "rows": 400,
+  "seconds": 186.0,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "created_at_utc": "2026-12-10T15:56:41+00:00"
+}

@@ -1,0 +1,88 @@
+{
+ "case_set": "mt_rule_cases_v1",
+ "package": {
+  "package_id": "vtt-core9-a10-q44_b16c",
+  "package_version": "2.0.0",
+  "manifest_sha256": "49bf42206311282311e0c4fa292ef1e6555cec96e75a858073545d6e00f16599",
+  "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa"
+ },
+ "candidate": {
+  "run_id": "a10-10-20261207-001",
+  "candidate": "A-10-10",
+  "candidate_manifest_sha256": "7eb59ceda217f983474de8ca3ec04ffffb0cec048724673330294b552352df9c",
+  "weights_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+  "dtype": "float32",
+  "decoding": {
+   "do_sample": false,
+   "max_new_tokens": 391,
+   "num_beams": 1,
+   "use_cache": false
+  }
+ },
+ "cases_with_text": 40,
+ "tier2_pure_equals_tier1": 35,
+ "tier2_app_equals_tier2_pure": 38,
+ "unfinished": {
+  "tier1": [
+   "r02-500",
+   "r02-501"
+  ],
+  "tier2_pure": [
+   "r02-500",
+   "r02-501"
+  ],
+  "tier2_app": [
+   "r02-500",
+   "r02-501"
+  ]
+ },
+ "repeat_cleanup_applied": [],
+ "differences_tier1_vs_tier2_pure": {
+  "r03-javascript-lower-s": {
+   "tier1": "JavascriptName",
+   "tier2_pure": "Javascript"
+  },
+  "r04-pool": {
+   "tier1": "database connection pool",
+   "tier2_pure": "Data connection pool"
+  },
+  "r06-vietnamese-as-en": {
+   "tier1": "Xin chào, bạn khỏe chứ?",
+   "tier2_pure": "Xin chào, bạn khỏe không?"
+  },
+  "r02-500": {
+   "tier1": "A tapping-font limit test applies a threshold-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-length test. An application checks the threshold of a tapping-font-",
+   "tier2_pure": "A tapping-font limit test applies. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks the length limit of a tapping-font. An application checks"
+  },
+  "r09-ids": {
+   "tier1": "A.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.",
+   "tier2_pure": "A.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a."
+  }
+ },
+ "note": "No UI rule applied (R03-R08, R12) and no R09 segmentation; tier 3 (APK) is tier3_apk_emulator.jsonl.",
+ "tier3": {
+  "file": "tier3_apk_emulator.jsonl",
+  "cases": 41,
+  "as_expected": 41,
+  "package_ids": [
+   "vtt-core9-a10-q44_b16c"
+  ],
+  "manifest_sha256": [
+   "49bf42206311282311e0c4fa292ef1e6555cec96e75a858073545d6e00f16599"
+  ],
+  "model_sha256_matches_package": true,
+  "runs": [
+   "20261126T101333Z"
+  ],
+  "translated_one_segment": 19,
+  "output_equals_tier2_app": 19,
+  "differences_vs_tier2_app": {},
+  "unfinished": [
+   "r02-500",
+   "r09-ids"
+  ],
+  "segmented": {
+   "r09-ids": 2
+  }
+ }
+}

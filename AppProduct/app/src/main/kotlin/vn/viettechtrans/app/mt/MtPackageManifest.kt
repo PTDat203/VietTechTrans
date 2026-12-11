@@ -4,6 +4,38 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+
+/**
+ * What the app reads from any MT package, whatever its schema (docs/contracts/mt_package_v3.md §8): evidence facts
+ * (TurnRunner, RuleCaseRunner: package id and version, the model's sha256 per direction), the Settings label and the
+ * golden file of DeviceCheck. [MtPackageManifest] is schema 2 (Student v1, MarianMT), [MtPackageManifestV3] schema 3
+ * (Student v2, T5); CoreMtProvider picks the parser by the schema major.
+ */
+interface MtPackage {
+    val packageId: String
+    val packageVersion: String
+    val files: List<MtPackageManifest.FileEntry>
+
+    /** Keyed by [Direction.id]. */
+    val directions: Map<String, DirectionInfo>
+
+    /** Package files of one direction (paths under `assets/mt/`); v3 directions share the model and golden file. */
+    interface DirectionInfo {
+        val model: String
+        val goldenFile: String
+    }
+
+    companion object {
+        /** Major of `schema_version` in a manifest's JSON text; null when the text is not such an object. */
+        fun schemaMajor(json: String): Int? {
+            val version = runCatching { (Json.parseToJsonElement(json) as? JsonObject)?.get("schema_version") as? JsonPrimitive }
+                .getOrNull()?.takeIf { it.isString }?.content ?: return null
+            return MtPackageValidator.SCHEMA_RE.matchEntire(version)?.groupValues?.get(1)?.toIntOrNull()
+        }
+    }
+}
 
 /**
  * `assets/mt/manifest.json` of the MT package (docs/contracts/mt_package_v2.md), written by
@@ -12,19 +44,19 @@ import kotlinx.serialization.json.JsonElement
 @Serializable
 data class MtPackageManifest(
     @SerialName("schema_version") val schemaVersion: String,
-    @SerialName("package_id") val packageId: String,
-    @SerialName("package_version") val packageVersion: String,
+    @SerialName("package_id") override val packageId: String,
+    @SerialName("package_version") override val packageVersion: String,
     @SerialName("created_at_utc") val createdAtUtc: String,
     @SerialName("model_role") val modelRole: String,
     val architecture: String,
     val runtime: Runtime,
     val quantization: JsonElement,
     @SerialName("input_normalization") val inputNormalization: String,
-    val directions: Map<String, DirectionSpec>,
-    val files: List<FileEntry>,
+    override val directions: Map<String, DirectionSpec>,
+    override val files: List<FileEntry>,
     @SerialName("core_refs") val coreRefs: List<CoreRef> = emptyList(),
     @SerialName("license_notes") val licenseNotes: String,
-) {
+) : MtPackage {
     @Serializable
     data class Runtime(
         val engine: String,
@@ -46,15 +78,15 @@ data class MtPackageManifest(
 
     @Serializable
     data class DirectionSpec(
-        val model: String,
+        override val model: String,
         val tokenizer: TokenizerSpec,
         @SerialName("input_prefix") val inputPrefix: String,
         val generation: Generation,
         @SerialName("input_length_policy") val inputLengthPolicy: InputLengthPolicy,
         @SerialName("source_checkpoint") val sourceCheckpoint: SourceCheckpoint,
-        @SerialName("golden_file") val goldenFile: String,
+        @SerialName("golden_file") override val goldenFile: String,
         val quality: JsonElement? = null,
-    )
+    ) : MtPackage.DirectionInfo
 
     @Serializable
     data class Generation(
@@ -116,12 +148,13 @@ data class MtPackageManifest(
 object MtPackageValidator {
     const val SUPPORTED_MAJOR = 2
 
-    private val ID_RE = Regex("[A-Za-z0-9][A-Za-z0-9._-]*")
-    private val SEMVER_RE = Regex("""\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?""")
-    private val SCHEMA_RE = Regex("""(\d+)\.(\d+)""")
-    private val SHA256_RE = Regex("[0-9a-f]{64}")
-    private val UTC_RE = Regex("""\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?\+00:00""")
-    private val ABIS = setOf("arm64-v8a", "x86_64")
+    // Shared with MtPackageV3Validator.
+    internal val ID_RE = Regex("[A-Za-z0-9][A-Za-z0-9._-]*")
+    internal val SEMVER_RE = Regex("""\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?""")
+    internal val SCHEMA_RE = Regex("""(\d+)\.(\d+)""")
+    internal val SHA256_RE = Regex("[0-9a-f]{64}")
+    internal val UTC_RE = Regex("""\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?\+00:00""")
+    internal val ABIS = setOf("arm64-v8a", "x86_64")
     private val PREFIX = mapOf("en_to_vi" to ">>vie<<", "vi_to_en" to "")
 
     /**

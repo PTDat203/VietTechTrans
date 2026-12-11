@@ -6,6 +6,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -31,10 +32,17 @@ enum class Screen(val route: String) {
 
 private fun NavHostController.openManual(section: String) = navigate("manual/$section")
 
+/**
+ * [action] for a button of the screen being composed, ignored unless that screen is the resumed one.
+ * Without it a quick second tap on ← (while the screen is still sliding away) popped the
+ * conversation too and left a blank screen; a double tap on a ☰ item opened the screen twice.
+ */
+@Composable
+private fun whileResumed(action: () -> Unit): () -> Unit = dropUnlessResumed(block = action)
+
 @Composable
 fun VttApp(container: AppContainer) {
     val nav = rememberNavController()
-    val back: () -> Unit = { nav.popBackStack() }
     // Text or a picture from another app, or a launcher shortcut: the Dịch nhanh screen takes it.
     LaunchedEffect(nav) {
         container.incoming.pending.filterNotNull().collect {
@@ -46,23 +54,33 @@ fun VttApp(container: AppContainer) {
     // Surface root so text without an explicit color follows the theme (onBackground in dark mode).
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         NavHost(navController = nav, startDestination = Screen.CONVERSATION.route) {
+            // Each destination wraps its callbacks itself: whileResumed reads the lifecycle of the
+            // NavBackStackEntry being composed.
             composable(Screen.CONVERSATION.route) {
                 ConversationScreen(
                     container,
-                    onOpenTranslate = { nav.navigate(Screen.TRANSLATE.route) },
-                    onOpenSettings = { nav.navigate(Screen.SETTINGS.route) },
+                    onOpenTranslate = whileResumed { nav.navigate(Screen.TRANSLATE.route) },
+                    onOpenSettings = whileResumed { nav.navigate(Screen.SETTINGS.route) },
                     // From the ☰ panel the manual opens at its beginning.
-                    onOpenManual = { nav.openManual("top") },
+                    onOpenManual = whileResumed { nav.openManual("top") },
                 )
             }
             composable(Screen.TRANSLATE.route) {
-                TranslateScreen(container, onBack = back, onHelp = { nav.openManual(Screen.TRANSLATE.route) })
+                TranslateScreen(
+                    container,
+                    onBack = whileResumed { nav.popBackStack() },
+                    onHelp = whileResumed { nav.openManual(Screen.TRANSLATE.route) },
+                )
             }
             composable(Screen.SETTINGS.route) {
-                SettingsScreen(container, onBack = back, onHelp = { nav.openManual(Screen.SETTINGS.route) })
+                SettingsScreen(
+                    container,
+                    onBack = whileResumed { nav.popBackStack() },
+                    onHelp = whileResumed { nav.openManual(Screen.SETTINGS.route) },
+                )
             }
             composable(Screen.MANUAL.route) { entry ->
-                ManualScreen(section = entry.arguments?.getString("section"), onBack = back)
+                ManualScreen(section = entry.arguments?.getString("section"), onBack = whileResumed { nav.popBackStack() })
             }
         }
     }

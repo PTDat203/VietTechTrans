@@ -1,7 +1,7 @@
 # Kiến trúc AppProduct
 
 Tài liệu này mô tả thiết kế của app (khung app, STT, MT, TTS, hội thoại, lịch sử),
-cập nhật theo code ngày 2026-10-07. Bố cục theo mục 3.1 của dàn ý báo cáo
+cập nhật theo code ngày 2026-10-07 (phần dịch: 2026-12-11, Student v2, DR-11). Bố cục theo mục 3.1 của dàn ý báo cáo
 (`Documents/suggest báo cáo.docx`: người dùng → STT → MT → TTS → người dùng,
 cùng model storage, runtime offline và xử lý lỗi) để dùng lại cho chương 3.
 
@@ -18,7 +18,7 @@ flowchart LR
   OCR -->|text đọc được, người dùng sửa| NORM
   EXT["App khác<br/>bôi đen · chia sẻ chữ"] -->|text| NORM
   POST -->|văn bản nguồn| NORM["Chuẩn hoá đầu vào MT"]
-  NORM --> MT["Translator<br/>Main-Core MarianMT (ONNX 4-bit)"]
+  NORM --> MT["Translator<br/>Main-Core Student v2 T5<br/>(ONNX, 4-bit + phần dư 4-bit)"]
   MT -->|văn bản đích| PRE["Xử lý trước TTS<br/>lexicon · tách đoạn"]
   PRE --> TTS["TTS<br/>Piper VITS VI / EN"]
   TTS -->|PCM| SPK["Loa"]
@@ -30,10 +30,18 @@ flowchart LR
 - Chiều dịch luôn chọn rõ: thanh "[nguồn] ⇄ [đích]" ở màn Dịch nhanh; mỗi
   người một nút nói theo ngôn ngữ của mình ở màn Hội thoại. Không tự nhận diện
   ngôn ngữ.
-- Bộ dịch là Main-Core Phase 03 của Core (Student MarianMT, mỗi chiều một model),
-  chạy offline bằng ONNX Runtime ([mt_package_v2.md](contracts/mt_package_v2.md)).
+- Bộ dịch là Main-Core Student v2 của Core 9th (A10/10, T5,
+  [DR-11](decisions/DR-11_student_v2_core9.md)): một model cho cả hai chiều, chọn chiều
+  bằng tiền tố `"en: "` / `"vi: "`, chạy offline bằng ONNX Runtime
+  ([mt_package_v3.md](contracts/mt_package_v3.md)). Gói Student v1 (MarianMT, mỗi chiều
+  một model, [mt_package_v2.md](contracts/mt_package_v2.md)) vẫn đọc được.
   Khi chưa dựng gói MT: không có bộ dịch, hiện banner và chỉ hiện câu gốc. Không tạo
   bản dịch giả.
+- Model dừng ở giới hạn độ dài trước khi kết thúc câu thì app không sửa, không viết
+  tiếp bản dịch mà gắn ⚠ "Bản dịch có thể chưa hết…" (R10). Màn Dịch nhanh hiện thêm
+  thẻ "Thuật ngữ trong bản dịch": thuật ngữ của glossary Core 9 (v50/r02, bản tạm) có
+  trong bản dịch, tối đa 6 mục. Thẻ chỉ để xem: không sửa bản dịch, không đưa vào đầu
+  vào dịch; màn Hội thoại không có thẻ này.
 - Lịch sử lưu toàn bộ dạng text, không lưu audio; "Nghe lại" là TTS đọc lại text
   ([DR-06](decisions/DR-06_lich_su.md)).
 
@@ -44,8 +52,9 @@ flowchart LR
 | STT | `SttEngine.decode`, `splitForDecode` | Moonshine tiny (sherpa-onnx 1.13.8) trả chuỗi rỗng khi đoạn âm thanh ≥ 9,3 s (lỗi broadcast của ORT trong decoder, đo 2026-10-23), nên câu dài từng bị báo "Không nghe thấy giọng nói". Âm thanh dài hơn 8 s được cắt tại khung 32 ms yên nhất trong 2 s cuối mỗi đoạn rồi nhận dạng từng đoạn; zipformer-vi nhận dạng 60 s một lần, không cắt |
 | Sau STT | `SttPostProcessor` | NFC, gộp khoảng trắng; zipformer-vi xuất chữ HOA nên chuyển thường theo locale vi rồi viết hoa chữ đầu (Moonshine giữ nguyên); bỏ từ đệm, gộp từ lặp ≥ 3 lần (bật/tắt, TN-03); bỏ kết quả rỗng hoặc chỉ có từ đệm |
 | Đọc ảnh | `ImageTextReader`, `OcrText` | ML Kit trả khối và dòng; dòng trong khối nối bằng dấu cách, từ gạch nối cuối dòng được nối, mỗi khối một dòng, bỏ khối toàn ký hiệu; trong khối tiếng Việt đổi ä/ö/ü… về chữ có dấu ngã ([DR-10](decisions/DR-10_dich_anh_ocr.md)) |
-| Trước MT | `MtInputNormalizer` (`phase01_nfc_whitespace_v1`) | Luôn chạy, không tắt được; parity với `norm()` của Core ([mt_package_v2.md](contracts/mt_package_v2.md)) |
-| MT | `MarianTokenizer` (SentencePiece unigram Kotlin), `MarianEngine`, `BeamSearch`; `TurnRunner.translateLines` | Chữ nhiều dòng dịch từng dòng rồi ghép lại (tiêu đề không dính vào đoạn văn); `>>vie<<` cho EN→VI; beam 4 (EN→VI) / 6 (VI→EN) như `generation_config`; câu > 512 token tách theo câu, không cắt |
+| Trước MT | `MtInputNormalizer` (`phase01_nfc_whitespace_v1`) | Luôn chạy, không tắt được (R01); parity với `norm()` Phase 01 của Core; gói v3 vẫn khai chuẩn này ở `input_normalization` và app kiểm khi mở gói ([mt_package_v3.md](contracts/mt_package_v3.md) §3) |
+| MT | `MtStep.translateLines` (`TurnRunner.kt`), `Segmenter`, `T5Tokenizer` (BPE Kotlin, khớp `T5TokenizerFast`), `T5Engine` | Chữ nhiều dòng dịch từng dòng rồi ghép lại (tiêu đề không dính vào đoạn văn); đoạn quá 500 id nguồn (gồm tiền tố và `</s>`) tách theo câu rồi dấu cách, không tách trong URL/code, không bỏ nội dung (R09); thêm tiền tố `"en: "` (EN→VI) / `"vi: "` (VI→EN), một model cho hai chiều; encoder chạy một lần mỗi đoạn, decoder từng bước có KV cache, greedy như Core 9 (`max_new_tokens` 391) với giới hạn R10 `min(391, 2 × số id nguồn + 20)`: chạm giới hạn mà chưa có `</s>` thì kết quả "chưa kết thúc" (`TranslationResult.unfinished`), không thêm `</s>`, không viết tiếp; bỏ tiền tố đầu ra `vi:`/`en:`, R11 gộp lặp, nối các đoạn |
+| Sau MT | `TextRules.checkOutput`, `MtStep`; `Glossary.termsFound`, `TermsCard` | R12 chặn bản dịch sai cấu trúc (rỗng, mất URL, e-mail, code, mã HTTP, kể cả khi URL, e-mail, đường dẫn hay code bị dính thêm chữ hay số như 192.168.1.10 → 192.168.1.100 và mã HTTP bị thêm chữ số, `TextRules.wholeIn`; nêu tên ký hiệu điều khiển hay ký tự mô hình không đọc hoặc không viết lại được nếu đó là lý do, `TurnRunner.unwritableInLost`), R08 báo thuật ngữ bị mất và ký hiệu làm đổi nghĩa mà mô hình không đọc được (`T5Tokenizer.unreadable`: ₫ € × ≥ ° µ…), R10 gắn ⚠ "Bản dịch có thể chưa hết: mô hình dừng ở giới hạn độ dài trước khi kết thúc câu.", R11 báo đã gộp lặp; sự kiện R08/R10/R12 ghi vào nhật ký rule (Cài đặt → Nhật ký rule dịch); bước này không sửa bản dịch. Màn Dịch nhanh tra glossary Core 9 trên bản dịch (ngôn ngữ đích) và hiện thẻ "Thuật ngữ trong bản dịch", chỉ để xem |
 | Trước TTS | `TtsTextNormalizer` (lexicon `assets/text/tts_lexicon_vi.tsv`, `chunks()`) | Lexicon IT cho giọng Việt (bật/tắt, TN-07); viết tắt HOA đọc theo tên chữ cái; `3.12` → "3 chấm 12" / "3 point 12"; tách camelCase, snake_case; tách câu tại dấu câu rồi ≤ 25 từ |
 
 ## 3. Lưu model và runtime offline
@@ -55,7 +64,7 @@ flowchart TB
   subgraph APK["APK (một bản, không quyền Internet)"]
     AAR["sherpa-onnx 1.13.8 AAR<br/>ONNX Runtime và espeak-ng link tĩnh"]
     MODELS["assets/models/<br/>manifest.json, VAD, STT, TTS, espeak-ng-data"]
-    MTPKG["assets/mt/<br/>manifest.json, 2 graph ONNX 4-bit, tokenizer, golden"]
+    MTPKG["assets/mt/ (gói v3)<br/>manifest.json, model.onnx lưu không nén,<br/>tokenizer, golden, glossary.json"]
     ORT["onnxruntime-android 1.30.0"]
     OCRM["ML Kit Text Recognition 16.0.1<br/>libmlkit_google_ocr_pipeline.so<br/>assets/mlkit-google-ocr-models/"]
   end
@@ -65,22 +74,42 @@ flowchart TB
   MM --> ENG
   MODELS -->|copy espeak-ng-data một lần, không tải mạng| FS["Bộ nhớ trong của app"]
   FS --> ENG
-  MTPKG --> CMT["MarianTranslator<br/>luồng mt, 1 MarianEngine mỗi chiều"]
+  MTPKG --> PROV["CoreMtProvider<br/>chọn engine theo schema của manifest"]
+  PROV -->|schema 3| CMT["T5Translator<br/>luồng mt, 1 T5Engine cho cả hai chiều<br/>model.onnx ánh xạ thẳng từ APK"]
+  PROV -.->|schema 2, gói cũ| MAR["MarianTranslator<br/>1 MarianEngine mỗi chiều"]
   ORT --> CMT
+  ORT -.-> MAR
+  MTPKG -->|glossary.json| GL["Glossary<br/>thẻ thuật ngữ, chỉ hiển thị"]
 ```
 
 - **Model trong APK:** mọi model nằm trong assets, không tải lần đầu. File do
   `tools/fetch_artifacts.py` tải trên PC theo `artifacts.lock.json` (kiểm
   SHA-256) và sinh `assets/models/manifest.json`. App đọc vai trò model từ
-  manifest này, không hardcode tên file.
+  manifest này, không hardcode tên file. Gói MT `assets/mt/` (362,4 MB) do
+  `tools/mt/package_mt.py --source core9` dựng từ bàn giao của Core 9 (kiểm hash
+  handoff, manifest candidate, glossary), ghi `manifest.json` schema 3.0.
 - **Runtime:** `sherpa-onnx-static-link-onnxruntime-1.13.8.aar` (vendored, ghim
   SHA-256, không commit). ONNX Runtime link tĩnh vào JNI của sherpa nên app thêm
   `onnxruntime-android` 1.30.0 cho bộ dịch mà không trùng thư viện (chỉ phải bỏ file
   32-bit thừa trong AAR sherpa). Ghim 1.13.x vì bản 2.0 bỏ espeak-ng.
-- **Bộ dịch:** `MarianTranslator` nạp model từ `assets/mt/` theo màn (Dịch nhanh: 1 chiều,
-  Hội thoại: 2 chiều), giải phóng khi app vào nền (`onTrimMemory`). RAM đo trên AVD:
-  657–722 MB PSS khi đủ 4 model giọng nói + 2 model dịch.
-- **Đóng gói:** model để nén trong APK (giải nén khi nạp, chạy nền); bản release dùng R8 với keep rule
+- **Bộ dịch:** `CoreMtProvider` đọc `assets/mt/manifest.json` một lần và chọn engine theo
+  schema: 3 → `T5Translator`, 2 → `MarianTranslator` (gói Student v1 cũ vẫn chạy).
+  `T5Translator` giữ một `T5Engine` (một phiên ONNX Runtime) cho cả hai chiều; nạp, dịch,
+  giải phóng chạy tuần tự trên luồng "mt" nên không chồng nhau. Model được nạp khi có
+  `prepare` hoặc `translate` mà chưa có model: khi Dịch nhanh hay Hội thoại hiện ra,
+  `TranslatorRegistry.retainOnly` nạp nền chiều cần dùng; hai chiều dùng chung model nên
+  chuyển màn hay đổi chiều không nạp lại. Nhả mọi chiều cùng lúc (app vào nền hoặc thiếu
+  RAM: `onTrimMemory`, `onLowMemory`; Kiểm tra máy này) thì giải phóng ngay; nhả lẻ chiều
+  cuối cùng (đổi chiều ở Dịch nhanh: `retainOnly` nhả chiều cũ ngay trước khi nạp chiều
+  mới) thì giữ model thêm 3 s, hết 3 s mà không chiều nào cần mới giải phóng.
+  `mt/model.onnx` được ánh xạ thẳng từ APK (`AssetManager.openFd` → `MappedByteBuffer`),
+  không chép ra bộ nhớ trong; chỉ khi gặp bản build nén model, `T5ModelFiles` mới chép
+  một lần ra `noBackupFilesDir/mt/` (kiểm kích thước và SHA-256). RAM đo trên emulator
+  Pixel_10a (2026-12-11, chưa đo máy thật): 885 MB PSS ở Hội thoại khi đã nạp đủ 4 mô hình giọng nói và mô hình
+  dịch (Student v1 với 4 + 2 mô hình: 797 MB).
+- **Đóng gói:** model để nén trong APK (giải nén khi nạp, chạy nền), trừ `mt/model.onnx`
+  (360,0 MB) lưu không nén (`androidResources.noCompress` trong `app/build.gradle.kts`)
+  để ánh xạ thẳng từ APK; `tools/check_apk.py` báo lỗi nếu file này bị nén. Bản release dùng R8 với keep rule
   `com.k2fsa.sherpa.onnx.**`, `ai.onnxruntime.**`; `GIT_SHA` trong `BuildConfig`; task Gradle
   `verifyArtifacts` báo lỗi rõ khi chưa chạy script tải model.
 - **ABI:** `arm64-v8a` và `x86_64` (emulator), bật ABI split. Không hỗ trợ máy
@@ -95,24 +124,26 @@ Từ 2026-10-07 chỉ còn **một bản** (bỏ flavor `dev` dùng ML Kit,
 |---|---|
 | applicationId | `vn.viettechtrans.app` |
 | Quyền | Chỉ `RECORD_AUDIO` (Dịch ảnh dùng Photo Picker và app máy ảnh qua `FileProvider`, không cần quyền ảnh hay CAMERA). INTERNET và ACCESS_NETWORK_STATE bị xoá bằng `tools:node="remove"` trong `src/main/AndroidManifest.xml` (kể cả khi thư viện kéo vào) |
-| Bộ dịch | Main-Core MT trong `assets/mt/`; thiếu gói thì không có bộ dịch (banner, chỉ hiện câu gốc) |
+| Bộ dịch | Main-Core MT trong `assets/mt/`: gói v3 Student v2 `vtt-core9-a10-q44_b16c` (`tools/mt/package_mt.py --source core9`); thiếu gói thì không có bộ dịch (banner, chỉ hiện câu gốc) |
 | Lệnh | `:app:testDebugUnitTest`, `:app:assembleRelease "-Pvtt.abis=arm64-v8a,x86_64"` |
 
 ## 5. Thành phần trong code (module `:app`)
 
 | Package | Vai trò |
 |---|---|
-| `mt/` | `Lang`, `Direction`, `Translator`, `MtInputNormalizer`, `MtPackageManifest` + validator, `CoreMtProvider`, `TranslatorRegistry` |
-| `mt/marian/` | `SentencePiece`, `MarianTokenizer`, `MarianEngine` (ONNX Runtime), `BeamSearch`, `MarianTranslator` |
+| `mt/` | `Lang`, `Direction`, `Translator` (`TranslationResult.unfinished` cho R10), `MtInputNormalizer`, `MtPackage` (giao diện chung gói v2/v3), `MtPackageManifest` + validator (v2), `MtPackageV3.kt` (`MtPackageManifestV3` + `MtPackageV3Validator`), `Segmenter` (R09, dùng chung v2/v3), `CoreMtProvider` (chọn engine theo schema), `TranslatorRegistry` |
+| `mt/t5/` | Student v2 (gói v3): `T5Tokenizer` (BPE Kotlin như `T5TokenizerFast`), `T5Engine` (ONNX Runtime: encoder một lần, decoder từng bước có KV cache, cap R10, R11), `Greedy` (`greedyDecode`, `GreedyParams`), `T5Translator` (một engine cho hai chiều, luồng "mt"), `T5ModelFiles` (chép model ra bộ nhớ trong khi bản build nén nó) |
+| `mt/glossary/` | `Glossary` (= `core9.phase03.lookup.lookup` của Core: tìm thuật ngữ trong bản dịch, `termsFound`), `PyUnicode` (các hàm chuỗi Python mà phép tra của Core dùng: casefold, combining, isalnum) |
+| `mt/marian/` | Gói v2 (Student v1, MarianMT), giữ để vẫn đọc được gói cũ: `SentencePiece`, `MarianTokenizer`, `MarianEngine` (ONNX Runtime), `BeamSearch`, `MarianTranslator`; `OutputCleanup` (R11) dùng chung với `T5Engine` |
 | `speech/` | `SpeechEngines` (nạp/giải phóng engine sherpa-onnx), `Listener` + `ListenSession` (VAD, hết lượt), `Speaker`, `EspeakDataInstaller`, `ModelManifest` |
 | `audio/` | `MicRecorder`, `PcmPlayer` |
 | `text/` | `SttPostProcessor` (làm sạch, lọc vô nghĩa), `TtsTextNormalizer` |
-| `turn/` | `ConversationReducer` (`reduce(state, event)` thuần, test trên JVM), `TurnRunner` (nghe → làm sạch → dịch → đọc), `TurnTimings` |
+| `turn/` | `ConversationReducer` (`reduce(state, event)` thuần, test trên JVM), `TurnRunner` (nghe → làm sạch → dịch → đọc) + `MtStep` (R01 từng dòng, dịch, R12/R08, ghi chú R08/R10/R11, nhật ký rule), `TurnTimings` |
 | `history/` | `ConversationStore`: mỗi cuộc trò chuyện một file JSON; `ConversationTranscript`: cả cuộc dạng chữ để chia sẻ |
 | `ocr/` | `ImageTextReader` (giải mã ảnh, ML Kit, ảnh xem trước, Uri ảnh chụp), `OcrText` (văn bản cho bộ dịch, khối và vị trí), `ImageOverlay` + `OverlayColors` (vẽ bản dịch lên ảnh) |
 | (gốc) | `Incoming` (chữ hay ảnh từ app khác, lối tắt), `AppPrefs` (tốc độ đọc) |
 | `diagnostics/` | `DeviceCheck` (Cài đặt → Kiểm tra máy này); `Diagnostics.kt` ghi lý do thoát và lỗi gần nhất |
-| `ui/` | Compose: Hội thoại (+ ngăn ☰ `HistoryDrawer`), Dịch nhanh, Cài đặt, Hướng dẫn |
+| `ui/` | Compose: Hội thoại (+ ngăn ☰ `HistoryDrawer`), Dịch nhanh (+ thẻ "Thuật ngữ trong bản dịch" `ui/translate/TermsCard.kt`, chỉ hiển thị), Cài đặt, Hướng dẫn |
 
 DI thủ công (`AppContainer`); kotlinx.serialization; coroutines.
 
@@ -124,7 +155,7 @@ DI thủ công (`AppContainer`); kotlinx.serialization; coroutines.
 | Thu âm | Đọc `AudioRecord` (VOICE_RECOGNITION, 16 kHz mono) |
 | Phát âm | Ghi `AudioTrack` |
 | Engine giọng nói | Mỗi engine (VAD, STT, TTS) chạy trên dispatcher riêng; một luồng TTS cho cả hai giọng vì espeak-ng giữ trạng thái toàn cục |
-| Bộ dịch | ONNX Runtime 2 luồng mỗi chiều |
+| Bộ dịch | Một luồng "mt" chạy tuần tự việc nạp, dịch, giải phóng; ONNX Runtime 2 luồng intra-op cho model chung hai chiều (gói v2: 2 luồng mỗi chiều) |
 | Đọc ảnh | Giải mã và ML Kit trên `Dispatchers.Default`; ảnh xem trước trên `Dispatchers.IO`; vẽ ảnh dịch trên `Dispatchers.Default` |
 | ViewModel | Reducer chạy tuần tự trên main; effect chạy trong coroutine |
 | IO | Lưu lịch sử (`Dispatchers.IO` + `Mutex`), copy espeak-ng-data |
@@ -138,12 +169,14 @@ DI thủ công (`AppContainer`); kotlinx.serialization; coroutines.
 
 - Khi màn hiện ra, `retainOnly` giải phóng model ngoài bộ và nạp nền các model còn thiếu,
   mỗi lần một model.
+- Gói v3 chỉ có một model dịch: MT[d] và MT cả hai chiều là cùng một model, nên chuyển
+  giữa hai màn hay đổi chiều không nạp lại (mục 3, **Bộ dịch**).
 - `TRIM_MEMORY_BACKGROUND` trở lên, `TRIM_MEMORY_RUNNING_CRITICAL` hoặc low memory:
   dừng đọc và giải phóng hết (`VttApplication.onTrimMemory`).
 
 ## 8. Xử lý lỗi
 
-Bảng đầy đủ (E-01…E-31, kèm việc người dùng cần làm):
+Bảng đầy đủ (E-01…E-34, kèm việc người dùng cần làm):
 [bao_cao/quy_trinh_va_xu_ly_loi.md](bao_cao/quy_trinh_va_xu_ly_loi.md). Tóm tắt:
 
 | Tình huống | App làm gì |
@@ -151,9 +184,11 @@ Bảng đầy đủ (E-01…E-31, kèm việc người dùng cần làm):
 | Không nghe thấy giọng | 6 s không có giọng thì báo "Không nghe thấy giọng nói" |
 | Chỉ có từ đệm | Bỏ, không tạo câu |
 | Nhận sai | Bấm ✎ trên câu, sửa, "Dịch lại"; câu được thay (nhãn "đã sửa") |
-| Quá dài | Lượt tối đa 60 s thì tự kết thúc; chữ gõ tối đa 500 ký tự hiển thị (khoá gửi, không cắt chữ, R02); câu > 500 `source_ids` tách theo câu rồi dấu cách, không tách trong URL/code (R09) |
+| Quá dài | Lượt tối đa 60 s thì tự kết thúc; chữ gõ tối đa 500 ký tự hiển thị (khoá gửi, không cắt chữ, R02); câu > 500 `source_ids` tách theo câu rồi dấu cách, không tách trong URL/code (R09); model dừng ở giới hạn độ dài trước khi kết thúc câu thì giữ nguyên bản dịch, gắn ⚠ "Bản dịch có thể chưa hết…" và ghi nhật ký (R10) |
 | MT chậm | Sau 10 s báo "Mô hình dịch chưa phản hồi…" |
 | MT lỗi | Câu có nhãn "dịch lỗi", sửa và dịch lại được |
+| Bản dịch không hợp lệ (R12) | Không hiện bản dịch; bong bóng giữ lý do (nêu ký hiệu điều khiển hay ký hiệu mô hình không đọc hoặc không viết lại được nếu có, như `≥`, `…` trong code), sửa và dịch lại được |
+| Ký hiệu mô hình dịch không đọc được (₫ × ≥ ° µ ü…) hoặc số mũ sau chữ số đọc thành chữ số, chữ cái bình thường (2³² → 232, 2ˣ → 2x) | Vẫn hiện bản dịch của mô hình, gắn ⚠ "Câu có ký hiệu mô hình dịch không đọc được hoặc đọc sai…" và ghi nhật ký (R08); emoji, gạch dài, ngoặc cong, số mũ sau chữ cái (m², CO₂) thì không báo |
 | Chưa có quyền mic | "Cần quyền micro để nói. Bạn vẫn gõ được." |
 | Chưa có bộ dịch | Banner "Chưa có mô hình dịch trong bản cài này…", chỉ hiện câu gốc; không có bản dịch giả |
 | Cuộc trò chuyện đủ 500 câu | Báo, gợi ý bấm ＋ |
@@ -240,3 +275,22 @@ Nhanh 1,2 (tham số `speed` của sherpa-onnx, lưu trong `SharedPreferences`).
 
 Cuộc trò chuyện trống hiện thẻ **Cách nói chuyện qua app** (6 luật, song ngữ); nút ⓘ ở thanh trên mở lại bất cứ lúc nào.
 Luật và hướng dẫn không chặn thao tác nào: máy trạng thái và quy tắc Cắt giữ nguyên.
+
+## Cập nhật 2026-12-11: bộ dịch Student v2 (Core 9th A10/10)
+
+Core cập nhật lần thứ 9; app đổi bộ dịch cho phù hợp ([DR-11](decisions/DR-11_student_v2_core9.md)). Mục 1–8 ở trên
+đã sửa theo thiết kế mới. Khác với Student v1:
+
+- **Model:** MarianMT mỗi chiều một model → T5 A10/10 (10 + 10 lớp, 242 065 152 tham số), một model cho hai chiều, chọn
+  chiều bằng tiền tố; beam 4 / 6 → greedy như Core 9.
+- **Gói:** v2 → v3 `vtt-core9-a10-q44_b16c` 2.0.0, 362,4 MB ([mt_package_v3.md](contracts/mt_package_v3.md));
+  `model.onnx` 360,0 MB: mọi lớp Linear và `lm_head` 4-bit + phần dư 4-bit khối 16, embedding 8-bit khối 64; phép nhân
+  ma trận chỉ dùng kernel 4-bit (có kernel NEON cho mọi máy ARM64, kể cả máy không có dotprod). App vẫn đọc được gói v2.
+- **APK:** `mt/model.onnx` lưu không nén và ánh xạ thẳng từ APK, không có bản chép trong bộ nhớ trong. APK release
+  arm64-v8a khoảng 521 MB, x86_64 khoảng 531 MB (Student v1 arm64: khoảng 309 MB).
+- **Giao diện:** ghi chú R10 "Bản dịch có thể chưa hết…" khi model dừng ở giới hạn độ dài; thẻ "Thuật ngữ trong bản
+  dịch" ở màn Dịch nhanh, chỉ hiển thị.
+- **Emulator Pixel_10a** (Android 17, x86_64, 4 GB RAM; chỉ kiểm chức năng và ước lượng): nạp MT 2,9 s; câu thường
+  145–671 ms (trung vị khoảng 300 ms); so với Student v1 trên cùng bộ case thì từ ngang bằng đến chậm hơn khoảng 2 lần
+  tuỳ lần đo (`evidence/phase04/mt_rules_v1_core9/speed_vs_v1.json`); RAM 885 MB PSS ở Hội thoại (Student
+  v1, 2026-10-07: 797 MB). Chưa đo trên máy ARM thật: cần chạy "Kiểm tra máy này" trên điện thoại.

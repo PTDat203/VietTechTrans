@@ -38,6 +38,29 @@ class ConversationStoreTest {
         assertFalse(dir.listFiles()!!.any { it.name.endsWith(".tmp") })
     }
 
+    /** R12: the reason a translation was rejected is kept; files saved before it existed still load (generic message). */
+    @Test
+    fun invalidMessageIsSavedAndOldFilesLoadWithout() = runBlocking {
+        val dir = tmp.newFolder("r12")
+        val store = ConversationStore(dir)
+        val reason = "Không thể tạo bản dịch hợp lệ: mô hình dịch không đọc được ký hiệu ≥ trong địa chỉ web, email, code hoặc đường dẫn…"
+        val id = ConversationStore.newId(1_000, 5)
+        val a = conv(id, 10, "Hãy kiểm tra `x ≥ 0` trước khi chạy.").let { c ->
+            c.copy(messages = c.messages.map { it.copy(translation = null, status = "INVALID", invalidMessage = reason) })
+        }
+        store.save(a)
+        assertEquals(reason, ConversationStore(dir).load(id)!!.messages.single().invalidMessage)
+
+        val oldId = ConversationStore.newId(2_000, 6)
+        File(dir, "$oldId.json").writeText(
+            """{"id":"$oldId","title":"Cũ","createdAtMs":1,"updatedAtMs":2,""" +
+                """"messages":[{"turn":1,"party":"A","source":"Xem https://example.com","status":"INVALID","createdAtMs":1}]}""",
+        )
+        val old = ConversationStore(dir).load(oldId)!!.messages.single()
+        assertEquals("INVALID", old.status)
+        assertNull(old.invalidMessage)
+    }
+
     @Test
     fun renameKeepsTitleAndDeleteRemovesFileForGood() = runBlocking {
         val dir = tmp.newFolder("c")

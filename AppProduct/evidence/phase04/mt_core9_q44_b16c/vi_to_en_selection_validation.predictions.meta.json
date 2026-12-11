@@ -1,0 +1,68 @@
+{
+  "kind": "onnx",
+  "path": "AppProduct/.cache/mt/core9/q44_b16c.onnx",
+  "bytes": 360004238,
+  "sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+  "build": {
+    "candidate": "Core 9th A10/10 (a10-10-20261207-001)",
+    "model_safetensors_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+    "variant": "q44",
+    "block": 16,
+    "clip": true,
+    "accuracy_level": 4,
+    "quantization": {
+      "linear": [
+        {
+          "bits": 4,
+          "block_size": 16
+        },
+        {
+          "bits": 4,
+          "block_size": 16
+        }
+      ],
+      "lm_head": [
+        {
+          "bits": 4,
+          "block_size": 16
+        },
+        {
+          "bits": 4,
+          "block_size": 16
+        }
+      ],
+      "embedding_lookup": [
+        {
+          "bits": 8,
+          "block_size": 64
+        }
+      ]
+    }
+  },
+  "input": "AppProduct/evidence/phase04/mt_export_q4r/vi_to_en_selection_validation.predictions.jsonl",
+  "input_sha256": "369d8cade76e66a315af01f645073b8614a7c7309d53854e371dd6e034b1ae27",
+  "direction": "vi_to_en",
+  "threads": 2,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "rows": 15252,
+  "shards": 8,
+  "seconds_sum": 11148.6,
+  "merged_from": [
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s0of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s1of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s2of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s3of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s4of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s5of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s6of8.predictions.jsonl",
+    ".cache/mt/eval_core9_q44_b16c/vi_to_en_selection_validation.s7of8.predictions.jsonl"
+  ],
+  "dropped_fields": [
+    "output_ids"
+  ]
+}

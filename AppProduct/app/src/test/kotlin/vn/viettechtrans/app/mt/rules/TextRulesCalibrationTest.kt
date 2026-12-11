@@ -15,29 +15,63 @@ import vn.viettechtrans.app.mt.Direction
 import vn.viettechtrans.app.mt.MtInputNormalizer
 
 /**
- * How often each rule fires on the four Validation sets with the packaged q4r outputs
- * (evidence/phase04/mt_export_q4r): the false-alarm budget of R03/R04/R06/R07/R12 on real IT sentences, and R08.
- * Writes build/mt_rules_calibration.json and every triggered case to build/mt_rules_calibration_cases.jsonl;
- * with -Dvtt.rulesEvidence=<dir> the summary also goes into that directory.
+ * How often each rule fires on the four Validation sets with the packaged outputs: the false-alarm budget of
+ * R03/R04/R06/R07/R12 on real IT sentences, and R08. The input rules depend on the source only; R08/R12 check the app
+ * output of the package chosen with -Pvtt.rulesData ([Data]). Writes build/mt_rules_calibration.json and every
+ * triggered case to build/mt_rules_calibration_cases.jsonl; with -Pvtt.rulesEvidence=<dir> the summary also goes into
+ * that directory.
  */
 class TextRulesCalibrationTest {
+    /** The Validation outputs read (-Pvtt.rulesData=q4r|core9, default q4r): folder and field of the app output. */
+    private enum class Data(val dir: String, val appField: String, val describe: String) {
+        /** Student v1, package q4r: `prediction` is the app output with R10 (DR-07 §18). */
+        Q4R("../evidence/phase04/mt_export_q4r", "prediction", "evidence/phase04/mt_export_q4r/*.predictions.jsonl (source, app q4r prediction, reference)"),
+
+        /** Student v2, package q44_b16c: `app_prediction` is the app output with the R10 cap (DR-11). */
+        CORE9(
+            "../evidence/phase04/mt_core9_q44_b16c", "app_prediction",
+            "evidence/phase04/mt_core9_q44_b16c/*.predictions.jsonl (source, app q44_b16c app_prediction with the R10 cap, reference)",
+        ),
+    }
+
+    private val data = when (val id = System.getProperty("vtt.rulesData") ?: "q4r") {
+        "q4r" -> Data.Q4R
+        "core9" -> Data.CORE9
+        else -> error("vtt.rulesData=$id: use q4r or core9")
+    }
     private val rules = TextRules(RuleLexicon.parse(File("src/main/assets/${RuleLexicon.ASSET}").readText()))
-    private val dir = File("../evidence/phase04/mt_export_q4r")
+    private val dir = File(data.dir)
 
     private class Row(val source: String, val prediction: String, val reference: String)
 
     private fun rows(direction: String, role: String): List<Row> =
         File(dir, "${direction}_$role.predictions.jsonl").readLines().filter { it.isNotBlank() }.map { l ->
             val o = Json.parseToJsonElement(l).jsonObject
-            Row(o.getValue("source").jsonPrimitive.content, o.getValue("prediction").jsonPrimitive.content, o.getValue("reference").jsonPrimitive.content)
+            Row(o.getValue("source").jsonPrimitive.content, o.getValue(data.appField).jsonPrimitive.content, o.getValue("reference").jsonPrimitive.content)
         }
+
+    /** R12 on an output that keeps each Validation source as typed: it never loses a literal of that source. */
+    @Test
+    fun everySourceKeepsItsOwnLiterals() {
+        assumeTrue("${data.name} Validation outputs not present", File(dir, "vi_to_en_selection_validation.predictions.jsonl").isFile)
+        val lost = ArrayList<String>()
+        for (d in Direction.entries) for (role in listOf("selection_validation", "general_validation")) {
+            for (r in rows(d.id, role)) {
+                val source = MtInputNormalizer.normalize(r.source)
+                if (source.isBlank()) continue
+                val check = rules.checkOutput(source, source, d)
+                if (check is OutputCheck.Invalid) lost += "${d.id}/$role: $source → $check"
+            }
+        }
+        assertTrue("${lost.size} sources lose their own literal:\n" + lost.take(20).joinToString("\n"), lost.isEmpty())
+    }
 
     private fun stripDiacritics(s: String): String =
         Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").replace('đ', 'd').replace('Đ', 'D')
 
     @Test
     fun ratesOnValidation() {
-        assumeTrue("q4r Validation outputs not present", File(dir, "vi_to_en_selection_validation.predictions.jsonl").isFile)
+        assumeTrue("${data.name} Validation outputs not present", File(dir, "vi_to_en_selection_validation.predictions.jsonl").isFile)
         val report = LinkedHashMap<String, JsonObject>()
         val cases = StringBuilder()
         for (d in Direction.entries) for (role in listOf("selection_validation", "general_validation")) {
@@ -105,7 +139,7 @@ class TextRulesCalibrationTest {
         }
         val summary = buildJsonObject {
             put("lexicon_version", rules.lexicon.version)
-            put("data", "evidence/phase04/mt_export_q4r/*.predictions.jsonl (source, app q4r prediction, reference)")
+            put("data", data.describe)
             put("sets", JsonObject(report))
         }
         val json = Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), summary)

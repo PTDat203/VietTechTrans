@@ -1,0 +1,49 @@
+{
+  "kind": "onnx",
+  "path": "AppProduct/.cache/mt/core9/q4re8_b16c.onnx",
+  "bytes": 230879135,
+  "sha256": "6dee57d44c95a4407f9dfa352babaf35d417be6d649580fe236442b157ef1d9a",
+  "build": {
+    "candidate": "Core 9th A10/10 (a10-10-20261207-001)",
+    "model_safetensors_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+    "variant": "q4re8",
+    "block": 16,
+    "clip": true,
+    "accuracy_level": 4,
+    "quantization": {
+      "linear": [
+        {
+          "bits": 4,
+          "block_size": 16
+        }
+      ],
+      "lm_head": [
+        {
+          "bits": 4,
+          "block_size": 16
+        },
+        {
+          "bits": 4,
+          "block_size": 16
+        }
+      ],
+      "embedding_lookup": [
+        {
+          "bits": 8,
+          "block_size": 64
+        }
+      ]
+    }
+  },
+  "intra_op_threads": 2,
+  "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+  "rows": 400,
+  "seconds": 114.7,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "created_at_utc": "2026-12-10T17:08:14+00:00"
+}

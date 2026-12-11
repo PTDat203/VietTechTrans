@@ -1,0 +1,22 @@
+{
+  "kind": "hf",
+  "dtype": "float32",
+  "device": "cpu",
+  "loader": "like core9.phase03.model_io.load_local_cpu + float()",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 391,
+    "num_beams": 1,
+    "use_cache": false
+  },
+  "torch_threads": 12,
+  "rows": 400,
+  "seconds": 609.0,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "created_at_utc": "2026-12-10T15:41:52+00:00"
+}

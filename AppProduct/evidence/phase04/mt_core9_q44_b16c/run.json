@@ -1,0 +1,1592 @@
+{
+  "stage": "phase04_app_mt_core9_export",
+  "model": "model.onnx",
+  "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+  "model_bytes": 360004238,
+  "variant": "q44",
+  "quantization": {
+    "variant": "q44",
+    "block": 16,
+    "clip": true,
+    "accuracy_level": 4,
+    "quantization": {
+      "linear": [
+        {
+          "bits": 4,
+          "block_size": 16
+        },
+        {
+          "bits": 4,
+          "block_size": 16
+        }
+      ],
+      "lm_head": [
+        {
+          "bits": 4,
+          "block_size": 16
+        },
+        {
+          "bits": 4,
+          "block_size": 16
+        }
+      ],
+      "embedding_lookup": [
+        {
+          "bits": 8,
+          "block_size": 64
+        }
+      ]
+    }
+  },
+  "graph_script": {
+    "path": "AppProduct/tools/mt/build_t5_onnx.py",
+    "sha256": "615f614854a81ba387f1241ed6914fb046d6e3c1546e7d87c6199a7dc5bebd84",
+    "note": "script at record time; the model's doc_string holds the build parameters"
+  },
+  "candidate": {
+    "path": "Core/local_experiments/9th core/jobs/phase03/a10-10-20261207-001/candidate",
+    "manifest_sha256": "7eb59ceda217f983474de8ca3ec04ffffb0cec048724673330294b552352df9c",
+    "files": {
+      "config.json": {
+        "bytes": 1733,
+        "sha256": "f8bac1b92a8cfb505b59c5f37bb3568e25cdaefd2443dcb71035b7336dc2ca5f",
+        "matches_candidate_manifest": true
+      },
+      "generation_config.json": {
+        "bytes": 149,
+        "sha256": "34f49d5043dafc40ac0f60a26f3ba19690bd2f2f4ea4957bdafa51d05feee63e",
+        "matches_candidate_manifest": true
+      },
+      "model.safetensors": {
+        "bytes": 547073016,
+        "sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+        "matches_candidate_manifest": true
+      },
+      "special_tokens_map.json": {
+        "bytes": 1164,
+        "sha256": "5fba4efb01c8bf3599a86cbf4ad1164688baed1ce88a1fc691a93ecbbc150b4a",
+        "matches_candidate_manifest": true
+      },
+      "spiece.model": {
+        "bytes": 1102207,
+        "sha256": "3b4eda923bbac1726e8fda66254a8783ecc705be5577149ee8c98074efdb5de5",
+        "matches_candidate_manifest": true
+      },
+      "tokenizer.json": {
+        "bytes": 6407863,
+        "sha256": "a8e295fc68ea5e19e71dd40c0a235388a9003412b0501f9a068845d4d0e5d7e6",
+        "matches_candidate_manifest": true
+      },
+      "tokenizer_config.json": {
+        "bytes": 7152,
+        "sha256": "ef3eda1059e41f3a40edf148131e4b2d0620e683cf6a36c915d8889856a42322",
+        "matches_candidate_manifest": true
+      }
+    },
+    "all_match": true
+  },
+  "handoff": {
+    "path": "Core/local_experiments/9th core/jobs/phase03/a10-10-20261207-001/handoff/phase04-handoff.json",
+    "sha256": "88fe083bb492393468d7c6ab80b161239b9d53d81d263ad6a28cafc83bfca6a2",
+    "expected_sha256": "88fe083bb492393468d7c6ab80b161239b9d53d81d263ad6a28cafc83bfca6a2",
+    "match": true
+  },
+  "summaries": [
+    {
+      "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/en_to_vi_general_validation.summary.json",
+      "sha256": "3d963f3f890431b84eab60de38757e90f6dd6faa25e591d0f19a4ffb0e531175",
+      "content": {
+        "rows": 997,
+        "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+        "inputs": [
+          {
+            "input": "AppProduct/evidence/phase04/mt_export_q4r/en_to_vi_general_validation.predictions.jsonl",
+            "input_sha256": "1e0c552eb28a1d9df79973d37f903e62fbeb6252d9f8f01008021290f72dda78",
+            "direction": "en_to_vi",
+            "rows": 997,
+            "shards": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/en_to_vi_general_validation.predictions.jsonl",
+            "sha256": "3bc264ea730300b44705ea3ca548f37242ba1d752d9f39d8c35a8ded7342f831"
+          }
+        ],
+        "metric_config": {
+          "bleu": {
+            "effective_order": false,
+            "lowercase": false,
+            "tokenize": "none"
+          },
+          "cap_hit_policy": "record_and_score",
+          "chrf": {
+            "beta": 2,
+            "word_order": 2
+          },
+          "decoding": {
+            "do_sample": false,
+            "max_new_tokens": 391,
+            "num_beams": 1,
+            "use_cache": false
+          },
+          "directions": [
+            "en_to_vi",
+            "vi_to_en"
+          ],
+          "glossary_in_generation": false,
+          "primary_metric": "chrf++",
+          "review_ids_ref": "artifacts/phase02/r4-check-20261204-001/validation-review-ids.json",
+          "review_ids_sha256": "4d712a280ddf34464a3aadf571407217b58ad285443c0663b97df62df2f67f68",
+          "sacrebleu_version": "2.6.0"
+        },
+        "by_direction": {
+          "en_to_vi": {
+            "all": {
+              "uncapped_391": {
+                "rows": 997,
+                "core9": {
+                  "chrF++": 55.072319437267566,
+                  "BLEU": 32.067888902169486
+                },
+                "phase03": {
+                  "chrF++": 55.072319437267566,
+                  "BLEU": 32.067888902169486
+                }
+              },
+              "app_policy": {
+                "rows": 997,
+                "core9": {
+                  "chrF++": 55.072319437267566,
+                  "BLEU": 32.067888902169486
+                },
+                "phase03": {
+                  "chrF++": 55.072319437267566,
+                  "BLEU": 32.067888902169486
+                }
+              }
+            },
+            "cap": {
+              "rows": 997,
+              "over_app_cap": 0,
+              "cap_hit_391": 0,
+              "without_eos": 0,
+              "app_unfinished": 0
+            },
+            "timing": {
+              "ms_per_step": 30.80540664270132,
+              "ms_encoder_mean": 228.44420260782346,
+              "ms_per_sentence": {
+                "mean": 1234.084704112337,
+                "p50": 1182.13,
+                "p95": 1950.3239999999992
+              },
+              "steps_mean": 32.64493480441324
+            },
+            "baselines": {
+              "student_v1_app_q4r": {
+                "all": {
+                  "rows": 997,
+                  "core9": {
+                    "chrF++": 52.376685885775466,
+                    "BLEU": 30.45670362054836
+                  },
+                  "phase03": {
+                    "chrF++": 52.376685885775466,
+                    "BLEU": 30.45670362054836
+                  }
+                },
+                "exact_with_prediction": 0.0050150451354062184
+              },
+              "student_v1_pytorch": {
+                "all": {
+                  "rows": 997,
+                  "core9": {
+                    "chrF++": 52.44303575785503,
+                    "BLEU": 30.426076767373786
+                  },
+                  "phase03": {
+                    "chrF++": 52.44303575785503,
+                    "BLEU": 30.426076767373786
+                  }
+                },
+                "exact_with_prediction": 0.004012036108324975
+              }
+            }
+          }
+        },
+        "created_at_utc": "2026-12-10T21:17:49+00:00"
+      }
+    },
+    {
+      "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/en_to_vi_selection_validation.summary.json",
+      "sha256": "1ac84e9cc1ce6c33410efced4415e1f7a0c4813884ebbb6ff45a1ee350594109",
+      "content": {
+        "rows": 15252,
+        "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+        "inputs": [
+          {
+            "input": "AppProduct/evidence/phase04/mt_export_q4r/en_to_vi_selection_validation.predictions.jsonl",
+            "input_sha256": "93c130039050951910495d9884fbb781b749ef4446e1a81a6b7d01c985172084",
+            "direction": "en_to_vi",
+            "rows": 15252,
+            "shards": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/en_to_vi_selection_validation.predictions.jsonl",
+            "sha256": "6412b9443b4f68f13c4e7c9df511664aa2ed739b32ae8055853e7d7599cf14fe"
+          }
+        ],
+        "metric_config": {
+          "bleu": {
+            "effective_order": false,
+            "lowercase": false,
+            "tokenize": "none"
+          },
+          "cap_hit_policy": "record_and_score",
+          "chrf": {
+            "beta": 2,
+            "word_order": 2
+          },
+          "decoding": {
+            "do_sample": false,
+            "max_new_tokens": 391,
+            "num_beams": 1,
+            "use_cache": false
+          },
+          "directions": [
+            "en_to_vi",
+            "vi_to_en"
+          ],
+          "glossary_in_generation": false,
+          "primary_metric": "chrf++",
+          "review_ids_ref": "artifacts/phase02/r4-check-20261204-001/validation-review-ids.json",
+          "review_ids_sha256": "4d712a280ddf34464a3aadf571407217b58ad285443c0663b97df62df2f67f68",
+          "sacrebleu_version": "2.6.0"
+        },
+        "by_direction": {
+          "en_to_vi": {
+            "all": {
+              "uncapped_391": {
+                "rows": 15252,
+                "core9": {
+                  "chrF++": 58.27528115281311,
+                  "BLEU": 38.208834378414004
+                },
+                "phase03": {
+                  "chrF++": 58.27528115281311,
+                  "BLEU": 38.208834378414004
+                }
+              },
+              "app_policy": {
+                "rows": 15252,
+                "core9": {
+                  "chrF++": 58.28953550807476,
+                  "BLEU": 38.2091299541172
+                },
+                "phase03": {
+                  "chrF++": 58.28953550807476,
+                  "BLEU": 38.2091299541172
+                }
+              }
+            },
+            "cap": {
+              "rows": 15252,
+              "over_app_cap": 4,
+              "cap_hit_391": 4,
+              "without_eos": 4,
+              "app_unfinished": 4
+            },
+            "timing": {
+              "ms_per_step": 30.1487948987031,
+              "ms_encoder_mean": 143.0359264358773,
+              "ms_per_sentence": {
+                "mean": 747.6781700760557,
+                "p50": 747.9549999999999,
+                "p95": 1323.3534999999997
+              },
+              "steps_mean": 20.05527143981117
+            },
+            "baselines": {
+              "student_v1_app_q4r": {
+                "all": {
+                  "rows": 15252,
+                  "core9": {
+                    "chrF++": 66.42226140161607,
+                    "BLEU": 51.03457453357562
+                  },
+                  "phase03": {
+                    "chrF++": 66.42226140161607,
+                    "BLEU": 51.03457453357562
+                  }
+                },
+                "exact_with_prediction": 0.09349593495934959
+              },
+              "student_v1_pytorch": {
+                "all": {
+                  "rows": 15252,
+                  "core9": {
+                    "chrF++": 66.54720958801619,
+                    "BLEU": 51.210707196159525
+                  },
+                  "phase03": {
+                    "chrF++": 66.54720958801619,
+                    "BLEU": 51.210707196159525
+                  }
+                },
+                "exact_with_prediction": 0.09382376081825335
+              }
+            }
+          }
+        },
+        "created_at_utc": "2026-12-10T21:18:19+00:00"
+      }
+    },
+    {
+      "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_general_validation.summary.json",
+      "sha256": "b9119e2f991a64089b082fe323f7751f171d44cb2ddd22b70339155a0fb7d2eb",
+      "content": {
+        "rows": 997,
+        "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+        "inputs": [
+          {
+            "input": "AppProduct/evidence/phase04/mt_export_q4r/vi_to_en_general_validation.predictions.jsonl",
+            "input_sha256": "71a3b24f235caf95da7e7b513ae14f369eb0cd4c2f853cf4fd10c1aca67a5ee6",
+            "direction": "vi_to_en",
+            "rows": 997,
+            "shards": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_general_validation.predictions.jsonl",
+            "sha256": "5ae4c48e254d30802ffc6fa468a5d0591a6fcc10080928bb210bf9127747ce37"
+          }
+        ],
+        "metric_config": {
+          "bleu": {
+            "effective_order": false,
+            "lowercase": false,
+            "tokenize": "none"
+          },
+          "cap_hit_policy": "record_and_score",
+          "chrf": {
+            "beta": 2,
+            "word_order": 2
+          },
+          "decoding": {
+            "do_sample": false,
+            "max_new_tokens": 391,
+            "num_beams": 1,
+            "use_cache": false
+          },
+          "directions": [
+            "en_to_vi",
+            "vi_to_en"
+          ],
+          "glossary_in_generation": false,
+          "primary_metric": "chrf++",
+          "review_ids_ref": "artifacts/phase02/r4-check-20261204-001/validation-review-ids.json",
+          "review_ids_sha256": "4d712a280ddf34464a3aadf571407217b58ad285443c0663b97df62df2f67f68",
+          "sacrebleu_version": "2.6.0"
+        },
+        "by_direction": {
+          "vi_to_en": {
+            "all": {
+              "uncapped_391": {
+                "rows": 997,
+                "core9": {
+                  "chrF++": 56.76353932534675,
+                  "BLEU": 27.562818929389973
+                },
+                "phase03": {
+                  "chrF++": 56.76353932534675,
+                  "BLEU": 27.562818929389973
+                }
+              },
+              "app_policy": {
+                "rows": 997,
+                "core9": {
+                  "chrF++": 56.76353932534675,
+                  "BLEU": 27.562818929389973
+                },
+                "phase03": {
+                  "chrF++": 56.76353932534675,
+                  "BLEU": 27.562818929389973
+                }
+              }
+            },
+            "cap": {
+              "rows": 997,
+              "over_app_cap": 0,
+              "cap_hit_391": 0,
+              "without_eos": 0,
+              "app_unfinished": 0
+            },
+            "timing": {
+              "ms_per_step": 29.905192674942025,
+              "ms_encoder_mean": 273.2103209628886,
+              "ms_per_sentence": {
+                "mean": 1152.7888465396188,
+                "p50": 1110.26,
+                "p95": 1786.8639999999998
+              },
+              "steps_mean": 29.41223671013039
+            },
+            "baselines": {
+              "student_v1_app_q4r": {
+                "all": {
+                  "rows": 997,
+                  "core9": {
+                    "chrF++": 46.09683458600215,
+                    "BLEU": 17.4388922365749
+                  },
+                  "phase03": {
+                    "chrF++": 46.09683458600215,
+                    "BLEU": 17.4388922365749
+                  }
+                },
+                "exact_with_prediction": 0.003009027081243731
+              },
+              "student_v1_pytorch": {
+                "all": {
+                  "rows": 997,
+                  "core9": {
+                    "chrF++": 46.19954555547699,
+                    "BLEU": 17.51729868539159
+                  },
+                  "phase03": {
+                    "chrF++": 46.19954555547699,
+                    "BLEU": 17.51729868539159
+                  }
+                },
+                "exact_with_prediction": 0.0020060180541624875
+              }
+            }
+          }
+        },
+        "created_at_utc": "2026-12-10T21:18:24+00:00"
+      }
+    },
+    {
+      "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_selection_validation.summary.json",
+      "sha256": "0b9df848cff33e127d5460f87f3813596cce842a538ff1e194ba23f5b0300067",
+      "content": {
+        "rows": 15252,
+        "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+        "inputs": [
+          {
+            "input": "AppProduct/evidence/phase04/mt_export_q4r/vi_to_en_selection_validation.predictions.jsonl",
+            "input_sha256": "369d8cade76e66a315af01f645073b8614a7c7309d53854e371dd6e034b1ae27",
+            "direction": "vi_to_en",
+            "rows": 15252,
+            "shards": 1
+          }
+        ],
+        "files": [
+          {
+            "path": "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_selection_validation.predictions.jsonl",
+            "sha256": "dafd584588b31994e054da4b4a4842bfe85659b20f235380937f980219a74d1a"
+          }
+        ],
+        "metric_config": {
+          "bleu": {
+            "effective_order": false,
+            "lowercase": false,
+            "tokenize": "none"
+          },
+          "cap_hit_policy": "record_and_score",
+          "chrf": {
+            "beta": 2,
+            "word_order": 2
+          },
+          "decoding": {
+            "do_sample": false,
+            "max_new_tokens": 391,
+            "num_beams": 1,
+            "use_cache": false
+          },
+          "directions": [
+            "en_to_vi",
+            "vi_to_en"
+          ],
+          "glossary_in_generation": false,
+          "primary_metric": "chrf++",
+          "review_ids_ref": "artifacts/phase02/r4-check-20261204-001/validation-review-ids.json",
+          "review_ids_sha256": "4d712a280ddf34464a3aadf571407217b58ad285443c0663b97df62df2f67f68",
+          "sacrebleu_version": "2.6.0"
+        },
+        "by_direction": {
+          "vi_to_en": {
+            "all": {
+              "uncapped_391": {
+                "rows": 15252,
+                "core9": {
+                  "chrF++": 56.00921110226148,
+                  "BLEU": 23.572309778455054
+                },
+                "phase03": {
+                  "chrF++": 56.00921110226148,
+                  "BLEU": 23.572309778455054
+                }
+              },
+              "app_policy": {
+                "rows": 15252,
+                "core9": {
+                  "chrF++": 56.084130059812296,
+                  "BLEU": 23.65413140584341
+                },
+                "phase03": {
+                  "chrF++": 56.084130059812296,
+                  "BLEU": 23.65413140584341
+                }
+              }
+            },
+            "cap": {
+              "rows": 15252,
+              "over_app_cap": 13,
+              "cap_hit_391": 12,
+              "without_eos": 12,
+              "app_unfinished": 13
+            },
+            "timing": {
+              "ms_per_step": 29.37052689836119,
+              "ms_encoder_mean": 166.31413978494624,
+              "ms_per_sentence": {
+                "mean": 729.9867820613689,
+                "p50": 716.3050000000001,
+                "p95": 1304.493
+              },
+              "steps_mean": 19.191778127458694
+            },
+            "baselines": {
+              "student_v1_app_q4r": {
+                "all": {
+                  "rows": 15252,
+                  "core9": {
+                    "chrF++": 61.31162110298494,
+                    "BLEU": 36.30157237388164
+                  },
+                  "phase03": {
+                    "chrF++": 61.31162110298494,
+                    "BLEU": 36.30157237388164
+                  }
+                },
+                "exact_with_prediction": 0.06595856281143457
+              },
+              "student_v1_pytorch": {
+                "all": {
+                  "rows": 15252,
+                  "core9": {
+                    "chrF++": 61.30055256774961,
+                    "BLEU": 36.29519808936608
+                  },
+                  "phase03": {
+                    "chrF++": 61.30055256774961,
+                    "BLEU": 36.29519808936608
+                  }
+                },
+                "exact_with_prediction": 0.06648308418568057
+              }
+            }
+          }
+        },
+        "created_at_utc": "2026-12-10T21:18:50+00:00"
+      }
+    },
+    {
+      "path": "AppProduct/evidence/phase04/mt_core9_variants/summary.json",
+      "sha256": "a88bf04ccc1fc064042f645142138e320da082286695fc27183d7dfc0dbd9a42",
+      "content": {
+        "systems": {
+          "hf_fp32": {
+            "meta": {
+              "kind": "hf",
+              "dtype": "float32",
+              "device": "cpu",
+              "loader": "like core9.phase03.model_io.load_local_cpu + float()",
+              "decoding": {
+                "do_sample": false,
+                "max_new_tokens": 391,
+                "num_beams": 1,
+                "use_cache": false
+              },
+              "torch_threads": 12,
+              "rows": 400,
+              "seconds": 609.0,
+              "runtime": {
+                "onnxruntime": "1.30.0",
+                "python": "3.14.7",
+                "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+                "logical_cpus": 16
+              },
+              "created_at_utc": "2026-12-10T15:41:52+00:00"
+            },
+            "predictions_sha256": "369ebab8553a9fa90e23458b3b6b07d4cc819fdb2006e96273867eb8153137f9",
+            "by_direction": {
+              "en_to_vi": {
+                "all": {
+                  "uncapped_391": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 53.80529338631514,
+                      "BLEU": 31.120154748118434
+                    },
+                    "phase03": {
+                      "chrF++": 53.80529338631514,
+                      "BLEU": 31.120154748118434
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 53.80529338631514,
+                      "BLEU": 31.120154748118434
+                    },
+                    "phase03": {
+                      "chrF++": 53.80529338631514,
+                      "BLEU": 31.120154748118434
+                    }
+                  }
+                },
+                "general_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 51.81708245621981,
+                      "BLEU": 27.557010351302207
+                    },
+                    "phase03": {
+                      "chrF++": 51.81708245621981,
+                      "BLEU": 27.557010351302207
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 51.81708245621981,
+                      "BLEU": 27.557010351302207
+                    },
+                    "phase03": {
+                      "chrF++": 51.81708245621981,
+                      "BLEU": 27.557010351302207
+                    }
+                  }
+                },
+                "selection_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 57.70610270539693,
+                      "BLEU": 38.10390886178747
+                    },
+                    "phase03": {
+                      "chrF++": 57.70610270539693,
+                      "BLEU": 38.10390886178747
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 57.70610270539693,
+                      "BLEU": 38.10390886178747
+                    },
+                    "phase03": {
+                      "chrF++": 57.70610270539693,
+                      "BLEU": 38.10390886178747
+                    }
+                  }
+                },
+                "cap": {
+                  "rows": 200,
+                  "over_app_cap": 0,
+                  "cap_hit_391": 0,
+                  "without_eos": 0,
+                  "app_unfinished": 0
+                },
+                "timing": {
+                  "ms_per_step": 60.51052782012195,
+                  "ms_encoder_mean": 0.0,
+                  "ms_per_sentence": {
+                    "mean": 1587.79625,
+                    "p50": 1298.31,
+                    "p95": 3303.1759999999986
+                  },
+                  "steps_mean": 26.24
+                },
+                "baselines": {
+                  "student_v1_app_q4r": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 56.05365826702315,
+                        "BLEU": 35.61727584801871
+                      },
+                      "phase03": {
+                        "chrF++": 56.05365826702315,
+                        "BLEU": 35.61727584801871
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 50.25845111051422,
+                        "BLEU": 26.736837904096276
+                      },
+                      "phase03": {
+                        "chrF++": 50.25845111051422,
+                        "BLEU": 26.736837904096276
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 67.48433653566902,
+                        "BLEU": 52.35139852188317
+                      },
+                      "phase03": {
+                        "chrF++": 67.48433653566902,
+                        "BLEU": 52.35139852188317
+                      }
+                    },
+                    "exact_with_prediction": 0.055
+                  },
+                  "student_v1_pytorch": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 55.52893078218536,
+                        "BLEU": 35.147208002874635
+                      },
+                      "phase03": {
+                        "chrF++": 55.52893078218536,
+                        "BLEU": 35.147208002874635
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 49.68132383320285,
+                        "BLEU": 26.33938986859669
+                      },
+                      "phase03": {
+                        "chrF++": 49.68132383320285,
+                        "BLEU": 26.33938986859669
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 67.09082834479264,
+                        "BLEU": 51.768033245503325
+                      },
+                      "phase03": {
+                        "chrF++": 67.09082834479264,
+                        "BLEU": 51.768033245503325
+                      }
+                    },
+                    "exact_with_prediction": 0.05
+                  }
+                }
+              },
+              "vi_to_en": {
+                "all": {
+                  "uncapped_391": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 56.42571301123881,
+                      "BLEU": 24.761289320247474
+                    },
+                    "phase03": {
+                      "chrF++": 56.42571301123881,
+                      "BLEU": 24.761289320247474
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 56.42571301123881,
+                      "BLEU": 24.761289320247474
+                    },
+                    "phase03": {
+                      "chrF++": 56.42571301123881,
+                      "BLEU": 24.761289320247474
+                    }
+                  }
+                },
+                "general_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.518354370718896,
+                      "BLEU": 25.493800941219654
+                    },
+                    "phase03": {
+                      "chrF++": 56.518354370718896,
+                      "BLEU": 25.493800941219654
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.518354370718896,
+                      "BLEU": 25.493800941219654
+                    },
+                    "phase03": {
+                      "chrF++": 56.518354370718896,
+                      "BLEU": 25.493800941219654
+                    }
+                  }
+                },
+                "selection_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.240449915687286,
+                      "BLEU": 22.85156344520224
+                    },
+                    "phase03": {
+                      "chrF++": 56.240449915687286,
+                      "BLEU": 22.85156344520224
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.240449915687286,
+                      "BLEU": 22.85156344520224
+                    },
+                    "phase03": {
+                      "chrF++": 56.240449915687286,
+                      "BLEU": 22.85156344520224
+                    }
+                  }
+                },
+                "cap": {
+                  "rows": 200,
+                  "over_app_cap": 0,
+                  "cap_hit_391": 0,
+                  "without_eos": 0,
+                  "app_unfinished": 0
+                },
+                "timing": {
+                  "ms_per_step": 57.99568697729988,
+                  "ms_encoder_mean": 0.0,
+                  "ms_per_sentence": {
+                    "mean": 1456.2716999999998,
+                    "p50": 1229.875,
+                    "p95": 3024.386499999996
+                  },
+                  "steps_mean": 25.11
+                },
+                "baselines": {
+                  "student_v1_app_q4r": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 51.41597137381291,
+                        "BLEU": 23.443442079483546
+                      },
+                      "phase03": {
+                        "chrF++": 51.41597137381291,
+                        "BLEU": 23.443442079483546
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 45.663039496299014,
+                        "BLEU": 16.078551010385556
+                      },
+                      "phase03": {
+                        "chrF++": 45.663039496299014,
+                        "BLEU": 16.078551010385556
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 63.544906372952646,
+                        "BLEU": 38.750191456776975
+                      },
+                      "phase03": {
+                        "chrF++": 63.544906372952646,
+                        "BLEU": 38.750191456776975
+                      }
+                    },
+                    "exact_with_prediction": 0.025
+                  },
+                  "student_v1_pytorch": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 51.19830221009338,
+                        "BLEU": 22.428159518178568
+                      },
+                      "phase03": {
+                        "chrF++": 51.19830221009338,
+                        "BLEU": 22.428159518178568
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 45.65049853623608,
+                        "BLEU": 15.447837809039651
+                      },
+                      "phase03": {
+                        "chrF++": 45.65049853623608,
+                        "BLEU": 15.447837809039651
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 62.878243794111754,
+                        "BLEU": 36.89368396552875
+                      },
+                      "phase03": {
+                        "chrF++": 62.878243794111754,
+                        "BLEU": 36.89368396552875
+                      }
+                    },
+                    "exact_with_prediction": 0.025
+                  }
+                }
+              }
+            }
+          },
+          "q44_b16c": {
+            "meta": {
+              "kind": "onnx",
+              "path": "AppProduct/.cache/mt/core9/q44_b16c.onnx",
+              "bytes": 360004238,
+              "sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+              "build": {
+                "candidate": "Core 9th A10/10 (a10-10-20261207-001)",
+                "model_safetensors_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+                "variant": "q44",
+                "block": 16,
+                "clip": true,
+                "accuracy_level": 4,
+                "quantization": {
+                  "linear": [
+                    {
+                      "bits": 4,
+                      "block_size": 16
+                    },
+                    {
+                      "bits": 4,
+                      "block_size": 16
+                    }
+                  ],
+                  "lm_head": [
+                    {
+                      "bits": 4,
+                      "block_size": 16
+                    },
+                    {
+                      "bits": 4,
+                      "block_size": 16
+                    }
+                  ],
+                  "embedding_lookup": [
+                    {
+                      "bits": 8,
+                      "block_size": 64
+                    }
+                  ]
+                }
+              },
+              "intra_op_threads": 2,
+              "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+              "rows": 400,
+              "seconds": 217.5,
+              "runtime": {
+                "onnxruntime": "1.30.0",
+                "python": "3.14.7",
+                "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+                "logical_cpus": 16
+              },
+              "created_at_utc": "2026-12-10T16:56:07+00:00"
+            },
+            "predictions_sha256": "7c546822c6c801b3abe360b6a22564213c20a89f1d159033581c7e67f911b5d7",
+            "by_direction": {
+              "en_to_vi": {
+                "all": {
+                  "uncapped_391": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 53.830974420622624,
+                      "BLEU": 31.26180963376961
+                    },
+                    "phase03": {
+                      "chrF++": 53.830974420622624,
+                      "BLEU": 31.26180963376961
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 53.830974420622624,
+                      "BLEU": 31.26180963376961
+                    },
+                    "phase03": {
+                      "chrF++": 53.830974420622624,
+                      "BLEU": 31.26180963376961
+                    }
+                  }
+                },
+                "general_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 51.866384582855616,
+                      "BLEU": 27.921077403570447
+                    },
+                    "phase03": {
+                      "chrF++": 51.866384582855616,
+                      "BLEU": 27.921077403570447
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 51.866384582855616,
+                      "BLEU": 27.921077403570447
+                    },
+                    "phase03": {
+                      "chrF++": 51.866384582855616,
+                      "BLEU": 27.921077403570447
+                    }
+                  }
+                },
+                "selection_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 57.68562920875322,
+                      "BLEU": 37.85569524183835
+                    },
+                    "phase03": {
+                      "chrF++": 57.68562920875322,
+                      "BLEU": 37.85569524183835
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 57.68562920875322,
+                      "BLEU": 37.85569524183835
+                    },
+                    "phase03": {
+                      "chrF++": 57.68562920875322,
+                      "BLEU": 37.85569524183835
+                    }
+                  }
+                },
+                "cap": {
+                  "rows": 200,
+                  "over_app_cap": 0,
+                  "cap_hit_391": 0,
+                  "without_eos": 0,
+                  "app_unfinished": 0
+                },
+                "timing": {
+                  "ms_per_step": 16.91421353670162,
+                  "ms_encoder_mean": 103.0859,
+                  "ms_per_sentence": {
+                    "mean": 546.6610000000001,
+                    "p50": 522.605,
+                    "p95": 1010.9894999999997
+                  },
+                  "steps_mean": 26.225
+                },
+                "exact_vs_hf": {
+                  "rows": 200,
+                  "uncapped_391": 0.795,
+                  "app_policy": 0.795,
+                  "ids_equal": 0.795
+                },
+                "chrf_delta_vs_hf": {
+                  "policy": "app_policy",
+                  "delta": 0.02568103430748181,
+                  "ci95": [
+                    -0.3255465428291293,
+                    0.3932986269237408
+                  ],
+                  "resamples": 1000,
+                  "seed": 0
+                },
+                "baselines": {
+                  "student_v1_app_q4r": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 56.05365826702315,
+                        "BLEU": 35.61727584801871
+                      },
+                      "phase03": {
+                        "chrF++": 56.05365826702315,
+                        "BLEU": 35.61727584801871
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 50.25845111051422,
+                        "BLEU": 26.736837904096276
+                      },
+                      "phase03": {
+                        "chrF++": 50.25845111051422,
+                        "BLEU": 26.736837904096276
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 67.48433653566902,
+                        "BLEU": 52.35139852188317
+                      },
+                      "phase03": {
+                        "chrF++": 67.48433653566902,
+                        "BLEU": 52.35139852188317
+                      }
+                    },
+                    "exact_with_prediction": 0.055
+                  },
+                  "student_v1_pytorch": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 55.52893078218536,
+                        "BLEU": 35.147208002874635
+                      },
+                      "phase03": {
+                        "chrF++": 55.52893078218536,
+                        "BLEU": 35.147208002874635
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 49.68132383320285,
+                        "BLEU": 26.33938986859669
+                      },
+                      "phase03": {
+                        "chrF++": 49.68132383320285,
+                        "BLEU": 26.33938986859669
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 67.09082834479264,
+                        "BLEU": 51.768033245503325
+                      },
+                      "phase03": {
+                        "chrF++": 67.09082834479264,
+                        "BLEU": 51.768033245503325
+                      }
+                    },
+                    "exact_with_prediction": 0.05
+                  }
+                },
+                "teacher_forced_vs_hf": {
+                  "steps": 5248,
+                  "top1_agree": 0.9908536585365854,
+                  "mean_logp_hf_token": -0.22078429649390244,
+                  "mean_abs_dlogp_vs_fp32": 0.010940403772865854
+                }
+              },
+              "vi_to_en": {
+                "all": {
+                  "uncapped_391": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 56.2442656355507,
+                      "BLEU": 24.36711961733975
+                    },
+                    "phase03": {
+                      "chrF++": 56.2442656355507,
+                      "BLEU": 24.36711961733975
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 200,
+                    "core9": {
+                      "chrF++": 56.2442656355507,
+                      "BLEU": 24.36711961733975
+                    },
+                    "phase03": {
+                      "chrF++": 56.2442656355507,
+                      "BLEU": 24.36711961733975
+                    }
+                  }
+                },
+                "general_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.323125786419524,
+                      "BLEU": 25.1358874765334
+                    },
+                    "phase03": {
+                      "chrF++": 56.323125786419524,
+                      "BLEU": 25.1358874765334
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.323125786419524,
+                      "BLEU": 25.1358874765334
+                    },
+                    "phase03": {
+                      "chrF++": 56.323125786419524,
+                      "BLEU": 25.1358874765334
+                    }
+                  }
+                },
+                "selection_validation": {
+                  "uncapped_391": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.08790485216416,
+                      "BLEU": 22.403787483632016
+                    },
+                    "phase03": {
+                      "chrF++": 56.08790485216416,
+                      "BLEU": 22.403787483632016
+                    }
+                  },
+                  "app_policy": {
+                    "rows": 100,
+                    "core9": {
+                      "chrF++": 56.08790485216416,
+                      "BLEU": 22.403787483632016
+                    },
+                    "phase03": {
+                      "chrF++": 56.08790485216416,
+                      "BLEU": 22.403787483632016
+                    }
+                  }
+                },
+                "cap": {
+                  "rows": 200,
+                  "over_app_cap": 0,
+                  "cap_hit_391": 0,
+                  "without_eos": 0,
+                  "app_unfinished": 0
+                },
+                "timing": {
+                  "ms_per_step": 16.681224611708483,
+                  "ms_encoder_mean": 121.1498,
+                  "ms_per_sentence": {
+                    "mean": 540.0154,
+                    "p50": 510.755,
+                    "p95": 1003.3024999999999
+                  },
+                  "steps_mean": 25.11
+                },
+                "exact_vs_hf": {
+                  "rows": 200,
+                  "uncapped_391": 0.8,
+                  "app_policy": 0.8,
+                  "ids_equal": 0.8
+                },
+                "chrf_delta_vs_hf": {
+                  "policy": "app_policy",
+                  "delta": -0.18144737568811564,
+                  "ci95": [
+                    -0.5795927467424875,
+                    0.16882871516402317
+                  ],
+                  "resamples": 1000,
+                  "seed": 0
+                },
+                "baselines": {
+                  "student_v1_app_q4r": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 51.41597137381291,
+                        "BLEU": 23.443442079483546
+                      },
+                      "phase03": {
+                        "chrF++": 51.41597137381291,
+                        "BLEU": 23.443442079483546
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 45.663039496299014,
+                        "BLEU": 16.078551010385556
+                      },
+                      "phase03": {
+                        "chrF++": 45.663039496299014,
+                        "BLEU": 16.078551010385556
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 63.544906372952646,
+                        "BLEU": 38.750191456776975
+                      },
+                      "phase03": {
+                        "chrF++": 63.544906372952646,
+                        "BLEU": 38.750191456776975
+                      }
+                    },
+                    "exact_with_prediction": 0.025
+                  },
+                  "student_v1_pytorch": {
+                    "all": {
+                      "rows": 200,
+                      "core9": {
+                        "chrF++": 51.19830221009338,
+                        "BLEU": 22.428159518178568
+                      },
+                      "phase03": {
+                        "chrF++": 51.19830221009338,
+                        "BLEU": 22.428159518178568
+                      }
+                    },
+                    "general_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 45.65049853623608,
+                        "BLEU": 15.447837809039651
+                      },
+                      "phase03": {
+                        "chrF++": 45.65049853623608,
+                        "BLEU": 15.447837809039651
+                      }
+                    },
+                    "selection_validation": {
+                      "rows": 100,
+                      "core9": {
+                        "chrF++": 62.878243794111754,
+                        "BLEU": 36.89368396552875
+                      },
+                      "phase03": {
+                        "chrF++": 62.878243794111754,
+                        "BLEU": 36.89368396552875
+                      }
+                    },
+                    "exact_with_prediction": 0.025
+                  }
+                },
+                "teacher_forced_vs_hf": {
+                  "steps": 5022,
+                  "top1_agree": 0.9912385503783353,
+                  "mean_logp_hf_token": -0.26060824113898845,
+                  "mean_abs_dlogp_vs_fp32": 0.012368713659896455
+                }
+              }
+            }
+          }
+        },
+        "student_v1": {
+          "student_v1_pytorch": {
+            "en_to_vi": {
+              "all": {
+                "rows": 200,
+                "core9": {
+                  "chrF++": 55.52893078218536,
+                  "BLEU": 35.147208002874635
+                },
+                "phase03": {
+                  "chrF++": 55.52893078218536,
+                  "BLEU": 35.147208002874635
+                }
+              },
+              "general_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 49.68132383320285,
+                  "BLEU": 26.33938986859669
+                },
+                "phase03": {
+                  "chrF++": 49.68132383320285,
+                  "BLEU": 26.33938986859669
+                }
+              },
+              "selection_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 67.09082834479264,
+                  "BLEU": 51.768033245503325
+                },
+                "phase03": {
+                  "chrF++": 67.09082834479264,
+                  "BLEU": 51.768033245503325
+                }
+              }
+            },
+            "vi_to_en": {
+              "all": {
+                "rows": 200,
+                "core9": {
+                  "chrF++": 51.19830221009338,
+                  "BLEU": 22.428159518178568
+                },
+                "phase03": {
+                  "chrF++": 51.19830221009338,
+                  "BLEU": 22.428159518178568
+                }
+              },
+              "general_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 45.65049853623608,
+                  "BLEU": 15.447837809039651
+                },
+                "phase03": {
+                  "chrF++": 45.65049853623608,
+                  "BLEU": 15.447837809039651
+                }
+              },
+              "selection_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 62.878243794111754,
+                  "BLEU": 36.89368396552875
+                },
+                "phase03": {
+                  "chrF++": 62.878243794111754,
+                  "BLEU": 36.89368396552875
+                }
+              }
+            }
+          },
+          "student_v1_app_q4r": {
+            "en_to_vi": {
+              "all": {
+                "rows": 200,
+                "core9": {
+                  "chrF++": 56.05365826702315,
+                  "BLEU": 35.61727584801871
+                },
+                "phase03": {
+                  "chrF++": 56.05365826702315,
+                  "BLEU": 35.61727584801871
+                }
+              },
+              "general_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 50.25845111051422,
+                  "BLEU": 26.736837904096276
+                },
+                "phase03": {
+                  "chrF++": 50.25845111051422,
+                  "BLEU": 26.736837904096276
+                }
+              },
+              "selection_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 67.48433653566902,
+                  "BLEU": 52.35139852188317
+                },
+                "phase03": {
+                  "chrF++": 67.48433653566902,
+                  "BLEU": 52.35139852188317
+                }
+              }
+            },
+            "vi_to_en": {
+              "all": {
+                "rows": 200,
+                "core9": {
+                  "chrF++": 51.41597137381291,
+                  "BLEU": 23.443442079483546
+                },
+                "phase03": {
+                  "chrF++": 51.41597137381291,
+                  "BLEU": 23.443442079483546
+                }
+              },
+              "general_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 45.663039496299014,
+                  "BLEU": 16.078551010385556
+                },
+                "phase03": {
+                  "chrF++": 45.663039496299014,
+                  "BLEU": 16.078551010385556
+                }
+              },
+              "selection_validation": {
+                "rows": 100,
+                "core9": {
+                  "chrF++": 63.544906372952646,
+                  "BLEU": 38.750191456776975
+                },
+                "phase03": {
+                  "chrF++": 63.544906372952646,
+                  "BLEU": 38.750191456776975
+                }
+              }
+            }
+          }
+        },
+        "metric_config": {
+          "core9": {
+            "bleu": {
+              "effective_order": false,
+              "lowercase": false,
+              "tokenize": "none"
+            },
+            "cap_hit_policy": "record_and_score",
+            "chrf": {
+              "beta": 2,
+              "word_order": 2
+            },
+            "decoding": {
+              "do_sample": false,
+              "max_new_tokens": 391,
+              "num_beams": 1,
+              "use_cache": false
+            },
+            "directions": [
+              "en_to_vi",
+              "vi_to_en"
+            ],
+            "glossary_in_generation": false,
+            "primary_metric": "chrf++",
+            "review_ids_ref": "artifacts/phase02/r4-check-20261204-001/validation-review-ids.json",
+            "review_ids_sha256": "4d712a280ddf34464a3aadf571407217b58ad285443c0663b97df62df2f67f68",
+            "sacrebleu_version": "2.6.0",
+            "source": "Core/local_experiments/9th core/jobs/phase03/a10-10-20261207-001/test/report.json protocol.metric_config",
+            "signatures": {
+              "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+              "BLEU": "nrefs:1|case:mixed|eff:no|tok:none|smooth:exp|version:2.6.0"
+            }
+          },
+          "phase03": "core_mt.metrics.score_predictions (Core/src/core_mt/metrics.py)"
+        },
+        "recorded_model_in_summary": true
+      }
+    }
+  ],
+  "decoding": {
+    "strategy": "greedy",
+    "max_new_tokens": 391,
+    "app_cap": "min(391, 2 x source ids + 20)",
+    "decoder": "tools/mt/t5_ref.py greedy (Kotlin T5Translator is its port)"
+  },
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "created_at_utc": "2026-12-10T21:18:54+00:00"
+}

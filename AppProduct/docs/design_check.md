@@ -83,10 +83,16 @@ Hash chính xác của từng file: `artifacts.lock.json`.
 | espeak-ng-data | chỉ giữ từ điển vi và en | 0.95 MB (bản đủ 18 MB) | GPL-3.0 |
 | Khử nhiễu (chỉ TN-02) | `gtcrn_simple.onnx`: bỏ khỏi APK ngày 2026-10-23 vì app không nạp | 0.54 MB | MIT |
 | MT | Main-Core Phase 03 (Student MarianMT), `assets/mt/` theo `mt_package_v2` | 2 × 82,5 MB (4-bit, lớp đầu ra 4+4 bit; 8-bit 91 MB đến 2026-10-08) | Apache-2.0 (OPUS-MT) + giới hạn sử dụng OpenRAIL (chưng cất từ EnViT5) |
+| MT từ 2026-12-11 (DR-11) | Student v2 = Core 9th A10/10 (T5, một model cho cả hai chiều), `assets/mt/` theo `mt_package_v3` | 360,0 MB (`q44_b16c`: Linear và lớp đầu ra 4+4 bit, khối 16); cả gói v3 362,4 MB | OpenRAIL (dẫn xuất từ EnViT5 của VietAI) |
 
 Ngày 2026-10-01 (người dùng yêu cầu app nhẹ hơn): đổi STT VI sang bản 30M, TTS sang int8, bỏ `noCompress` → asset 118.2 MB, APK release arm64: offline 104.2 MB, dev 120.4 MB (trước: 272.9 / 290.4 MB bản debug). Đo ở M-pre: asset 250.2 MB (260 file); thư viện native trong AAR (chưa nén)
 24.2 MB cho arm64-v8a, 27.4 MB cho x86_64. Kích thước APK thật đo bằng
 `tools/check_apk.py` (2026-10-23, có gói MT q4r): arm64-v8a 295 432 225 byte, x86_64 304 979 725 byte.
+
+Ngày 2026-12-11 (gói MT v3, DR-11): APK release arm64-v8a 521 021 101 byte (≈ 521 MB), x86_64 531 125 654 byte
+(≈ 531 MB). Model MT nay 360,0 MB và `mt/model.onnx` được lưu không nén (`noCompress` chỉ cho file này;
+`check_apk.py` báo lỗi nếu bị nén) để app ánh xạ thẳng từ APK: APK lớn hơn khoảng 50 MB so với nén, nhưng sau khi
+cài không phải chép thêm 360 MB ra bộ nhớ trong.
 
 ### 3.3 Giá trị khởi điểm (ghi vào mọi evidence, tinh chỉnh bằng TN)
 
@@ -143,6 +149,14 @@ Chi tiết: [contracts/mt_package_v2.md](contracts/mt_package_v2.md) (thay bản
 Core Phase 03 đã freeze Student MarianMT làm Main-Core cả hai chiều
 (`evidence/phase03/main_core_decision.json`, commit `50fb865`); README Phase 04 của Core giao
 việc convert, lượng tử hoá, đo cho phía app.
+
+**2026-12-11, Student v2 (DR-11):** Core 9th (commit `acd86f5`, run `a10-10-20261207-001`) bàn giao A10/10 qua
+`handoff/phase04-handoff.json`: teacher (EnViT5 tinh chỉnh một LoRA chung cho hai chiều) giảm từ 12/12 xuống 10/10
+block, không train lại. App đổi sang gói v3 ([contracts/mt_package_v3.md](contracts/mt_package_v3.md)): một model T5
+cho cả hai chiều, tiền tố đầu vào `"en: "`/`"vi: "`, greedy `max_new_tokens` 391, bỏ tiền tố đầu ra `vi:`/`en:`.
+Chạm giới hạn R10 (`min(391, 2 × số id nguồn + 20)`) mà chưa có `</s>` thì app ghi chú "Bản dịch có thể chưa hết…"
+và ghi nhật ký rule, không sửa bản dịch. Glossary Core 9 (v50/r02, bản tạm) chỉ tra trên bản dịch để hiển thị ở màn
+Dịch nhanh, không đưa vào đầu vào dịch. Các ý dưới đây ghi gói v2 (Student v1); app vẫn đọc được gói v2.
 
 - Kiểm `sha256_tree` của hai checkpoint theo thuật toán của Core: khớp decision.
 - Graph ONNX tự dựng từ trọng số (encoder + 1 bước decoder có KV-cache trong một file, embedding
@@ -258,7 +272,9 @@ việc convert, lượng tử hoá, đo cho phía app.
       mình "production" (VI→EN) → "Performion", "database connection pool" → "database concept pool",
       "https://example.com/docs?page=2" → "Telecom.com/docs?page=2", "NullPointerException" → "NullPoiterExcetion",
       "git commit -m …" → "git cam kết -m …". "không" (VI→EN) cho "No, no, no, …" lặp tới hết 512 token; app chỉ ra
-      "none" nhờ giới hạn độ dài R10 và gộp lặp R11.
+      "none" nhờ giới hạn độ dài R10 và gộp lặp R11. Ghi chú 2026-12-11: ý này viết khi chưa có Student v2, các đầu ra
+      trên là của Student v1; kết quả của Student v2 (Core 9th A10/10) trên cùng bộ case ở
+      `evidence/phase04/mt_rules_v1_core9/` (DR-11 §10).
     - Đề xuất cho Core: khi train Student, thêm câu có tên công nghệ ở nhiều cách viết (chữ thường, chỉ hoa chữ
       đầu), thêm literal kỹ thuật (URL, email, code, lệnh) cần chép nguyên, thêm từ giao tiếp ngắn, và thêm chỉ số
       "giữ thuật ngữ / giữ literal" vào bộ đánh giá. Danh sách thuật ngữ và câu mẫu có trong
@@ -268,8 +284,12 @@ việc convert, lượng tử hoá, đo cho phía app.
 
 1. ~~Gói MT dùng model nào?~~ Đã trả lời bằng Phase 03: Student MarianMT (2 × 91 MB sau
    lượng tử hoá; RAM đo trên AVD 657 MB PSS khi đủ 4 model giọng nói + 2 model dịch).
+   Student v2 (2026-12-11, DR-11): Core 9th A10/10, một model T5 360,0 MB cho cả hai chiều.
 2. ~~Student có giữ tiền tố `en:` / `vi:`?~~ Không: `>>vie<<` cho EN→VI, tokenizer Marian.
+   Student v2 (2026-12-11, DR-11): có, `"en: "` cho EN→VI, `"vi: "` cho VI→EN; app bỏ `vi:`/`en:` ở đầu bản dịch.
 3. ~~`max_input_tokens`?~~ 512 (vị trí của Marian); app tách đoạn khi dài hơn 500 `source_ids` (R09).
+   Student v2 (2026-12-11, DR-11): Core đã đánh giá nguồn tới 605 token trên test (`max_input_tokens` 605 trong gói
+   v3); app vẫn tách đoạn khi dài hơn 500 `source_ids` (R09).
 4. Golden file lấy từ IT Validation: anh đồng ý không? Bao nhiêu dòng, ai sinh?
 5. MT có chịu được text kiểu STT (không dấu câu, chữ thường trừ chữ đầu, số đọc
    thành chữ) không? Phase 03 có tăng cường dữ liệu kiểu này không?
@@ -286,5 +306,7 @@ việc convert, lượng tử hoá, đo cho phía app.
 | Chuyển hai adapter LoRA, `it_en_vi`, `general_validation_en_vi` cho Đạt (kiểm `sha256_tree`) | anh | … |
 | Quyết định các đề xuất ở mục 7 | anh | … |
 | Rà `mt_package_v2` và số đo `evidence/phase04/mt_export_q8/` | anh | … |
+| Rà hợp đồng `mt_package_v3`, DR-11 (Student v2 trên app) và số đo `evidence/phase04/mt_core9_variants/`, `mt_core9_q44_b16c/` | anh | … |
+| Gửi file validation/test JSONL của Core 9 để chấm Student v2 trên app bằng `t5_ref.py eval` (DR-11 §9) | anh | … |
 | Đo tốc độ, RAM trên máy thật (arm64) | Đạt | Phase 05 |
 | Cập nhật tài liệu này | Đạt | M8 |

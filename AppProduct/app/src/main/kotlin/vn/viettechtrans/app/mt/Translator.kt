@@ -36,6 +36,31 @@ data class TranslationResult(
     val repeatCleanupApplied: Boolean = false,
     /** Token ids of every source segment (policy §8 evidence: source_ids). */
     val sourceIds: List<IntArray> = emptyList(),
+    /**
+     * R10 (greedy packages, mt_package_v3.md §6): at least one segment reached the length limit before the model
+     * produced EOS, so the translation may be cut short. The text is never completed or trimmed (R11 still applies).
+     */
+    val unfinished: Boolean = false,
+    /**
+     * Characters of the source the engine's tokenizer cannot read (`<unk>`), as typed, distinct: no output can contain
+     * them (T5: [vn.viettechtrans.app.mt.t5.T5Tokenizer.unreadable]). R12 names them when a lost literal holds one.
+     * Empty when the engine does not report it (Marian).
+     */
+    val unreadable: List<String> = emptyList(),
+    /**
+     * The part of [unreadable] that loses more than marks that only change drawing (emoji style, keycap frame of "2️⃣",
+     * ZWJ): the model still reads the 2 of "2️⃣". R08 flags the ones that carry meaning
+     * ([vn.viettechtrans.app.mt.rules.TextRules.unreadableSymbols]).
+     */
+    val unreadableContent: List<String> = unreadable,
+    /**
+     * Characters of the source the tokenizer reads as other characters, as typed, distinct: "…" is read as "...", "²"
+     * as "2", a zero-width space as a space. No output can contain them as typed, so R12 names them too when a lost
+     * literal holds one (`fetch(…)`). The meaning mostly stays, except for a superscript or subscript after a digit
+     * ("2³²" read as "232"), which R08 flags ([vn.viettechtrans.app.mt.rules.TextRules.rewrittenNumbers]). Empty when
+     * the engine does not report it (Marian).
+     */
+    val rewritten: List<String> = emptyList(),
 )
 
 sealed class MtException(message: String, cause: Throwable? = null) : Exception(message, cause) {
@@ -62,4 +87,11 @@ interface Translator : AutoCloseable {
 
     /** Free native memory for [directions] (RAM policy). */
     fun release(directions: Set<Direction>)
+
+    /**
+     * Strings the engine's tokenizer reads as control tokens wherever they occur, also inside the user's text (Hugging
+     * Face default, as Core evaluated), so the model never sees them as characters and no output can contain them.
+     * MtStep names them when R12 rejects an output that lost one, since retrying cannot help.
+     */
+    val controlTokens: Set<String> get() = emptySet()
 }

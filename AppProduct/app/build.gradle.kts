@@ -68,7 +68,13 @@ android {
 
     // Model assets stay compressed in the APK (−35 MB, 2026-10-01: user asked for a smaller
     // app); they are inflated once per load, in the background, after the UI is shown.
-    // The 8-bit MT graphs only shrink 7% but follow the same rule.
+    // Exception (DR-11): the Student v2 MT graph (mt/model.onnx, 360 MB) is stored uncompressed.
+    // Deflate only saves ~15% on it, and a compressed copy could not be memory-mapped: the app
+    // would have to keep a second 360 MB copy in its storage. Stored, it is mapped straight from
+    // the APK (T5Translator), so the installed app is about 300 MB smaller.
+    androidResources {
+        noCompress += "mt/model.onnx"
+    }
 
     packaging {
         jniLibs {
@@ -82,8 +88,14 @@ android {
         // Robolectric UI smoke tests on the JVM need merged resources.
         unitTests.isIncludeAndroidResources = true
         // -Pvtt.rulesEvidence=<dir>: TextRulesCalibrationTest also writes its Validation rates there (DR-07 §16).
+        // -Pvtt.rulesData=q4r|core9: the packaged outputs it checks (Student v1 q4r by default, Student v2 q44_b16c).
         unitTests.all { test ->
+            // Gradle's 512 MB default is too small for one JVM running the T5 parity fixtures (15k tokenizer rows and
+            // the package tokenizer stay loaded for their classes) and then the Robolectric smoke tests: the full
+            // suite hit "Java heap space" in AppSmokeTest (2026-12-11). The app itself uses ~15 MB of Java heap.
+            test.maxHeapSize = "2g"
             (project.findProperty("vtt.rulesEvidence") as String?)?.let { test.systemProperty("vtt.rulesEvidence", file(it).absolutePath) }
+            (project.findProperty("vtt.rulesData") as String?)?.let { test.systemProperty("vtt.rulesData", it) }
         }
     }
 }

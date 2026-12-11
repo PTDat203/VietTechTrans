@@ -44,8 +44,11 @@ adb pull /sdcard/Android/data/vn.viettechtrans.app/files/evidence/<run-id> evide
 
 | Thư mục | Nội dung |
 |---|---|
-| `phase04/mt_export_q8`, `mt_export_q4b16c`, `mt_export_q4r`, `mt_length_cap` | Chất lượng gói MT sau khi chuyển ONNX (DR-07) |
-| `phase04/mt_term_protect`, `mt_rules_v1`, `mt_rules_v1_cohort` | Rule dịch text v1 (DR-07 §15–16) |
+| `phase04/mt_export_q8`, `mt_export_q4b16c`, `mt_export_q4r`, `mt_length_cap` | Student v1 (MarianMT): chất lượng gói MT sau khi chuyển ONNX (DR-07) |
+| `phase04/mt_term_protect`, `mt_rules_v1`, `mt_rules_v1_cohort` | Student v1: rule dịch text v1 (DR-07 §15–16) |
+| `phase04/mt_core9_variants` | Student v2 (Core 9th A10/10): các biến thể lượng tử hoá so với HF fp32 trên 400 câu Phase 03 Validation (dữ liệu của Student v1, không phải validation/test của Core 9): bước trùng, chrF++, tốc độ và RAM trên PC; graph fp32 khớp HF ([README](phase04/mt_core9_variants/README.md), DR-11 §4) |
+| `phase04/mt_core9_q44_b16c` | Student v2, graph đã đóng gói `q44_b16c`: `run.json` (SHA-256 mô hình, lượng tử hoá, hash candidate và handoff của Core 9) và chấm toàn bộ Phase 03 Validation bằng chính graph đó, đầu ra theo cap R10 của app (DR-11 §10) |
+| `phase04/mt_rules_v1_core9` | Student v2: bộ case rule dịch text v1 (`mt_rule_cases_v1`), tầng 1 HF fp32, tầng 2 graph đã đóng gói trên ONNX Runtime ở PC, tầng 3 APK trên emulator; tổng hợp ở `tiers_summary.json` (DR-11 §10) |
 | `phase04/ocr_mlkit_v1` | Dịch ảnh: 8 ảnh thử, CER/WER, log chứng minh dùng mô hình trong APK ([README](phase04/ocr_mlkit_v1/README.md), DR-10) |
 | `phase04/ocr_overlay_v1` | Dịch trên ảnh: ảnh gốc cạnh ảnh dịch của 8 ảnh thử ([README](phase04/ocr_overlay_v1/README.md), DR-10 §12) |
 

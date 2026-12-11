@@ -41,6 +41,8 @@ data class StoredMessage(
     val notes: List<String> = emptyList(),
     /** R08: lexicon terms the translation lost. */
     val checkTerms: List<String> = emptyList(),
+    /** R12 (status INVALID): why the output was rejected; null in files written before 2026-12-11 (generic message). */
+    val invalidMessage: String? = null,
 ) {
     companion object {
         const val INPUT_TEXT = "text"

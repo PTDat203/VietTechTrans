@@ -26,7 +26,7 @@ data class PlacedBlock(
 
 /**
  * Turns recognized lines into the text the translator receives (DR-10). The recognizer breaks a sentence
- * wherever the picture wraps it, and Marian translates a broken sentence as two, so:
+ * wherever the picture wraps it, and the MT model translates a broken sentence as two, so:
  * - the lines of one block are one paragraph, joined with a space;
  * - a word split by a hyphen at the end of a line ("configu-" + "ration") is joined back;
  * - blocks stay on separate lines (headings, buttons and paragraphs are separate sentences);

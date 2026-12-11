@@ -26,6 +26,7 @@ import vn.viettechtrans.app.mt.rules.RuleCase
 import vn.viettechtrans.app.mt.rules.RuleCases
 import vn.viettechtrans.app.mt.rules.TextRules
 import vn.viettechtrans.app.speech.nowMs
+import vn.viettechtrans.app.turn.TurnRunner
 
 /**
  * Tier 3 of the policy evidence (docs/contracts/mt_app_rule_policy_v1.md §8, "APK Android sau toàn bộ rule"): every case
@@ -126,18 +127,26 @@ class RuleCaseRunner(private val c: AppContainer, private val context: Context) 
         o.put("output_raw", r.rawText ?: r.text)
         o.put("output", r.text)
         o.put("repeat_cleanup_applied", r.repeatCleanupApplied)
+        // R10 (greedy v3 packages): a segment reached the length limit before </s>.
+        o.put("unfinished", r.unfinished)
         o.put("mt_ms", ms)
         val check = c.textRules.checkOutput(text, r.text, direction)
         when (check) {
             is OutputCheck.Invalid -> {
                 o.put("output_check", "R12_invalid")
                 o.put("missing", JsonArray(check.missing.map { JsonPrimitive("${it.kind.name}:${it.text}") }))
+                // The characters the R12 message names, as in the turn (TurnRunner.unwritableInLost).
+                val unreadable = TurnRunner.unwritableInLost(r, check)
+                if (unreadable.isNotEmpty()) o.put("unreadable", JsonArray(unreadable.map(::JsonPrimitive)))
             }
             is OutputCheck.Valid -> {
                 o.put("output_check", if (check.checkTerms.isEmpty()) "valid" else "R08_check_terms")
                 o.put("check_terms", JsonArray(check.checkTerms.map(::JsonPrimitive)))
             }
         }
+        // R08 addition: characters the model reads as <unk> and that carry meaning, or as a plain digit after a number
+        // (TextRules.symbolsToNote); the app shows the note only when the output is valid.
+        o.put("unreadable_symbols", JsonArray(TextRules.symbolsToNote(text, r.unreadableContent, r.rewritten).map(::JsonPrimitive)))
         return k.check?.let { "${k.id} $it: " + outcome(it, r.sourceIds.size, r.repeatCleanupApplied, check) }
     }
 

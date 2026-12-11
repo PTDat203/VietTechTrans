@@ -1,0 +1,52 @@
+{
+  "kind": "onnx",
+  "path": "AppProduct/.cache/mt/core9/q4r_b32c.onnx",
+  "bytes": 205856873,
+  "sha256": "fe694b648023be30e587ff12e7d68ea358a1ee4a8d00f816bf10af3990a6d6c3",
+  "build": {
+    "candidate": "Core 9th A10/10 (a10-10-20261207-001)",
+    "model_safetensors_sha256": "c1b9fcda2796a827bbf1e44c2f4eea24976e018ffc93eb2e40c6bce55c8bd8ef",
+    "variant": "q4r",
+    "block": 32,
+    "clip": true,
+    "accuracy_level": 4,
+    "quantization": {
+      "linear": {
+        "bits": 4,
+        "block_size": 32
+      },
+      "lm_head": [
+        {
+          "bits": 4,
+          "block_size": 32
+        },
+        {
+          "bits": 4,
+          "block_size": 32
+        }
+      ],
+      "embedding_lookup": [
+        {
+          "bits": 4,
+          "block_size": 32
+        },
+        {
+          "bits": 4,
+          "block_size": 32
+        }
+      ]
+    },
+    "graph_sha256": "575bb121879f507578596ccfe03e513c34f968ee37c59446e8597157386d32d3"
+  },
+  "intra_op_threads": 2,
+  "session": "ORT_ENABLE_ALL, inter_op 1, allow_spinning 0 (as the app)",
+  "rows": 400,
+  "seconds": 116.2,
+  "runtime": {
+    "onnxruntime": "1.30.0",
+    "python": "3.14.7",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "created_at_utc": "2026-12-10T15:49:40+00:00"
+}

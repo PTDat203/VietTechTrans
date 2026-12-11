@@ -53,6 +53,8 @@ data class ChatMessage(
     val notes: List<RuleNote> = emptyList(),
     /** R08: lexicon terms of the source that the translation lost. */
     val checkTerms: List<String> = emptyList(),
+    /** R12 (status INVALID): why the output was rejected; null shows [vn.viettechtrans.app.turn.TurnRunner.INVALID_OUTPUT]. */
+    val invalidMessage: String? = null,
 )
 
 /** R06: typed text that looks like the other language, waiting for "Đổi sang …" or "Vẫn dịch". */
@@ -110,6 +112,9 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
 
     /** Incremented when another conversation is shown; late work of the old one is dropped. */
     private var epoch = 0
+
+    /** Translations of this [epoch] that have passed the slow-model watchdog and not returned yet. */
+    private var slowCalls = 0
 
     private val errors = CoroutineExceptionHandler { _, e ->
         _ui.update { it.copy(notice = "Lỗi: ${e.message ?: e.javaClass.simpleName}") }
@@ -236,6 +241,7 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
     private fun switchTo(conv: StoredConversation?, messages: List<ChatMessage>, minNextTurn: Int, saveCurrent: Boolean = true) {
         if (saveCurrent && saveJob?.isActive == true) flushSave() else saveJob?.cancel()
         epoch++
+        slowCalls = 0
         listenHandles.values.forEach { it.stop() }
         listenHandles.clear()
         dispatch(ConvEvent.Reset(minNextTurn))
@@ -280,24 +286,24 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
                 }
                 scheduleSave()
             }
-            is ConvEffect.ReplaceSource -> updateMessage(effect.turn) {
-                it.copy(
-                    party = effect.party, source = effect.text, translation = null, status = MessageStatus.TRANSLATING,
-                    interrupted = false, edited = true, timings = TurnTimings(), typed = true, notes = effect.notes, checkTerms = emptyList(),
-                )
-            }
+            is ConvEffect.ReplaceSource -> updateMessage(effect.turn) { it.withSource(effect) }
             is ConvEffect.Translate -> launchSafe {
-                val result = runner.translate(effect.text, effect.party.direction) {
-                    if (at == epoch) _ui.update { it.copy(notice = "Mô hình dịch chưa phản hồi…") }
+                var slow = false
+                val result = try {
+                    runner.translate(effect.text, effect.party.direction) {
+                        if (at == epoch) {
+                            slow = true
+                            slowCalls++
+                            _ui.update { it.copy(notice = SLOW_MT_NOTICE) }
+                        }
+                    }
+                } finally {
+                    // The notice goes when the last slow translation returns (or is cancelled), unless it was replaced.
+                    if (slow && at == epoch && --slowCalls == 0) _ui.update { if (it.notice == SLOW_MT_NOTICE) it.copy(notice = null) else it }
                 }
                 post(ConvEvent.Translated(effect.turn, result), at)
             }
-            is ConvEffect.SetTranslation -> updateMessage(effect.turn) {
-                it.copy(
-                    translation = effect.text, status = effect.status, timings = it.timings.copy(mtMs = effect.mtMs),
-                    notes = (it.notes + effect.notes).distinct(), checkTerms = effect.checkTerms,
-                )
-            }
+            is ConvEffect.SetTranslation -> updateMessage(effect.turn) { it.withTranslation(effect) }
             is ConvEffect.Speak -> launchSafe {
                 try {
                     val r = runner.speak(effect.text, effect.lang)
@@ -395,13 +401,29 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
         private const val SAVE_DELAY_MS = 400L
         private const val FULL_NOTICE = "Cuộc trò chuyện đã đủ 500 câu. Bấm ＋ để tạo cuộc trò chuyện mới."
 
+        /** Shown while a translation takes longer than [vn.viettechtrans.app.turn.TurnRunner.MT_WATCHDOG_MS]; gone when it returns. */
+        const val SLOW_MT_NOTICE = "Mô hình dịch chưa phản hồi…"
+
         /** Policy R02 messages. */
         const val EMPTY_NOTICE = "Hãy nhập nội dung cần dịch."
         const val TOO_LONG_NOTICE = "Nội dung tối đa 500 ký tự."
     }
 }
 
-private fun ChatMessage.toStored() = StoredMessage(
+/** [ConvEffect.ReplaceSource]: the corrected source is translated again, without the old translation, notes or R12 reason. */
+internal fun ChatMessage.withSource(effect: ConvEffect.ReplaceSource) = copy(
+    party = effect.party, source = effect.text, translation = null, status = MessageStatus.TRANSLATING,
+    interrupted = false, edited = true, timings = TurnTimings(), typed = true, notes = effect.notes, checkTerms = emptyList(),
+    invalidMessage = null,
+)
+
+/** [ConvEffect.SetTranslation]: the result of a translation; its R12 reason (or none) replaces that of an earlier try. */
+internal fun ChatMessage.withTranslation(effect: ConvEffect.SetTranslation) = copy(
+    translation = effect.text, status = effect.status, timings = timings.copy(mtMs = effect.mtMs),
+    notes = (notes + effect.notes).distinct(), checkTerms = effect.checkTerms, invalidMessage = effect.message,
+)
+
+internal fun ChatMessage.toStored() = StoredMessage(
     turn = turn,
     party = party.name,
     source = source,
@@ -416,10 +438,11 @@ private fun ChatMessage.toStored() = StoredMessage(
     input = if (typed) StoredMessage.INPUT_TEXT else StoredMessage.INPUT_VOICE,
     notes = notes.map { it.name },
     checkTerms = checkTerms,
+    invalidMessage = invalidMessage,
 )
 
 /** A message saved while it was still translating (app closed) is shown as failed: "Sửa" translates it again. */
-private fun StoredMessage.toChat() = ChatMessage(
+internal fun StoredMessage.toChat() = ChatMessage(
     turn = turn,
     party = if (party == "B") Party.B else Party.A,
     source = source,
@@ -434,4 +457,5 @@ private fun StoredMessage.toChat() = ChatMessage(
     typed = input == StoredMessage.INPUT_TEXT || input == null && sttMs == null,
     notes = RuleNote.parse(notes),
     checkTerms = checkTerms,
+    invalidMessage = invalidMessage,
 )

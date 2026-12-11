@@ -226,9 +226,9 @@ fun MessageBubble(m: ChatMessage, canEdit: Boolean, onReplay: () -> Unit, onEdit
                     )
                 }
                 if (m.status == MessageStatus.INVALID) {
-                    // R12: no translation is shown; the source stays for "Sửa".
+                    // R12: no translation is shown; the source stays for "Sửa". The reason stays after the notice is closed.
                     Text(
-                        TurnRunner.INVALID_OUTPUT,
+                        m.invalidMessage ?: TurnRunner.INVALID_OUTPUT,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(top = 4.dp, end = 8.dp),

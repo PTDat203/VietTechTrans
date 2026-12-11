@@ -21,6 +21,8 @@ import vn.viettechtrans.app.AppContainer
 import vn.viettechtrans.app.Incoming
 import vn.viettechtrans.app.mt.Direction
 import vn.viettechtrans.app.mt.Lang
+import vn.viettechtrans.app.mt.glossary.TermsFound
+import vn.viettechtrans.app.mt.glossary.termsFound
 import vn.viettechtrans.app.mt.rules.InputDecision
 import vn.viettechtrans.app.mt.rules.LangGuess
 import vn.viettechtrans.app.mt.rules.RuleNote
@@ -56,6 +58,12 @@ data class TranslateUiState(
     /** Rules of the text policy that fired on the result (shown on the result card). */
     val notes: List<RuleNote> = emptyList(),
     val checkTerms: List<String> = emptyList(),
+    /**
+     * Core glossary terms found in [translation] (docs/contracts/mt_package_v3.md §7), shown under it. Only for a
+     * model translation (never an R03/R04 kept literal); null when nothing matched or there is no glossary.
+     * Display only: the translation is never changed by it.
+     */
+    val terms: TermsFound? = null,
     /** R02: "Dịch" was tapped with nothing to translate. */
     val emptyTried: Boolean = false,
     /** R06: the text looks like the other language; waiting for "Đổi sang …" or "Vẫn dịch". */
@@ -97,6 +105,12 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
         const val PRELOAD_DELAY_MS = 1_500L
 
         const val NO_TEXT_IN_IMAGE = "Không tìm thấy chữ trong ảnh. Hãy chụp gần, đủ sáng và giữ máy thẳng."
+
+        /** Glossary entries listed under a translation. */
+        const val MAX_TERMS = 6
+
+        /** Shown while the model takes longer than [vn.viettechtrans.app.turn.TurnRunner.MT_WATCHDOG_MS]; gone with the call. */
+        const val SLOW_MT_NOTICE = "Mô hình dịch chưa phản hồi… Có thể bấm Huỷ."
     }
 
     private val _state = MutableStateFlow(TranslateUiState())
@@ -159,8 +173,8 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
 
     private fun clearResult() = _state.update {
         it.copy(
-            translation = null, lastSource = null, timings = null, notes = emptyList(), checkTerms = emptyList(), mismatch = null, notice = null,
-            overlay = null, overlayUnmatched = false,
+            translation = null, lastSource = null, timings = null, notes = emptyList(), checkTerms = emptyList(), terms = null, mismatch = null,
+            notice = null, overlay = null, overlayUnmatched = false,
         )
     }
 
@@ -223,6 +237,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
                 timings = null,
                 notes = emptyList(),
                 checkTerms = emptyList(),
+                terms = null,
                 mismatch = null,
                 notice = null,
             )
@@ -243,6 +258,8 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
             runCatching { c.speechEngines.stt(d.source) }
             runCatching { c.speechEngines.tts(d.target) }
             runCatching { c.translators.retainOnly(setOf(d)) }
+            // Parsed once for both directions, so the first translation does not wait for it.
+            runCatching { c.glossary() }
         }
     }
 
@@ -251,7 +268,10 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
         if (s.busy || s.phase == Phase.LISTENING || s.phase == Phase.LOADING || direction == s.direction) return
         c.speaker.stop()
         _state.update {
-            it.copy(direction = direction, translation = null, lastSource = null, timings = null, notes = emptyList(), notice = null, overlay = null, overlayUnmatched = false)
+            it.copy(
+                direction = direction, translation = null, lastSource = null, timings = null, notes = emptyList(), terms = null, notice = null,
+                overlay = null, overlayUnmatched = false,
+            )
         }
         preload(delayMs = 0)
     }
@@ -324,10 +344,11 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
             is InputDecision.Keep -> {
                 c.speaker.stop()
                 job?.cancel()
+                // R03/R04: the text is kept without the model, so no glossary terms are listed for it.
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = d.text, lastSource = d.text, timings = TurnTimings(),
-                        typedResult = true, notes = listOf(d.note), checkTerms = emptyList(), overlay = null, overlayUnmatched = false,
+                        typedResult = true, notes = listOf(d.note), checkTerms = emptyList(), terms = null, overlay = null, overlayUnmatched = false,
                     )
                 }
             }
@@ -356,7 +377,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
             _state.update {
                 it.copy(
                     direction = reversed, phase = Phase.IDLE, partial = "", translation = null, lastSource = null, timings = null, notes = emptyList(),
-                    overlay = null, overlayUnmatched = false,
+                    terms = null, overlay = null, overlayUnmatched = false,
                 )
             }
             preload(delayMs = 0)
@@ -372,22 +393,38 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
     private suspend fun runTranslation(text: String, direction: Direction, timings: TurnTimings, typed: Boolean, inputNotes: List<RuleNote>) {
         _state.update { it.copy(phase = Phase.TRANSLATING, notice = null, overlay = null, overlayUnmatched = false) }
         val result = c.turns.translate(text, direction) {
-            _state.update { it.copy(notice = "Mô hình dịch chưa phản hồi… Có thể bấm Huỷ.") }
+            _state.update { it.copy(notice = SLOW_MT_NOTICE) }
         }
+        // The slow-model notice belongs to this call: once it returns there is no Huỷ button to point to.
+        _state.update { if (it.notice == SLOW_MT_NOTICE) it.copy(notice = null) else it }
         when (result) {
             MtOutcome.NoTranslator ->
-                _state.update { it.copy(phase = Phase.IDLE, translation = null, lastSource = text, timings = timings, typedResult = typed, notes = inputNotes) }
+                _state.update {
+                    it.copy(phase = Phase.IDLE, translation = null, lastSource = text, timings = timings, typedResult = typed, notes = inputNotes, terms = null)
+                }
             is MtOutcome.Failed ->
-                _state.update { it.copy(phase = Phase.IDLE, translation = null, notice = result.message, lastSource = text, timings = null, typedResult = typed, notes = inputNotes) }
+                _state.update {
+                    it.copy(
+                        phase = Phase.IDLE, translation = null, notice = result.message, lastSource = text, timings = null, typedResult = typed,
+                        notes = inputNotes, terms = null,
+                    )
+                }
             // R12: no translation is shown; the source stays in the box to be corrected.
             is MtOutcome.Invalid ->
-                _state.update { it.copy(phase = Phase.IDLE, translation = null, notice = result.message, lastSource = text, timings = null, typedResult = typed, notes = inputNotes) }
+                _state.update {
+                    it.copy(
+                        phase = Phase.IDLE, translation = null, notice = result.message, lastSource = text, timings = null, typedResult = typed,
+                        notes = inputNotes, terms = null,
+                    )
+                }
             is MtOutcome.Ok -> {
                 val withMt = timings.copy(mtMs = result.mtMs)
+                // Looked up before the result is shown, so the translation and its terms always belong together.
+                val terms = termsIn(result.text, direction.target)
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = result.text, lastSource = text, timings = withMt, typedResult = typed,
-                        notes = (inputNotes + result.notes).distinct(), checkTerms = result.checkTerms,
+                        notes = (inputNotes + result.notes).distinct(), checkTerms = result.checkTerms, terms = terms,
                     )
                 }
                 drawOverlay(text, result.text)
@@ -395,6 +432,20 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
                 if (!typed) speak(result.text, direction.target) { first -> _state.update { it.copy(timings = withMt.copy(ttsFirstAudioMs = first)) } }
             }
         }
+    }
+
+    /**
+     * Core glossary terms of the target language in a model translation (a few ms once the glossary is loaded). Core's
+     * matcher runs on each line on its own: a multi-line input is translated one model call per line and the outputs
+     * joined with '\n' (MtStep), and a term must not be matched across two outputs. A missing or failing glossary only
+     * leaves the section out.
+     */
+    private suspend fun termsIn(translation: String, target: Lang): TermsFound? = try {
+        withContext(Dispatchers.Default) { c.glossary()?.termsFound(translation.split('\n'), target, MAX_TERMS) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        null
     }
 
     /**

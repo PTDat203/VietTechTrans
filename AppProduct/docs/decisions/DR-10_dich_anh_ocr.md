@@ -185,6 +185,9 @@ hệt lần đo §10 (app nay tự giải mã ảnh rồi đưa bitmap cho ML Ki
 - Ảnh chụp nghiêng 3,5° được vẽ nghiêng theo.
 - Chiều Anh→Việt hiện đủ dấu.
 
+Chạy lại ngày 2026-12-12 với Student v2 (DR-11, `evidence/phase04/ocr_overlay_v1_core9/`): chữ đọc được giống hệt, 8/8 ảnh có
+ảnh dịch đặt đúng chỗ, không sót chữ gốc; chỉ nội dung bản dịch đổi theo mô hình mới.
+
 Hai lần chỉnh sau khi xem ảnh:
 1. Bản đầu còn sót mép chữ gốc (vạch của chữ "V", dấu chấm cuối) và lộ viền mảng phủ trên ảnh chụp. Sửa bằng cách nới
    vùng phủ theo mực, lấy màu nền bằng trung vị và làm mờ mép.

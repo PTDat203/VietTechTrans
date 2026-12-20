@@ -26,7 +26,8 @@ chỉ giữ kết quả. Hợp đồng gói: `docs/contracts/mt_package_v3.md`.
      int8 (14,4 so với 9,3 ms) và 1,5 lần khi không có (68 so với 45 ms trên PC; điện thoại chậm hơn PC 2–5 lần).
      **Cần đo trên máy thật** ("Kiểm tra máy này") với máy 3 GB RAM. Đo trên AVD Pixel_10a (x86_64, 4 GB RAM, chưa
      phải máy thật; cập nhật 2026-12-11): app 885 MB PSS ở màn Hội thoại khi đủ 4 mô hình giọng nói + 1 mô
-     hình dịch, 996 MB sau "Kiểm tra máy này" (thêm một phiên 4 luồng); Student v1 khi đủ 4 + 2 mô hình: 797 MB
+     hình dịch, 996 MB ở cuối bài "Kiểm tra máy này" (sau khi đã dịch 80 câu và đọc → nghe lại; phiên
+     4 luồng đã đóng trước khi đo); Student v1 khi đủ 4 + 2 mô hình: 797 MB
      (2026-10-07). APK arm64 bản release 2026-12-11: 521 MB (Student v1: 309 MB), vì `mt/model.onnx` lưu không nén
      trong APK để ánh xạ thẳng vào bộ nhớ, không chép ra bộ nhớ trong (DR-11).
    - Nếu RAM, dung lượng APK hoặc tốc độ trên máy yếu không chấp nhận được, lùi theo thứ tự: **`q44` khối 32**

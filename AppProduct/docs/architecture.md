@@ -250,7 +250,7 @@ của bản dịch ứng với khối i, vì ô nhập có mỗi khối một d�
 | Bôi đen chữ → "Dịch (VietTechTrans)" | `ACTION_PROCESS_TEXT` | Mở màn Dịch với đoạn chữ và dịch |
 | Chia sẻ chữ → "Dịch bằng VietTechTrans" | `ACTION_SEND text/plain` | Như trên |
 | Chia sẻ ảnh | `ACTION_SEND image/*` | Đọc chữ trong ảnh rồi dịch |
-| Nhấn giữ biểu tượng app → Dịch ảnh / Dịch | lối tắt tĩnh `res/xml/shortcuts.xml` | Mở bộ chọn ảnh / mở màn Dịch |
+| Nhấn giữ biểu tượng app → Dịch ảnh / Dịch nhanh | lối tắt tĩnh `res/xml/shortcuts.xml` | Mở bộ chọn ảnh / mở màn Dịch |
 
 Chiều dịch không tự đổi: chữ có vẻ là ngôn ngữ kia thì hỏi như R06.
 Màn Dịch chỉ nhận yêu cầu khi đang ở trạng thái RESUMED (`repeatOnLifecycle`): lối tắt của launcher luôn xoá task cũ,
@@ -292,5 +292,6 @@ Core cập nhật lần thứ 9; app đổi bộ dịch cho phù hợp ([DR-11](
   dịch" ở màn Dịch nhanh, chỉ hiển thị.
 - **Emulator Pixel_10a** (Android 17, x86_64, 4 GB RAM; chỉ kiểm chức năng và ước lượng): nạp MT 2,9 s; câu thường
   145–671 ms (trung vị khoảng 300 ms); so với Student v1 trên cùng bộ case thì từ ngang bằng đến chậm hơn khoảng 2 lần
-  tuỳ lần đo (`evidence/phase04/mt_rules_v1_core9/speed_vs_v1.json`); RAM 885 MB PSS ở Hội thoại (Student
+  tuỳ lần đo (`evidence/phase04/mt_rules_v1_core9/speed_vs_v1.json`), trên 20 câu mẫu của "Kiểm tra máy này" thì chậm hơn
+  1,8–2,8 lần (445 / 505 ms và 395 / 384 ms ở hai đợt đo, so với 157 / 215 ms); RAM 885 MB PSS ở Hội thoại (Student
   v1, 2026-10-07: 797 MB). Chưa đo trên máy ARM thật: cần chạy "Kiểm tra máy này" trên điện thoại.

@@ -1,0 +1,16 @@
+[
+ {"id": "restart_router", "source_language": "en", "source": "Please restart the router.", "app_translation": "Vui lòng khởi động lại bộ định tuyến.", "app_notes": []},
+ {"id": "server_not_responding", "source_language": "en", "source": "The server is not responding.", "app_translation": "Máy chủ không phản hồi.", "app_notes": []},
+ {"id": "sao_luu", "source_language": "vi", "source": "Tôi cần sao lưu dữ liệu.", "app_translation": "I need to back up my data.", "app_notes": []},
+ {"id": "sao_luu_stt", "source_language": "vi", "source": "Tôi cần sao lưu dữ liệu", "app_translation": "I need to back up my data.", "app_notes": []},
+ {"id": "javascript", "source_language": "vi", "source": "Tôi đang học Javascript", "app_translation": "I am studying JavaScript.", "app_notes": []},
+ {"id": "react", "source_language": "en", "source": "Our company is hiring React developers", "app_translation": "Công ty đang thuê các nhà phát triển phản ứng", "app_notes": ["⚠ Cần kiểm tra thuật ngữ: React"]},
+ {"id": "npm_install", "source_language": "en", "source": "Run `npm install` before starting the server", "app_translation": null, "app_notes": ["Không thể tạo bản dịch hợp lệ. Hãy thử lại hoặc nhập câu rõ hơn."]},
+ {"id": "ha_noi_stt", "source_language": "vi", "source": "Tôi sống ở hà nội", "app_translation": "I live in Hanoi.", "app_notes": []},
+ {"id": "hey_stt", "source_language": "en", "source": "hey how are you", "app_translation": "Chào bạn khỏe chứ?", "app_notes": []},
+ {"id": "tao_oi", "source_language": "vi", "source": "Một quả táo một quả ổi", "app_translation": "One apple and one guava.", "app_notes": []},
+ {"id": "khong_dau", "source_language": "vi", "source": "chao ban", "app_translation": "The banjo", "app_notes": ["⚠ Câu tiếng Việt không dấu có thể dịch sai. Hãy thêm dấu nếu có thể."]},
+ {"id": "app_crashes", "source_language": "en", "source": "The app crashes.", "app_translation": "Ứng dụng bị sập.", "app_notes": []},
+ {"id": "fix_bug", "source_language": "en", "source": "Fix this bug.", "app_translation": "Sửa con bọ này đi.", "app_notes": []},
+ {"id": "gia_tien", "source_language": "vi", "source": "Giá 500.000₫", "app_translation": "The price is 500,000.", "app_notes": ["⚠ Câu có ký hiệu mô hình dịch không đọc được hoặc đọc sai (tiền tệ, dấu toán, số mũ như 2³², đơn vị như °C, µs, hay chữ nước ngoài như ü): bản dịch có thể mất hoặc đổi ký hiệu đó. Hãy kiểm tra lại, hoặc viết bằng chữ."]}
+]

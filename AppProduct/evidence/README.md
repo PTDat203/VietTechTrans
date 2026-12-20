@@ -49,8 +49,10 @@ adb pull /sdcard/Android/data/vn.viettechtrans.app/files/evidence/<run-id> evide
 | `phase04/mt_core9_variants` | Student v2 (Core 9th A10/10): các biến thể lượng tử hoá so với HF fp32 trên 400 câu Phase 03 Validation (dữ liệu của Student v1, không phải validation/test của Core 9): bước trùng, chrF++, tốc độ và RAM trên PC; graph fp32 khớp HF ([README](phase04/mt_core9_variants/README.md), DR-11 §4) |
 | `phase04/mt_core9_q44_b16c` | Student v2, graph đã đóng gói `q44_b16c`: `run.json` (SHA-256 mô hình, lượng tử hoá, hash candidate và handoff của Core 9) và chấm toàn bộ Phase 03 Validation bằng chính graph đó, đầu ra theo cap R10 của app (DR-11 §10) |
 | `phase04/mt_rules_v1_core9` | Student v2: bộ case rule dịch text v1 (`mt_rule_cases_v1`), tầng 1 HF fp32, tầng 2 graph đã đóng gói trên ONNX Runtime ở PC, tầng 3 APK trên emulator; tổng hợp ở `tiers_summary.json` (DR-11 §10) |
+| `phase04/mt_core9_short_sentences` | Student v2 với câu ngắn và câu kiểu nói (không dấu câu): 121 câu thử tay, thử thêm dấu cuối câu trên 600 câu Phase 03 Validation, 48 câu tiếng Anh do giọng máy đọc qua bộ nhận dạng của app; PC, đúng mô hình trong APK ([README](phase04/mt_core9_short_sentences/README.md), DR-11 §9) |
 | `phase04/ocr_mlkit_v1` | Dịch ảnh: 8 ảnh thử, CER/WER, log chứng minh dùng mô hình trong APK ([README](phase04/ocr_mlkit_v1/README.md), DR-10) |
 | `phase04/ocr_overlay_v1` | Dịch trên ảnh: ảnh gốc cạnh ảnh dịch của 8 ảnh thử ([README](phase04/ocr_overlay_v1/README.md), DR-10 §12) |
+| `phase04/ocr_overlay_v1_core9` | Dịch trên ảnh chạy lại với Student v2 trên APK build từ commit `d931af3` ([README](phase04/ocr_overlay_v1_core9/README.md), DR-10 §12, DR-11 §10) |
 
 ## Danh sách run
 

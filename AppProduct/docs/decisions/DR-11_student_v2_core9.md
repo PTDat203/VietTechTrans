@@ -108,7 +108,8 @@ tokenizer (vocab, merges, charsmap), `golden.jsonl` (40 câu), `glossary.json` (
 3. *Dung lượng:* chấp nhận APK 521 MB để giữ chất lượng; lưu không nén nên sau khi cài không tốn thêm bản chép 360 MB.
 4. *Tốc độ:* trên emulator, câu thường 145–671 ms (trung vị khoảng 300 ms) vẫn trong mức "không quá lâu". So với
    Student v1 trên cùng bộ case thì từ ngang bằng đến chậm hơn khoảng 2 lần, tuỳ lần đo (emulator dao động mạnh, §10);
-   câu chạm giới hạn độ dài chậm hơn rõ.
+   trên 20 câu mẫu của "Kiểm tra máy này" thì chậm hơn 1,8–2,8 lần (445 / 505 ms và 395 / 384 ms ở hai đợt đo, so với
+   157 / 215 ms); câu chạm giới hạn độ dài chậm hơn rõ.
 
 **Lùi khi cần** (RAM, dung lượng hoặc tốc độ trên máy thật không chấp nhận được): `q44_b32c` rồi `q4re8_b16c`; cùng
 kiến trúc graph và code app, không sửa code, ba bước:
@@ -178,9 +179,9 @@ kiến trúc graph và code app, không sửa code, ba bước:
 | Rủi ro | Cách giảm / phát hiện |
 |---|---|
 | APK 521 MB (v1: 309 MB); cài bằng file APK cần khoảng 1,1 GB trống (file APK + bản cài) | Ghi trong `docs/bao_cao/thong_so_may_toi_thieu.md`; lùi `q44_b32c` (−57 MB) hoặc `q4re8_b16c` (−129 MB): đóng gói lại, ghi `run.json`, build lại (§7), không sửa code |
-| Câu thường trên emulator từ ngang bằng đến chậm hơn v1 khoảng 2 lần (hai lần đo v1 lệch nhau gần 2 lần); câu 500 ký tự chạm giới hạn độ dài mất 10–19 s (v1: 0,8–5,7 s); máy ARM không dotprod ước 136–340 ms/bước (PC 68 ms/bước không int8, điện thoại chậm hơn 2–5 lần) | **Chưa đo trên máy thật**: chạy "Kiểm tra máy này"; nếu quá chậm thì lùi biến thể. Sau 10 s app hiện "Mô hình dịch chưa phản hồi…" và cho Huỷ |
+| Câu thường trên emulator từ ngang bằng đến chậm hơn v1 khoảng 2 lần (hai lần đo v1 lệch nhau gần 2 lần), 20 câu mẫu chậm hơn 1,8–2,8 lần; câu 500 ký tự chạm giới hạn độ dài mất 10–19 s (v1: 0,8–5,7 s); máy ARM không dotprod ước 136–340 ms/bước (PC 68 ms/bước không int8, điện thoại chậm hơn 2–5 lần), tức khoảng 2–5 s mỗi câu mẫu (trung bình khoảng 14 bước, cộng một lần chạy encoder) | **Chưa đo trên máy thật**: chạy "Kiểm tra máy này"; nếu quá chậm thì lùi biến thể. Sau 10 s app hiện "Mô hình dịch chưa phản hồi…"; màn Dịch có nút Huỷ |
 | RAM: 885 MB PSS ở màn Hội thoại khi đủ 4 mô hình giọng nói và mô hình dịch (v1: 797 MB với 6 mô hình) | Ngưỡng 3 GB tối thiểu / 4 GB khuyến nghị giữ nguyên; DeviceCheck đo trên máy |
-| Lỗi dịch của Student v2. Trên bộ case rule v1 không mắc: chép nguyên câu không dấu ("toi can kiem tra loi API"), mất `npm install` trong câu có code. Mới thử trên v2: từ ngắn ("chào" ra "The greeting is welcome."), từ IT trong câu ngắn tiếng Anh ("crashes" ra "đổ chuông", "container" ra "thùng", "bug" ra "con bọ"). v1 cũng sai: "React" ra "phản ứng"; câu "Deploy CI/CD lên staging…" (v2: "staging" thành "upstage"; v1: "Delloy") | Không vá (chính sách v1). R07/R08/R12 vẫn báo; hướng dẫn trong app ghi ví dụ và mẹo thêm ngữ cảnh; chuyển danh sách cho Core |
+| Lỗi dịch của Student v2. Trên bộ case rule v1 không mắc: chép nguyên câu không dấu ("toi can kiem tra loi API"), mất `npm install` trong câu có code. Mới thử trên v2: từ ngắn ("chào" ra "The greeting is welcome."), từ IT trong câu ngắn tiếng Anh ("crashes" ra "đổ chuông", "container" ra "thùng", "bug" ra "con bọ"). Bổ sung 2026-12-12 (`evidence/phase04/mt_core9_short_sentences/`): câu mở đầu bằng "Xin chào" ("Xin chào bạn" ra "Please greet me."; 12/14 câu thử chưa đúng) và câu hỏi tiếng Việt ngắn nói qua micro, không có dấu "?" ("Bạn khỏe không" ra "You are not sick?"); mô hình gốc của Core cũng sai các câu này. Câu tiếng Anh bị bộ nhận dạng kết thúc bằng dấu phẩy có thể bị dịch tiếp ("I cannot connect to the network," thêm vế "nhưng tôi vẫn có thể kết nối mạng"). v1 cũng sai: "React" ra "phản ứng"; câu "Deploy CI/CD lên staging…" (v2: "staging" thành "upstage"; v1: "Delloy") | Không vá (chính sách v1). R07/R08/R12 vẫn báo; hướng dẫn trong app ghi ví dụ và mẹo thêm ngữ cảnh; chuyển danh sách cho Core |
 | Kém v1 trên IT Validation của Phase 03 (chrF++ −8,1 EN→VI, −5,2 VI→EN; 15 252 câu mỗi chiều). Tập này cùng nguồn với dữ liệu train của v1 nên nghiêng về v1 (§10) | Không đổi được ở app (model do Core chọn). Báo cho người làm Core; khi demo nên thử cả câu IT thường gặp. Muốn so công bằng cần chấm v1 trên validation/test của Core 9 |
 | Bảng chữ của tokenizer v2 chỉ có 234 ký tự (ASCII, chữ cái tiếng Việt, `– ’ “ ”`; v1: 557). Ký tự khác thành `<unk>` và mất khỏi bản dịch, có khi đổi nghĩa: "120µs" ra "120s", "500.000₫" ra "500.000 bảng", "25°C ± 2" ra "25C2", "3×4" ra "34" (chạy graph đã đóng gói). `…`, `™`, `²` chỉ bị chuẩn hoá thành `...`, `TM`, `2` | Bổ sung R08: câu có ký hiệu tiền tệ, toán, đơn vị hay chữ cái không đọc được thì có ghi chú và mục `R08_unreadable_symbols` trong nhật ký (0,31 % câu Phase 03 Validation); không vá. R12 nêu ký hiệu khi literal bị mất vì nó. Hướng dẫn trong app có giới hạn và mẹo viết bằng chữ. Báo cho người làm Core (chuẩn hoá ký tự khi tạo dữ liệu hoặc thêm ký tự vào vocab) |
 | Glossary chưa hoàn chỉnh (50/240 batch, nghĩa chưa duyệt hết) | Thẻ ghi rõ "bản tạm"; chỉ hiển thị |
@@ -245,8 +246,19 @@ kiến trúc graph và code app, không sửa code, ba bước:
     (trung vị 359 ms, lần chạy `20261022T163440Z`) và 29–385 ms (trung vị 174 ms, `20261024T040046Z`). Trung vị tỉ lệ
     v2/v1 theo từng case: 0,92–0,97 so với lần chạy đầu của v1, 2,07–2,23 so với lần sau. Hai case chạm giới hạn:
     `r02-500` 10,0–10,4 s (v1: 3,2–5,7 s), `r09-ids` 15,5–18,7 s (v1: 0,8–2,4 s); v1 giải mã beam search và dừng sớm
-    hơn, v2 greedy chạy tới cap R10. Emulator dao động mạnh giữa các lần chạy nên chỉ kết luận được: câu thường từ
-    ngang bằng đến chậm hơn khoảng 2 lần; cần đo trên điện thoại thật.
+    hơn, v2 greedy chạy tới cap R10. Emulator dao động mạnh giữa các lần chạy nên chỉ kết luận được: câu thường của
+    bộ case từ ngang bằng đến chậm hơn khoảng 2 lần, 20 câu mẫu chậm hơn 1,8–2,8 lần; cần đo trên điện thoại thật.
+- Chạy lại 2026-12-12 trên commit `d931af3` (cây làm việc sạch): test JVM 212, 0 lỗi, 7 bỏ qua (vẫn 7 test Marian); test tool
+  Python 92, 1 bỏ qua; build lại hai APK release, `check_apk.py --record` → `APP_APK_CHECK=PASS`, ghi
+  `evidence/builds/app-arm64-v8a-release_edf8e2d4137b.json` (521 021 025 byte) và `app-x86_64-release_72a009e54c12.json`
+  (531 125 578 byte). Cài APK x86_64 đó lên một máy ảo mới (Android 17, 4 nhân, 4 GB RAM, chế độ máy bay):
+  - Cài đặt ghi Git `d931af33de0d`; "Kiểm tra máy này" 2 luồng: 395 ms EN→VI, 384 ms VI→EN, golden 20/20 cả hai chiều,
+    RAM 992 MB.
+  - 13 câu thử (gồm các câu định dùng khi demo) ra đúng từng chữ như `t5_ref.py` trên PC; câu thứ 14
+    (``Run `npm install` before starting the server``) bị R12 từ chối vì bản dịch mất `npm install`
+    (`evidence/phase04/mt_core9_short_sentences/typed_in_app.json`). R03, R06, R08 hiện đúng.
+  - 8 ảnh thử của DR-10: chữ đọc được như cũ, 8/8 ảnh vẽ được bản dịch (`evidence/phase04/ocr_overlay_v1_core9/`). Hai ảnh
+    dịch sai: `vi_notice` ("chữ hoa" thành "flower") và `vi_dialog` (OCR đọc "kết nôi", ra "connect the console").
 
 ## 11. Nguồn
 
@@ -254,5 +266,6 @@ kiến trúc graph và code app, không sửa code, ba bước:
    `validation/report.json`, `test/report.json`; `docs/phase03/TIEP_NHAN_APP_PRODUCT.md`, `docs/trinh_bay/PHASE03.md`.
 2. `evidence/phase04/mt_core9_variants/` (README, `summary.json`, `verify_fp32.json`, `sensitivity.json`,
    `bench_a4.json`, `bench_a0.json`, `ram.json`).
-3. DR-07 §12–14, §16; ONNX Runtime 1.30 `matmul_nbits.cc`, `qnbitgemm_kernel_neon.cpp` (kernel 4-bit/8-bit trên ARM64).
-4. VietAI/envit5-translation, revision `840bc88104d5a4277af740eaedb024df8c3093e7` (model card `license: openrail`).
+3. `evidence/phase04/mt_core9_short_sentences/` (README): câu ngắn và câu kiểu nói, 2026-12-12.
+4. DR-07 §12–14, §16; ONNX Runtime 1.30 `matmul_nbits.cc`, `qnbitgemm_kernel_neon.cpp` (kernel 4-bit/8-bit trên ARM64).
+5. VietAI/envit5-translation, revision `840bc88104d5a4277af740eaedb024df8c3093e7` (model card `license: openrail`).

@@ -1,0 +1,121 @@
+{"direction": "vi_to_en", "source": "Xin chào", "app": "Please welcome.", "core_fp32": "Please welcome.", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Xin chào.", "app": "Please, hello.", "core_fp32": "Please, hello.", "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Chào bạn", "app": "Hello, my friend.", "core_fp32": "Hello, my friend.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin chào bạn", "app": "Please greet me.", "core_fp32": "Please greet me.", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Xin chào các bạn", "app": "Thank you.", "core_fp32": "Please welcome your friends.", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Xin chào mọi người", "app": "Please say hello to everyone.", "core_fp32": "Please greet everyone.", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Chào bạn bạn khỏe không", "app": "Hey, how are you?", "core_fp32": "Hey, how are you?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Chào bạn, bạn khỏe không?", "app": "Hello, how are you?", "core_fp32": "Hello, how are you?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin chào, bạn khỏe không?", "app": "Hello, how are you?", "core_fp32": "Hello, how are you?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin chào bạn khỏe không", "app": "Please say hello to me.", "core_fp32": "Please say hello to me.", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Bạn khỏe không", "app": "You are not sick?", "core_fp32": "You are not sick?", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Rất vui được gặp bạn", "app": "It's good to see you.", "core_fp32": "It's good to see you.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin chào rất vui được gặp bạn", "app": "Please, it's good to see you.", "core_fp32": "Please, it's good to see you.", "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Xin chào, rất vui được gặp bạn.", "app": "Please, it's good to see you.", "core_fp32": "Please, it's nice to meet you.", "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Chào bạn rất vui được gặp bạn", "app": "It's good to see you.", "core_fp32": "It's good to see you.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Cảm ơn bạn", "app": "Thank you.", "core_fp32": "Thank you.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Cảm ơn bạn rất nhiều", "app": "Thank you so much.", "core_fp32": "Thank you so much.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin lỗi tôi đến muộn", "app": "Please excuse me from late.", "core_fp32": "Please excuse me from late.", "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Tạm biệt", "app": "Bye.", "core_fp32": "Bye.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tạm biệt hẹn gặp lại", "app": "I will see you again.", "core_fp32": "I will see you again.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Hẹn gặp lại bạn ngày mai", "app": "I will see you tomorrow.", "core_fp32": "I will see you tomorrow.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn tên là gì", "app": "What is your name?", "core_fp32": "What is your name?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tên tôi là đạt", "app": "My name is reached.", "core_fp32": "My name is passed.", "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Tôi tên là Đạt", "app": "My name is Dat.", "core_fp32": "My name is Dat.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi là sinh viên ngành công nghệ thông tin", "app": "I am an information technology student.", "core_fp32": "I am an information technology student.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi đến từ việt nam", "app": "I am from vietnam.", "core_fp32": "I am from vietnam.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Hôm nay thời tiết thế nào", "app": "How is the weather today?", "core_fp32": "How is the weather today?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn có thể giúp tôi không", "app": "Could you help me?", "core_fp32": "Could you help me?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Nhà vệ sinh ở đâu", "app": "The toilet is where?", "core_fp32": "The toilet is where?", "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Máy tính của tôi bị treo", "app": "My computer is hanging up.", "core_fp32": "My computer is hanging up.", "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Máy tính của tôi chạy rất chậm", "app": "My computer is running very slowly.", "core_fp32": "My computer is running very slow.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Mạng hôm nay rất chậm", "app": "The network is slow today.", "core_fp32": "The network is slow today.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi quên mật khẩu", "app": "I forgot the password.", "core_fp32": "I forgot the password.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Ứng dụng này chạy không cần mạng", "app": "The app runs without the network.", "core_fp32": "The app runs without the network.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi cần cài lại phần mềm", "app": "I need to reinstall the software.", "core_fp32": "I need to reinstall the software.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn đã kiểm tra nhật ký lỗi chưa", "app": "Did you check the error log?", "core_fp32": "Did you check the error log?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi cần sao lưu dữ liệu", "app": "I need to back up my data.", "core_fp32": "I need to back up my data.", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Máy chủ không phản hồi", "app": "The server does not respond", "core_fp32": "The server does not respond", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Khi nào thì sửa xong", "app": "When will the repair finish?", "core_fp32": "When will the repair finish?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Cuộc họp bắt đầu lúc mấy giờ", "app": "The meeting started at what time?", "core_fp32": "The meeting started at what time?", "verdict": "awkward"}
+{"direction": "en_to_vi", "source": "Hello.", "app": "Xin chào.", "core_fp32": "Xin chào.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Hello, how are you?", "app": "Xin chào, bạn khỏe không?", "core_fp32": "Xin chào, bạn khỏe chứ?", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Hi, nice to meet you.", "app": "Chào, rất vui được gặp bạn.", "core_fp32": "Chào, rất vui được gặp bạn.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Nice to meet you.", "app": "Rất vui được gặp bạn.", "core_fp32": "Rất vui được gặp bạn.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Good morning.", "app": "Chào buổi sáng.", "core_fp32": "Chào buổi sáng.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Good morning, everyone.", "app": "Chào buổi sáng mọi người.", "core_fp32": "Chào buổi sáng mọi người.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Thank you.", "app": "Cảm ơn bạn.", "core_fp32": "Cảm ơn bạn.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Thank you very much.", "app": "Cảm ơn rất nhiều.", "core_fp32": "Cảm ơn rất nhiều.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Goodbye.", "app": "Tạm biệt nhé.", "core_fp32": "Tạm biệt nhé.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "See you tomorrow.", "app": "Mai gặp lại nhé.", "core_fp32": "Mai gặp lại nhé.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "What is your name?", "app": "Tên bạn là gì?", "core_fp32": "Tên bạn là gì?", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "My name is John.", "app": "Tên tôi là John.", "core_fp32": "Tên tôi là John.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I am a software engineer.", "app": "Tôi là kỹ sư phần mềm.", "core_fp32": "Tôi là kỹ sư phần mềm.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I'm fine, thank you.", "app": "Tôi ổn, cảm ơn.", "core_fp32": "Tôi ổn, cảm ơn.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Can you help me?", "app": "Bạn giúp tôi được không?", "core_fp32": "Bạn giúp tôi được không?", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Where is the restroom?", "app": "Nhà vệ sinh ở đâu?", "core_fp32": "Nhà vệ sinh ở đâu?", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "My computer is very slow.", "app": "Máy tính của tôi chạy chậm quá.", "core_fp32": "Máy tính của tôi chạy chậm quá.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I forgot my password.", "app": "Tôi quên mật khẩu rồi.", "core_fp32": "Tôi quên mật khẩu rồi.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "This app works offline.", "app": "Ứng dụng này hoạt động ngoại tuyến.", "core_fp32": "Ứng dụng này hoạt động ngoại tuyến.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Please check the log file.", "app": "Vui lòng kiểm tra tệp nhật ký.", "core_fp32": "Vui lòng kiểm tra tệp nhật ký.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "The application crashed.", "app": "Ứng dụng bị rơi.", "core_fp32": "Ứng dụng bị rơi.", "verdict": "wrong"}
+{"direction": "en_to_vi", "source": "The server is down.", "app": "Máy chủ bị hỏng.", "core_fp32": "Máy chủ bị hỏng.", "verdict": "awkward"}
+{"direction": "en_to_vi", "source": "The server is not responding.", "app": "Máy chủ không phản hồi.", "core_fp32": "Máy chủ không phản hồi.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I cannot connect to the network.", "app": "Tôi không kết nối được mạng.", "core_fp32": "Tôi không kết nối được mạng.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "How long will it take?", "app": "Nó sẽ kéo dài bao lâu?", "core_fp32": "Nó sẽ kéo dài bao lâu?", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Did you back up the database?", "app": "Bạn đã sao lưu cơ sở dữ liệu chưa?", "core_fp32": "Bạn đã sao lưu cơ sở dữ liệu chưa?", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "It works on my machine.", "app": "Nó hoạt động trên máy của tôi.", "core_fp32": "Nó hoạt động trên máy của tôi.", "verdict": "ok"}
+{"direction": "en_to_vi", "source": "What time does the meeting start?", "app": "Cuộc họp bắt đầu lúc mấy giờ?", "core_fp32": "Cuộc họp bắt đầu lúc mấy giờ?", "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin chào!", "app": "Hello!", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Xin chào tôi là Đạt", "app": "Please say hello to me.", "core_fp32": null, "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Xin chào, tôi là Đạt.", "app": "Please, I am Dat.", "core_fp32": null, "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Xin chào các thầy cô", "app": "Please greet the teachers.", "core_fp32": null, "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Xin chào quý thầy cô", "app": "Please greet the teachers.", "core_fp32": null, "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Em chào thầy cô", "app": "I said hello to the teacher.", "core_fp32": null, "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Em chào thầy ạ", "app": "I am glad to see you.", "core_fp32": null, "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Kính chào hội đồng", "app": "The council's bow", "core_fp32": null, "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Chào anh", "app": "Hello, brother.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Chào chị", "app": "Hello, sister.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Chào mọi người", "app": "Hello everyone.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Chào các bạn", "app": "Good morning to you.", "core_fp32": null, "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Chào buổi sáng", "app": "Good morning.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Chào bạn, hôm nay bạn thế nào?", "app": "Hello, how are you today?", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Chào bạn hôm nay bạn thế nào", "app": "How are you today?", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn khỏe không?", "app": "How are you?", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn có khỏe không", "app": "Are you well?", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Dạo này bạn khỏe không", "app": "You are feeling well these days.", "core_fp32": null, "verdict": "wrong"}
+{"direction": "vi_to_en", "source": "Rất vui được gặp bạn.", "app": "It's good to meet you.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Hôm nay chúng tôi giới thiệu ứng dụng dịch nói", "app": "We are introducing the speech translation app today.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Đây là ứng dụng dịch tiếng Việt và tiếng Anh", "app": "This is the Vietnamese and English translation app.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Ứng dụng chạy hoàn toàn trên điện thoại", "app": "The app runs completely on my phone.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Ứng dụng này không cần kết nối mạng", "app": "The app does not need a network connection.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn có nghe rõ không", "app": "Can you hear me?", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Bạn nói lại được không", "app": "Could you repeat it?", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi không hiểu", "app": "I don't understand.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Máy tính của tôi không kết nối được wifi", "app": "My computer is not connected to the wifi network.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi không đăng nhập được vào hệ thống", "app": "I cannot log into the system.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Trang web bị lỗi", "app": "The website is broken.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Hệ thống đang bảo trì", "app": "The system is maintained", "core_fp32": null, "verdict": "awkward"}
+{"direction": "vi_to_en", "source": "Bạn hãy khởi động lại máy tính", "app": "Please restart the computer.", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Cơ sở dữ liệu bị mất kết nối", "app": "The database is disconnected", "core_fp32": null, "verdict": "ok"}
+{"direction": "vi_to_en", "source": "Tôi vừa cập nhật phần mềm", "app": "I have updated the software.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Hello everyone.", "app": "Xin chào mọi người.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Hi.", "app": "Chào.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Hello, my name is John.", "app": "Xin chào, tên tôi là John.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Nice to meet you, too.", "app": "Cũng vui khi gặp bạn.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "How are you today?", "app": "Hôm nay bạn thế nào?", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I am fine.", "app": "Tôi ổn cả.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "What do you do?", "app": "Bạn làm gì?", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Could you repeat that, please?", "app": "Bạn nhắc lại được không?", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I don't understand.", "app": "Tôi không hiểu.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Please try again.", "app": "Bạn thử lại nhé.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "The website is not working.", "app": "Trang web không hoạt động.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "My laptop cannot connect to the Wi-Fi.", "app": "Máy tính xách tay không kết nối được với Wi-Fi.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I can't log in to the system.", "app": "Tôi không đăng nhập được vào hệ thống.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Please restart your computer.", "app": "Vui lòng khởi động lại máy tính của bạn.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "The system is under maintenance.", "app": "Hệ thống đang được bảo trì.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "The database connection was lost.", "app": "Kết nối cơ sở dữ liệu đã bị mất.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "I just updated the software.", "app": "Tôi vừa cập nhật phần mềm.", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Is this app free?", "app": "Ứng dụng này có miễn phí không?", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "Does it need the internet?", "app": "Nó có cần internet không?", "core_fp32": null, "verdict": "ok"}
+{"direction": "en_to_vi", "source": "How does it work?", "app": "Nó hoạt động thế nào?", "core_fp32": null, "verdict": "ok"}

@@ -80,7 +80,7 @@ App lưu từng cuộc trò chuyện (chỉ lưu chữ, không lưu âm thanh) g
 
 ## Dịch nhanh {#translate}
 
-Mở **☰ → Dịch** để dịch một chiều (ví dụ đọc biển báo, tài liệu ngắn):
+Mở **☰ → Dịch nhanh** để dịch một chiều (ví dụ đọc biển báo, tài liệu ngắn):
 
 1. Chọn chiều bằng thanh **Tiếng Việt ⇄ Tiếng Anh**; nút ⇄ đảo chiều.
 2. Gõ vào ô, dán chữ đã sao chép (nút 📋 trong ô), chạm nút micro và nói, hoặc dịch chữ trong ảnh (mục "Dịch ảnh"). Chữ nghe hay đọc được hiện trong ô để bạn sửa nếu sai.
@@ -108,7 +108,7 @@ Mỗi khối chữ trong ảnh (tiêu đề, đoạn văn, nút) là một dòng
 
 - **Bôi đen chữ** trong bất kỳ app nào (trình duyệt, Zalo, email, PDF) → chọn **Dịch (VietTechTrans)** trong menu chữ (có thể nằm trong ⋮): màn Dịch mở ra và dịch đoạn đó.
 - **Chia sẻ** một đoạn chữ hoặc một ảnh từ app khác → chọn **Dịch bằng VietTechTrans**: chữ được dịch, ảnh được đọc rồi dịch.
-- **Nhấn giữ biểu tượng app** ở màn hình chính: **Dịch ảnh** mở thẳng bộ chọn ảnh, **Dịch** mở màn Dịch nhanh. Có thể kéo hai lối tắt này ra màn hình chính.
+- **Nhấn giữ biểu tượng app** ở màn hình chính: **Dịch ảnh** mở thẳng bộ chọn ảnh, **Dịch nhanh** mở màn Dịch. Có thể kéo hai lối tắt này ra màn hình chính.
 
 App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (hoặc chữ trong ảnh) có vẻ là ngôn ngữ kia, app hỏi **Đổi sang …** hay **Vẫn dịch**, như với chữ gõ.
 

@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1",
+  "tool": "tools/check_apk.py",
+  "checked_at_utc": "2026-12-12T02:58:54+00:00",
+  "result": "PASS",
+  "apk": {
+    "file": "app-arm64-v8a-release.apk",
+    "bytes": 521021025,
+    "sha256": "edf8e2d4137bab86d166f921763eb6c6b33c474fdb1b82b4e1b556c25cd9d87b",
+    "expected_abis": [
+      "arm64-v8a"
+    ]
+  },
+  "android_manifest": {
+    "package": "vn.viettechtrans.app",
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "min_sdk": 26,
+    "target_sdk": 36,
+    "permissions": [
+      "android.permission.RECORD_AUDIO",
+      "vn.viettechtrans.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ]
+  },
+  "native": {
+    "abis": [
+      "arm64-v8a"
+    ],
+    "libraries": [
+      {
+        "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+        "bytes": 10096
+      },
+      {
+        "path": "lib/arm64-v8a/libmlkit_google_ocr_pipeline.so",
+        "bytes": 11064544
+      },
+      {
+        "path": "lib/arm64-v8a/libonnxruntime.so",
+        "bytes": 32990480
+      },
+      {
+        "path": "lib/arm64-v8a/libonnxruntime4j_jni.so",
+        "bytes": 111648
+      },
+      {
+        "path": "lib/arm64-v8a/libsherpa-onnx-jni.so",
+        "bytes": 24169352
+      }
+    ]
+  },
+  "mt": {
+    "manifest_sha256": "49bf42206311282311e0c4fa292ef1e6555cec96e75a858073545d6e00f16599",
+    "schema_version": "3.0",
+    "package_id": "vtt-core9-a10-q44_b16c",
+    "package_version": "2.0.0",
+    "variant": "q44_b16c",
+    "evidence": "evidence/phase04/mt_core9_q44_b16c/run.json",
+    "files": [
+      {
+        "path": "LICENSE_NOTES.md",
+        "bytes": 3801,
+        "sha256": "976b1e71ec7624a5873f05f636b04fa60f9d96214b2c47b57eba1e120733ca6d"
+      },
+      {
+        "path": "glossary.json",
+        "bytes": 701796,
+        "sha256": "5e08fe3fefe665d7732d91197ecaffad11166a0108650f562c4370d1540af472"
+      },
+      {
+        "path": "golden.jsonl",
+        "bytes": 22957,
+        "sha256": "f2951a1e1f768d447a8257f57655197b7f05879bfd017ad06ea14c8c293206f0"
+      },
+      {
+        "path": "model.onnx",
+        "bytes": 360004238,
+        "sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa"
+      },
+      {
+        "path": "tokenizer/charsmap.bin",
+        "bytes": 237561,
+        "sha256": "51d3684747b35ef99cd4802f37cc1ee0c6bec4d060814f774efb1066d3c167f2"
+      },
+      {
+        "path": "tokenizer/merges.txt",
+        "bytes": 1012763,
+        "sha256": "44748a9ce4c9f172ef326ba65a600fde367f243513ff0b2bb147511062f7dbef"
+      },
+      {
+        "path": "tokenizer/vocab.txt",
+        "bytes": 465227,
+        "sha256": "b6e06a15b825f80c3c5dc1f8508227e345700b0f1d17c7a7c3cac1a5166cdc3b"
+      }
+    ],
+    "glossary_sha256": "5e08fe3fefe665d7732d91197ecaffad11166a0108650f562c4370d1540af472",
+    "model_sha256": "24e95c3be436f5e1b2bfe8bd808f2ba13165ef694a27b73abc8ef1f7385016fa",
+    "model_stored": true,
+    "core_refs": [
+      {
+        "path": "Core/local_experiments/9th core/jobs/phase03/a10-10-20261207-001/handoff/phase04-handoff.json",
+        "sha256": "88fe083bb492393468d7c6ab80b161239b9d53d81d263ad6a28cafc83bfca6a2"
+      }
+    ]
+  },
+  "models": {
+    "manifest_sha256": "7619620291ba53970972928399f9cf0aa58e484b050623466b0ccca0f9101001",
+    "lock_sha256": "9eb5d028cc09d15176c8292f00066086b3b53de8e7d77fb13393a8317f133363",
+    "roles": [
+      "stt_en",
+      "stt_vi",
+      "tts_en",
+      "tts_vi",
+      "vad"
+    ],
+    "espeak_data": {
+      "file_count": 244,
+      "bytes": 954522,
+      "sha256_tree": "10cc7219599abc112e19819dd870658a632907d6bb654c368f46e5f4bfc820df"
+    },
+    "files": 16
+  },
+  "ocr": {
+    "files": 21,
+    "bytes": 1486803
+  },
+  "problems": []
+}

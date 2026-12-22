@@ -41,7 +41,10 @@ class Glossary internal constructor(
     val version: Int,
     /** Revision of the glossary package ("r02"), from the bundle's package references; null when absent. */
     val revision: String?,
-    /** false: Core has not finished reviewing the meanings; the UI calls the list temporary. */
+    /**
+     * false: not every batch of Core's manifest is in the bundle yet; the UI calls the list temporary. true would not
+     * mean the meanings are reviewed (Core phase02 GLOSSARY.md: `complete` only says every batch was imported).
+     */
     val complete: Boolean,
     val entries: List<GlossaryEntry>,
 ) {
@@ -177,15 +180,21 @@ class Glossary internal constructor(
     )
 }
 
+/** An entry found in a translation but not marked in it ([TermDisplay]), with the reason shown in the terms card. */
+data class DoubtfulTerm(val entry: GlossaryEntry, val doubt: Doubt)
+
 /** The glossary entries to show for one translation: each entry once, in reading order. */
 data class TermsFound(
+    /** Entries marked in the translation (DR-12), at most the limit given. */
     val entries: List<GlossaryEntry>,
-    /** Further distinct entries that were found but are not in [entries]. */
+    /** Further distinct marked entries that were found but are not in [entries]. */
     val more: Int,
     /** [Glossary.label] of the glossary they come from ("v50/r02"). */
     val glossaryLabel: String,
     /** [Glossary.complete]: false for a temporary list. */
     val complete: Boolean,
+    /** Entries found but not marked ([TermDisplay.doubtOf]), all of them, in reading order. */
+    val doubtful: List<DoubtfulTerm> = emptyList(),
 )
 
 /** At most [max] entries of [language] found in [text] (a term repeated in the text is listed once); null when none. */
@@ -195,10 +204,15 @@ fun Glossary.termsFound(text: String, language: Lang, max: Int): TermsFound? = t
  * [termsFound] over several model outputs, each looked up on its own (no term spans two of them), entries in the
  * order of [texts] and listed once.
  */
-fun Glossary.termsFound(texts: List<String>, language: Lang, max: Int): TermsFound? {
-    val found = texts.flatMap { lookup(it, language) }.map { it.entry }.distinct()
+fun Glossary.termsFound(texts: List<String>, language: Lang, max: Int): TermsFound? =
+    termsOf(texts.flatMap { lookup(it, language) }.map { it.entry }.distinct(), max)
+
+/** [found] (distinct, reading order) split into marked entries (at most [max]) and doubtful ones; null when empty. */
+internal fun Glossary.termsOf(found: List<GlossaryEntry>, max: Int): TermsFound? {
     if (found.isEmpty()) return null
-    return TermsFound(found.take(max), found.size - minOf(found.size, max), label, complete)
+    val sure = found.filter { TermDisplay.doubtOf(it) == null }
+    val doubtful = found.mapNotNull { e -> TermDisplay.doubtOf(e)?.let { DoubtfulTerm(e, it) } }
+    return TermsFound(sure.take(max), sure.size - minOf(sure.size, max), label, complete, doubtful)
 }
 
 /**

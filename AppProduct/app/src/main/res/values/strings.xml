@@ -67,6 +67,22 @@
     <string name="glossary_more">Còn %1$d thuật ngữ khác trong bản dịch.</string>
     <string name="glossary_note_temporary">Danh sách thuật ngữ Core 9 %1$s là bản tạm, nghĩa có thể không hợp ngữ cảnh.</string>
     <string name="glossary_note">Danh sách thuật ngữ Core 9 %1$s; nghĩa có thể không hợp ngữ cảnh.</string>
+    <!-- DR-12: marked terms, their note, and the entries found but not marked -->
+    <string name="glossary_hint">Chạm vào từ được gạch chân trong bản dịch để xem chú thích.</string>
+    <string name="glossary_doubtful_title">Không gạch chân vì có thể không hợp ngữ cảnh</string>
+    <string name="glossary_doubt_core">Core ghi mục này có thể không phù hợp.</string>
+    <string name="glossary_doubt_non_it">Bộ thuật ngữ giải nghĩa từ này theo nghĩa giao thông, dễ sai trong câu IT.</string>
+    <string name="glossary_doubt_syllable">Không gạch chân từ đơn viết thường vì dễ khớp nhầm, như \"mục\" trong \"thư mục\".</string>
+    <string name="terms_unavailable">Không tra được thuật ngữ IT: %1$s.</string>
+    <string name="term_note_source">Thông tin IT từ bộ thuật ngữ Core 9 %1$s, có thể không phải nghĩa duy nhất trong câu. Bản dịch không bị sửa.</string>
+    <string name="term_note_source_temporary">Thông tin IT từ bộ thuật ngữ Core 9 %1$s (bản tạm), có thể không phải nghĩa duy nhất trong câu. Bản dịch không bị sửa.</string>
+    <string name="term_note_close">Đóng</string>
+    <string name="settings_terms_title">Chú thích thuật ngữ IT</string>
+    <string name="settings_terms_text">Gạch chân thuật ngữ IT trong bản dịch theo bộ thuật ngữ của Core; chạm vào từ được gạch chân để xem nghĩa. Tắt thì ẩn cả thẻ thuật ngữ và dòng báo không tra được. Chỉ để xem, bản dịch không bị sửa.</string>
+    <string name="settings_terms_switch">Gạch chân thuật ngữ</string>
+    <string name="settings_terms_ready">Bộ thuật ngữ Core 9 %1$s: %2$d mục.</string>
+    <string name="settings_terms_ready_temporary">Bộ thuật ngữ Core 9 %1$s (bản tạm): %2$d mục.</string>
+    <string name="settings_terms_loading">Đang nạp bộ thuật ngữ…</string>
 
     <!-- Dịch ảnh (DR-10) -->
     <string name="image_camera">Chụp ảnh</string>

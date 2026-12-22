@@ -73,6 +73,9 @@ fun ConversationScreen(
 ) {
     val vm: ConversationViewModel = viewModel { ConversationViewModel(container) }
     val ui by vm.ui.collectAsStateWithLifecycle()
+    // "Chú thích thuật ngữ IT" (DR-12): glossary terms are marked in the bubbles only while it is on.
+    val termNotesOn by container.prefs.termNotes.collectAsStateWithLifecycle()
+    val termNotes by vm.termNotes.collectAsStateWithLifecycle()
     val history by vm.history.collectAsStateWithLifecycle()
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -156,8 +159,9 @@ fun ConversationScreen(
                 onReplay = vm::replay,
                 onEdit = { editing = it },
                 onShow = { m -> showing = m.translation ?: m.source },
-                header = { Notices(ui, vm::dismissNotice) },
+                header = { Notices(ui, vm::dismissNotice, termsUnavailable = termNotes.unavailable?.takeIf { termNotesOn }) },
                 modifier = Modifier.weight(1f),
+                termNotes = if (termNotesOn) termNotes else ConversationTermNotes(),
             )
         }
     }
@@ -223,7 +227,7 @@ fun ConversationScreen(
 }
 
 @Composable
-private fun Notices(ui: ConversationUi, onDismiss: () -> Unit) {
+private fun Notices(ui: ConversationUi, onDismiss: () -> Unit, termsUnavailable: String? = null) {
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (ui.loading.isNotEmpty()) {
             Text(
@@ -233,6 +237,8 @@ private fun Notices(ui: ConversationUi, onDismiss: () -> Unit) {
             )
         }
         if (ui.hasTranslator == false) NoticeCard(stringResource(R.string.banner_no_mt), Modifier.fillMaxWidth())
+        // DR-12: marking is on but the glossary cannot be used; translations are shown as usual.
+        termsUnavailable?.let { NoticeCard(stringResource(R.string.terms_unavailable, it), Modifier.fillMaxWidth()) }
         ui.notice?.let { notice ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 NoticeCard(notice, modifier = Modifier.weight(1f))

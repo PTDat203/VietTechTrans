@@ -1,6 +1,6 @@
 # DR-11 — Student v2 (Core 9th A10/10) trên app: engine T5 và gói MT v3
 
-**Trạng thái:** đã chốt · **Ngày:** 2026-12-11 · **Người viết:** Đạt (Claude soạn) ·
+**Trạng thái:** đã chốt; phần hiển thị glossary bổ sung bởi [DR-12](DR-12_danh_dau_thuat_ngu.md) (2026-12-20: gạch chân, chú thích, Hội thoại, báo không khả dụng) · **Ngày:** 2026-12-11 · **Người viết:** Đạt (Claude soạn) ·
 **Liên quan:** thay thế một phần [DR-07](DR-07_engine_dich_goi_mt.md) (model và gói Marian §6–7, lượng tử hoá §13–14;
 giữ §12 giới hạn đầu ra R10, §16 chính sách rule dịch text v1, §17 kiểm APK); hợp đồng
 [mt_package_v3.md](../contracts/mt_package_v3.md); Core `local_experiments/9th core` (commit `acd86f5`), run

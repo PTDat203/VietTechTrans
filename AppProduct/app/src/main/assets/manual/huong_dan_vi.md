@@ -15,7 +15,7 @@ VietTechTrans dịch nói giữa **tiếng Việt và tiếng Anh**, chạy hoà
 
 1. Chạm nút ngôn ngữ của mình rồi nói. Vòng sáng quanh nút cho biết app đang nghe.
 2. Nói xong, ngừng khoảng 1,5 giây: app tự dừng nghe. Muốn dừng ngay thì chạm lại nút của mình.
-3. App hiện câu vừa nghe (chữ nhỏ) và bản dịch (chữ đậm), rồi đọc bản dịch bằng giọng ngôn ngữ kia.
+3. App hiện câu vừa nghe (chữ nhỏ) và bản dịch (chữ đậm), rồi đọc bản dịch bằng giọng ngôn ngữ kia. Thuật ngữ IT trong bản dịch được gạch chân: chạm vào để xem chú thích (xem mục "Dịch nhanh").
 4. Đến lượt người kia: nút của họ hiện **Đến lượt bạn / Your turn**; họ chạm nút đó để trả lời.
 
 Mỗi lượt đi qua ba bước **Nghe › Dịch › Đọc**. Thanh hướng dẫn ngay trên hai nút micro tô sáng bước đang chạy và ghi bằng cả hai thứ tiếng ai đang nói, ai cần chờ và ai nói tiếp, ví dụ "Mời nói. Nói xong im lặng 1,5 giây hoặc chạm lại nút Tiếng Việt." cho người Việt và "The Vietnamese speaker is talking. Please wait." cho người kia.
@@ -89,7 +89,11 @@ Mở **☰ → Dịch nhanh** để dịch một chiều (ví dụ đọc biển
 
 Chữ có nhiều dòng (tiêu đề và đoạn văn, danh sách) được dịch từng dòng và giữ nguyên các dòng. Các câu ở màn Dịch không lưu vào lịch sử.
 
-Nếu bản dịch có thuật ngữ công nghệ thông tin, thẻ **Thuật ngữ trong bản dịch** hiện dưới bản dịch: mỗi dòng là thuật ngữ trong bản dịch → thuật ngữ tương ứng ở ngôn ngữ kia, kèm định nghĩa tiếng Việt (ví dụ "bản sao lưu → backup"). Thẻ hiện tối đa 6 thuật ngữ và ghi số thuật ngữ còn lại. Danh sách lấy từ bộ thuật ngữ của nhóm (Core 9 v50/r02), còn là **bản tạm** nên nghĩa có thể không hợp ngữ cảnh. Thẻ chỉ để tham khảo: app không sửa bản dịch theo danh sách này.
+Nếu bản dịch có thuật ngữ công nghệ thông tin, thuật ngữ đó được **gạch chân** trong bản dịch. **Chạm vào từ gạch chân** để mở chú thích ngay cạnh từ: thuật ngữ → thuật ngữ tương ứng ở ngôn ngữ kia (ví dụ "bộ định tuyến → router"), định nghĩa tiếng Việt và tiếng Anh. Bấm **Đóng** hoặc chạm ra ngoài để tắt. Hội thoại cũng gạch chân như vậy; chạm vào chỗ khác của bản dịch vẫn phóng to như cũ.
+
+Thẻ **Thuật ngữ trong bản dịch** dưới bản dịch liệt kê các thuật ngữ đã gạch chân (tối đa 6, ghi số thuật ngữ còn lại). Một số từ có trong bộ thuật ngữ nhưng **không gạch chân vì có thể không hợp ngữ cảnh**: từ đơn viết thường như "mục", "lịch", "mã" (dễ chỉ là một phần của "thư mục", "lịch sử", "mã hoá"; quy tắc này cũng áp cho "email", "micro") các mục nhóm Core đã ghi là có thể không phù hợp (như "tệp", "vé") và hai từ tiếng Anh mà bộ thuật ngữ giải nghĩa theo nghĩa giao thông ("platform" là "sân ga", "transfer" là "chuyển tuyến"). Thẻ ở màn Dịch nhanh vẫn liệt kê chúng kèm lý do; Hội thoại không có thẻ này.
+
+Danh sách lấy từ bộ thuật ngữ của nhóm (Core 9 v50/r02), còn là **bản tạm**: app chỉ so chữ, không hiểu ngữ cảnh, nên một từ có thể mang nghĩa khác trong câu (ví dụ "image" trong bộ thuật ngữ là gói tệp để chạy phần mềm, không phải hình ảnh). Chú thích chỉ để tham khảo: app không sửa bản dịch theo danh sách này. Nếu bộ thuật ngữ thiếu hoặc hỏng, app ghi "Không tra được thuật ngữ IT: …" (Dịch nhanh: dưới bản dịch; Hội thoại: ở đầu khung chat); bản dịch vẫn hiện bình thường. Tắt trong **Cài đặt → Chú thích thuật ngữ IT** thì mất gạch chân, thẻ **Thuật ngữ trong bản dịch** và dòng "Không tra được thuật ngữ IT"; bản dịch giữ nguyên.
 
 ## Dịch ảnh {#image}
 
@@ -115,6 +119,7 @@ App dịch theo chiều đang chọn ở màn Dịch. Nếu chữ gửi sang (ho
 ## Cài đặt và kiểm tra máy {#settings}
 
 - **Giọng đọc**: tốc độ đọc bản dịch **Chậm**, **Bình thường** hoặc **Nhanh**. Đọc chậm giúp người nghe theo kịp khi nói chuyện.
+- **Chú thích thuật ngữ IT**: bật/tắt gạch chân thuật ngữ IT trong bản dịch (mặc định bật; tắt thì ẩn cả thẻ thuật ngữ và dòng báo không tra được) và xem bộ thuật ngữ đang dùng (phiên bản, số mục) hoặc lý do không dùng được.
 - **Kiểm tra máy này**: đo máy của bạn (nạp mô hình, tốc độ dịch, đọc và nghe, RAM) và cho biết máy có đạt cấu hình tối thiểu không. Mất khoảng 1–2 phút. Bấm **Sao chép kết quả** để gửi cho nhóm phát triển.
 - **Bộ case rule dịch (v1)**: chạy các câu kiểm tra cố định của chính sách rule dịch qua đúng luồng của app và lưu kết quả để nhóm đối chiếu.
 - **Nhật ký rule dịch**: các câu cần kiểm tra thuật ngữ, câu có ký hiệu mô hình dịch không đọc được, bản dịch có thể chưa hết, bản dịch không hợp lệ và các lần chọn "Vẫn dịch"; sao chép hoặc xoá được.

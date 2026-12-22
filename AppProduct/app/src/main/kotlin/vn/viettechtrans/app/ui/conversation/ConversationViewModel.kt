@@ -1,16 +1,24 @@
 package vn.viettechtrans.app.ui.conversation
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.random.Random
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import vn.viettechtrans.app.AppContainer
@@ -20,6 +28,11 @@ import vn.viettechtrans.app.history.StoredConversation
 import vn.viettechtrans.app.history.StoredMessage
 import vn.viettechtrans.app.mt.Direction
 import vn.viettechtrans.app.mt.Lang
+import vn.viettechtrans.app.mt.glossary.Glossary
+import vn.viettechtrans.app.mt.glossary.GlossaryStatus
+import vn.viettechtrans.app.mt.glossary.GlossaryTrace
+import vn.viettechtrans.app.mt.glossary.TermMark
+import vn.viettechtrans.app.mt.glossary.marks
 import vn.viettechtrans.app.mt.rules.InputDecision
 import vn.viettechtrans.app.mt.rules.LangGuess
 import vn.viettechtrans.app.mt.rules.RuleNote
@@ -36,6 +49,7 @@ import vn.viettechtrans.app.turn.Heard
 import vn.viettechtrans.app.turn.MessageStatus
 import vn.viettechtrans.app.turn.Party
 import vn.viettechtrans.app.turn.TurnTimings
+import vn.viettechtrans.app.ui.common.TermNotes
 
 data class ChatMessage(
     val turn: Int,
@@ -56,6 +70,47 @@ data class ChatMessage(
     /** R12 (status INVALID): why the output was rejected; null shows [vn.viettechtrans.app.turn.TurnRunner.INVALID_OUTPUT]. */
     val invalidMessage: String? = null,
 )
+
+/** The message shows the model's translation (DR-12 marks only those): not an R03/R04 kept literal, not failed or rejected. */
+internal fun ChatMessage.isModelTranslation(): Boolean =
+    translation != null && (status == MessageStatus.OK || status == MessageStatus.NOT_PLAYED) &&
+        notes.none { it == RuleNote.KEPT_LITERAL || it == RuleNote.CONTEXT_TERM }
+
+/**
+ * Glossary marks of every model translation in [messages] (language: the listener's, [Party.other]), by turn, each
+ * with the translation it was computed for. [previous]: the last result; a translation already looked up is reused.
+ */
+internal fun termMarksOf(
+    messages: List<ChatMessage>,
+    glossary: Glossary,
+    previous: Map<Int, Pair<String, List<TermMark>>> = emptyMap(),
+): Map<Int, Pair<String, List<TermMark>>> = messages.filter { it.isModelTranslation() }.associate { m ->
+    val text = m.translation!!
+    val before = previous[m.turn]
+    m.turn to (if (before != null && before.first == text) before else text to glossary.marks(text, m.party.other.lang))
+}
+
+/**
+ * Glossary marks of the conversation's translations (DR-12), by turn, each with the translation it was computed for;
+ * [glossary] null: nothing is marked. [unavailable]: why the glossary cannot be used (Core: say so, never look as if
+ * nothing was found).
+ */
+data class ConversationTermNotes(
+    val glossary: Glossary? = null,
+    val marks: Map<Int, Pair<String, List<TermMark>>> = emptyMap(),
+    val sha256: String = "",
+    val unavailable: String? = null,
+) {
+    /**
+     * The marks of [m]'s translation; none while they are being computed for a new or changed translation (marks are
+     * kept by turn, and a reopened conversation can reuse a turn number), or when [m] does not show a model output.
+     */
+    fun notesFor(m: ChatMessage): TermNotes {
+        val g = glossary ?: return TermNotes()
+        val v = marks[m.turn]?.takeIf { it.first == m.translation && m.isModelTranslation() } ?: return TermNotes()
+        return TermNotes(g, v.second, request = "turn#${m.turn}", sha256 = sha256)
+    }
+}
 
 /** R06: typed text that looks like the other language, waiting for "Đổi sang …" or "Vẫn dịch". */
 data class PendingMismatch(val party: Party, val text: String, val guess: LangGuess, val editTurn: Int? = null)
@@ -105,6 +160,34 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
     val ui: StateFlow<ConversationUi> = _ui.asStateFlow()
     val history = store.summaries
 
+    private val glossaryStatus = MutableStateFlow<GlossaryStatus?>(null)
+
+    /** Read and written only by the [termNotes] transform, which runs one emission at a time. */
+    private var markCache: Map<Int, Pair<String, List<TermMark>>> = emptyMap()
+
+    /**
+     * Core glossary marks of each bubble's translation (DR-12), looked up off the main thread once per translation,
+     * also for a reopened conversation. The screen shows them only while "Chú thích thuật ngữ IT" is on.
+     */
+    val termNotes: StateFlow<ConversationTermNotes> = combine(_ui.map { it.messages }.distinctUntilChanged(), glossaryStatus) { messages, status ->
+        val ready = when (status) {
+            null -> return@combine ConversationTermNotes()
+            is GlossaryStatus.Unavailable -> return@combine ConversationTermNotes(unavailable = status.reason)
+            is GlossaryStatus.Ready -> status
+        }
+        val next = termMarksOf(messages, ready.glossary, markCache)
+        if (Log.isLoggable(GlossaryTrace.TAG, Log.DEBUG)) {
+            for (m in messages) {
+                val v = next[m.turn] ?: continue
+                if (markCache[m.turn] != v) {
+                    Log.d(GlossaryTrace.TAG, GlossaryTrace.lookup(ready.glossary, ready.sha256, "turn#${m.turn}", m.party.other.lang, v.first, v.second))
+                }
+            }
+        }
+        markCache = next
+        ConversationTermNotes(ready.glossary, next, ready.sha256)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, ConversationTermNotes())
+
     private val listenHandles = mutableMapOf<Int, Listener.StopHandle>()
     private val turnStt = mutableMapOf<Int, Long>()
     private var preloadJob: Job? = null
@@ -124,6 +207,7 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
 
     init {
         launchSafe { _ui.update { it.copy(hasTranslator = runner.hasTranslator()) } }
+        launchSafe { glossaryStatus.value = c.glossaryStatus() }
         launchSafe { c.speechEngines.loading.collect { l -> _ui.update { it.copy(loading = l) } } }
         launchSafe { store.refresh() }
         launchSafe {

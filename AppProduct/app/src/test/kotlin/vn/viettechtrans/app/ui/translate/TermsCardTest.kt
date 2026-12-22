@@ -3,6 +3,13 @@ package vn.viettechtrans.app.ui.translate
 import android.content.Context
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
@@ -11,6 +18,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
@@ -22,6 +30,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 import vn.viettechtrans.app.R
+import vn.viettechtrans.app.mt.glossary.Doubt
+import vn.viettechtrans.app.mt.glossary.DoubtfulTerm
 import vn.viettechtrans.app.mt.glossary.GlossaryEntry
 import vn.viettechtrans.app.mt.glossary.TermsFound
 import vn.viettechtrans.app.ui.theme.VttTheme
@@ -72,6 +82,36 @@ class TermsCardTest {
         compose.onAllNodesWithText("→", substring = true).assertCountEquals(0)
         compose.onNodeWithText(str(R.string.glossary_note_temporary, "v50/r02")).assertIsDisplayed()
         compose.onAllNodesWithText(str(R.string.glossary_more, 1).substringBefore("1"), substring = true).assertCountEquals(0)
+    }
+
+    /** DR-12: the hint about tapping marked words, then the entries found but not marked, each with its reason. */
+    @Test
+    fun listsDoubtfulEntriesUnderTheirOwnHeading() {
+        val folder = GlossaryEntry("vi", "mục", "category", "Category for requests", "phân loại dùng cho yêu cầu")
+        val file = GlossaryEntry("vi", "tệp", "attachment", "File sent with a message", "tệp gửi cùng tin nhắn")
+        val platform = GlossaryEntry("en", "platform", "sân ga", "Station area where passengers board trains", "Khu vực hành khách lên tàu")
+        var terms by mutableStateOf(
+            TermsFound(
+                listOf(dashboard), more = 0, glossaryLabel = "v50/r02", complete = false,
+                doubtful = listOf(
+                    DoubtfulTerm(folder, Doubt.SYLLABLE), DoubtfulTerm(file, Doubt.CORE_CAVEAT), DoubtfulTerm(platform, Doubt.NON_IT_SENSE),
+                ),
+            ),
+        )
+        // Scrollable like the Dịch nhanh screen: three doubtful rows are taller than Robolectric's default screen.
+        compose.setContent { VttTheme { Column(Modifier.verticalScroll(rememberScrollState())) { TermsCard(terms) } } }
+        compose.onNodeWithText(str(R.string.glossary_hint)).assertIsDisplayed()
+        compose.onNode(hasText(str(R.string.glossary_doubtful_title)) and isHeading()).performScrollTo().assertIsDisplayed()
+        val reasons = listOf(folder to R.string.glossary_doubt_syllable, file to R.string.glossary_doubt_core, platform to R.string.glossary_doubt_non_it)
+        for ((e, reason) in reasons) {
+            compose.onNodeWithContentDescription(str(R.string.glossary_item, e.term, e.translation, e.definitionVi) + " " + str(reason))
+                .performScrollTo().assertIsDisplayed()
+        }
+        // Nothing marked: no hint about marked words, the doubtful list still shows.
+        terms = TermsFound(emptyList(), 0, "v50/r02", false, listOf(DoubtfulTerm(folder, Doubt.SYLLABLE)))
+        compose.waitForIdle()
+        compose.onAllNodesWithText(str(R.string.glossary_hint)).assertCountEquals(0)
+        compose.onNode(hasText(str(R.string.glossary_doubtful_title)) and isHeading()).assertIsDisplayed()
     }
 
     @Test

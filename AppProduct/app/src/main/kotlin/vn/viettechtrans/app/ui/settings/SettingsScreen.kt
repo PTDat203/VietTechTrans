@@ -8,10 +8,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -20,13 +22,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.util.Locale
@@ -41,6 +46,7 @@ import vn.viettechtrans.app.SpeechSpeed
 import vn.viettechtrans.app.diagnostics.DeviceCheck
 import vn.viettechtrans.app.diagnostics.RuleCaseRunner
 import vn.viettechtrans.app.mt.CoreMt
+import vn.viettechtrans.app.mt.glossary.GlossaryStatus
 import vn.viettechtrans.app.mt.rules.RuleCases
 import vn.viettechtrans.app.ui.common.GradientButton
 import vn.viettechtrans.app.ui.common.ScreenScaffold
@@ -96,6 +102,8 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> Un
     }
 
     val speed by container.prefs.speechSpeed.collectAsStateWithLifecycle()
+    val termNotesOn by container.prefs.termNotes.collectAsStateWithLifecycle()
+    val glossaryStatus by produceState<GlossaryStatus?>(null) { value = container.glossaryStatus() }
 
     ScreenScaffold(title = stringResource(R.string.nav_settings), onHelp = onHelp, onBack = onBack) {
         VttCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.settings_voice), icon = R.drawable.ic_volume_up) {
@@ -114,6 +122,31 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> Un
                         )
                     }
                 }
+            }
+        }
+        // DR-12: mark Core glossary terms in translations; the status says whether lookups can run.
+        VttCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.settings_terms_title), icon = R.drawable.ic_translate) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.settings_terms_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(value = termNotesOn, role = Role.Switch, onValueChange = { container.prefs.setTermNotes(it) }),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.settings_terms_switch), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Switch(checked = termNotesOn, onCheckedChange = null)
+                }
+                val status = when (val g = glossaryStatus) {
+                    null -> stringResource(R.string.settings_terms_loading)
+                    is GlossaryStatus.Ready -> stringResource(
+                        if (g.glossary.complete) R.string.settings_terms_ready else R.string.settings_terms_ready_temporary,
+                        g.glossary.label,
+                        g.glossary.entries.size,
+                    )
+                    is GlossaryStatus.Unavailable -> stringResource(R.string.terms_unavailable, g.reason)
+                }
+                Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         VttCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.check_title), icon = R.drawable.ic_graphic_eq) {

@@ -88,6 +88,8 @@ import vn.viettechtrans.app.ui.common.ScreenScaffold
 import vn.viettechtrans.app.ui.common.ShowImageDialog
 import vn.viettechtrans.app.ui.common.ShowTextDialog
 import vn.viettechtrans.app.ui.common.TalkButton
+import vn.viettechtrans.app.ui.common.TermMarkedText
+import vn.viettechtrans.app.ui.common.TermNotes
 import vn.viettechtrans.app.ui.common.TextActions
 import vn.viettechtrans.app.ui.common.cardColor
 import vn.viettechtrans.app.ui.theme.LocalGradients
@@ -109,6 +111,9 @@ fun roleName(role: EngineRole): String = stringResource(
 fun TranslateScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> Unit) {
     val vm: TranslateViewModel = viewModel { TranslateViewModel(container) }
     val s by vm.state.collectAsStateWithLifecycle()
+    // "Chú thích thuật ngữ IT" (DR-12): marks, terms card and lookup status only while it is on.
+    val termNotesOn by container.prefs.termNotes.collectAsStateWithLifecycle()
+    val termView = s.termView?.takeIf { termNotesOn }
     val permissionText = stringResource(R.string.mic_permission_needed)
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) vm.micTapped() else vm.showNotice(permissionText)
@@ -259,9 +264,17 @@ fun TranslateScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> U
                     onCopy = { TextActions.copy(context, s.translation.orEmpty()) },
                     onShare = { TextActions.share(context, s.translation.orEmpty()) },
                     onShow = { showing = s.translation },
+                    termNotes = termView?.notes ?: TermNotes(),
                 )
-                // Core glossary terms of a model translation (display only, mt_package_v3.md §7).
-                s.terms?.let { TermsCard(it) }
+                // Core glossary terms of a model translation (display only, mt_package_v3.md §7, DR-12).
+                termView?.terms?.let { TermsCard(it) }
+                termView?.unavailable?.let {
+                    Text(
+                        stringResource(R.string.terms_unavailable, it),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
         if (s.translation == null && s.phase == Phase.SPEAKING) {
@@ -508,6 +521,7 @@ private fun ResultCard(
     onCopy: () -> Unit,
     onShare: () -> Unit,
     onShow: () -> Unit,
+    termNotes: TermNotes = TermNotes(),
 ) {
     Box(
         modifier = Modifier
@@ -524,7 +538,11 @@ private fun ResultCard(
                 color = Color.White.copy(alpha = 0.85f),
             )
             SelectionContainer {
-                Text(translation, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                // Glossary terms are underlined; tapping one opens its note (DR-12). The text itself is unchanged.
+                TermMarkedText(
+                    translation, termNotes, style = MaterialTheme.typography.headlineSmall, color = Color.White,
+                    markBackground = Color.White.copy(alpha = 0.22f),
+                )
             }
             for (n in notes) {
                 val info = n == RuleNote.KEPT_LITERAL || n == RuleNote.REPEATS_COLLAPSED

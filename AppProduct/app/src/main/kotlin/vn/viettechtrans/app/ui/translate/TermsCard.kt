@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import vn.viettechtrans.app.R
+import vn.viettechtrans.app.mt.glossary.Doubt
 import vn.viettechtrans.app.mt.glossary.GlossaryEntry
 import vn.viettechtrans.app.mt.glossary.TermsFound
 import vn.viettechtrans.app.ui.common.cardColor
@@ -42,8 +43,11 @@ import vn.viettechtrans.app.ui.theme.LocalGradients
 /**
  * "Thuật ngữ trong bản dịch": Core glossary entries found in the translation (docs/contracts/mt_package_v3.md §7),
  * each as term → its translation with the Vietnamese definition, then a note that the list may not fit the
- * context (and is temporary while Core's review is incomplete). It sits under the result card, in the screen's
+ * context (and is temporary while the bundle is not complete). It sits under the result card, in the screen's
  * card style, with the brand gradient as the accent; it never changes the translation above it.
+ *
+ * DR-12: the entries marked in the translation come first, with a hint that tapping a marked word opens its note;
+ * entries found but not marked ([TermsFound.doubtful]) follow under their own heading, each with the reason.
  */
 @Composable
 internal fun TermsCard(terms: TermsFound, modifier: Modifier = Modifier) {
@@ -55,6 +59,9 @@ internal fun TermsCard(terms: TermsFound, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.semantics { heading() },
             )
+            if (terms.entries.isNotEmpty()) {
+                Text(stringResource(R.string.glossary_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             for (entry in terms.entries) TermRow(entry)
             if (terms.more > 0) {
                 Text(
@@ -62,6 +69,15 @@ internal fun TermsCard(terms: TermsFound, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            if (terms.doubtful.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.glossary_doubtful_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp).semantics { heading() },
+                )
+                for (d in terms.doubtful) TermRow(d.entry, reason = stringResource(doubtText(d.doubt)))
             }
             Row(verticalAlignment = Alignment.Top) {
                 Icon(
@@ -84,10 +100,17 @@ internal fun TermsCard(terms: TermsFound, modifier: Modifier = Modifier) {
     }
 }
 
-/** One entry; TalkBack reads it as one sentence instead of the arrow and the separate lines. */
+/** Why a found entry is not marked in the translation (DR-12 §7.3). */
+internal fun doubtText(doubt: Doubt): Int = when (doubt) {
+    Doubt.CORE_CAVEAT -> R.string.glossary_doubt_core
+    Doubt.NON_IT_SENSE -> R.string.glossary_doubt_non_it
+    Doubt.SYLLABLE -> R.string.glossary_doubt_syllable
+}
+
+/** One entry; TalkBack reads it as one sentence instead of the arrow and the separate lines. [reason]: why it is not marked. */
 @Composable
-private fun TermRow(entry: GlossaryEntry) {
-    val spoken = stringResource(R.string.glossary_item, entry.term, entry.translation, entry.definitionVi)
+private fun TermRow(entry: GlossaryEntry, reason: String? = null) {
+    val spoken = stringResource(R.string.glossary_item, entry.term, entry.translation, entry.definitionVi) + (reason?.let { " $it" } ?: "")
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -114,6 +137,7 @@ private fun TermRow(entry: GlossaryEntry) {
             if (entry.definitionVi.isNotBlank()) {
                 Text(entry.definitionVi, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            reason?.let { Text("⚠ $it", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }

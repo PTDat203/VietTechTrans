@@ -16,7 +16,8 @@ Mỗi lựa chọn công nghệ đưa vào code có một báo cáo mini (sketch
 | DR-08 | Đo đạc & evidence | M8 | chưa viết |
 | DR-09 | Thu gọn app (một bản offline, bỏ chức năng phụ) | 2026-10-07 | [đã chốt](DR-09_thu_gon_app.md) |
 | DR-10 | Dịch ảnh: ML Kit Text Recognition, mô hình đóng gói trong APK | 2026-11-26 | [đã chốt](DR-10_dich_anh_ocr.md) |
-| DR-11 | Student v2 (Core 9th A10/10): engine T5, gói MT v3 `q44` khối 16, model không nén trong APK | 2026-12-11 | [đã chốt](DR-11_student_v2_core9.md) |
+| DR-11 | Student v2 (Core 9th A10/10): engine T5, gói MT v3 `q44` khối 16, model không nén trong APK | 2026-12-11 | [đã chốt](DR-11_student_v2_core9.md), hiển thị glossary bổ sung bởi DR-12 |
+| DR-12 | Đánh dấu thuật ngữ IT trong bản dịch (glossary Core 9) và chú thích khi chạm | 2026-12-20 | [đã chốt](DR-12_danh_dau_thuat_ngu.md) |
 
 Quy ước:
 

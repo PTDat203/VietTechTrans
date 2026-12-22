@@ -3,14 +3,19 @@ package vn.viettechtrans.app
 import android.content.Context
 import android.util.Log
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import vn.viettechtrans.app.audio.MicRecorder
 import vn.viettechtrans.app.history.ConversationStore
 import vn.viettechtrans.app.mt.CoreMt
 import vn.viettechtrans.app.mt.CoreMtProvider
+import vn.viettechtrans.app.mt.MtPackageManifest
 import vn.viettechtrans.app.mt.TranslatorRegistry
 import vn.viettechtrans.app.mt.glossary.Glossary
+import vn.viettechtrans.app.mt.glossary.GlossaryLoader
+import vn.viettechtrans.app.mt.glossary.GlossaryStatus
+import vn.viettechtrans.app.mt.glossary.GlossaryTrace
 import vn.viettechtrans.app.mt.rules.RuleLexicon
 import vn.viettechtrans.app.mt.rules.RuleLog
 import vn.viettechtrans.app.mt.rules.TextRules
@@ -50,21 +55,27 @@ class AppContainer(context: Context) {
         CoreMtProvider.open(appContext) { text -> textRules.literals.spans(text).map { it.start until it.end } }.also { coreMtCache = it }
     }
 
-    /** Parsed once, on first use; any failure (no v3 package, unreadable or invalid bundle) gives null. */
+    /** Loaded and checked once, on first use ([GlossaryLoader]: SHA-256, schema and counts against the manifest). */
     private val glossaryLoad = lazy {
-        try {
-            appContext.assets.open(Glossary.ASSET).use { Glossary.parse(it.readBytes().decodeToString()) }
-        } catch (e: Exception) {
-            Log.w("Glossary", "no glossary: ${e.javaClass.simpleName} ${e.message}")
+        fun read(path: String): ByteArray? = try {
+            appContext.assets.open(path).use { it.readBytes() }
+        } catch (e: IOException) {
             null
         }
+        val status = GlossaryLoader.loadFrom(read(MtPackageManifest.ASSET_PATH)?.decodeToString()) { file -> read("mt/$file") }
+        if (status is GlossaryStatus.Unavailable) Log.w(GlossaryTrace.TAG, "glossary unavailable: ${status.reason}")
+        status
     }
 
     /**
-     * Core 9 glossary of the MT package (assets/mt/glossary.json, docs/contracts/mt_package_v3.md §7), loaded off
-     * the main thread (about 0.7 MB of JSON); null when absent or invalid. Display only: never part of a translation.
+     * Core 9 glossary of the MT package (assets/mt/glossary.json, docs/contracts/mt_package_v3.md §7), loaded off the
+     * main thread (about 0.7 MB of JSON) and checked against the manifest; [GlossaryStatus.Unavailable] says why it
+     * cannot be used. Display only: never part of a translation (DR-11 §7, DR-12).
      */
-    suspend fun glossary(): Glossary? = withContext(Dispatchers.IO) { glossaryLoad.value }
+    suspend fun glossaryStatus(): GlossaryStatus = withContext(Dispatchers.IO) { glossaryLoad.value }
+
+    /** [glossaryStatus] when ready, otherwise null. */
+    suspend fun glossary(): Glossary? = glossaryStatus().glossaryOrNull
 
     /** Text-input rules of docs/contracts/mt_app_rule_policy_v1.md with the reviewed lexicon (assets/text). */
     val textRules: TextRules by lazy {

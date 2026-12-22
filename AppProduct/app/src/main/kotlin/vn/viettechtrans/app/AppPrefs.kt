@@ -21,7 +21,21 @@ class AppPrefs(context: Context) {
         _speechSpeed.value = speed
     }
 
+    private val _termNotes = MutableStateFlow(prefs.getBoolean(KEY_TERM_NOTES, true))
+
+    /**
+     * "Chú thích thuật ngữ IT" (DR-12): mark Core glossary terms in translations, tap one for its note, and list them
+     * under a Dịch nhanh result. On by default. Off: translations show no marks, no terms card and no lookup status.
+     */
+    val termNotes: StateFlow<Boolean> = _termNotes
+
+    fun setTermNotes(on: Boolean) {
+        prefs.edit().putBoolean(KEY_TERM_NOTES, on).apply()
+        _termNotes.value = on
+    }
+
     private companion object {
         const val KEY_SPEECH_SPEED = "speech_speed"
+        const val KEY_TERM_NOTES = "term_notes"
     }
 }

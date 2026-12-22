@@ -32,6 +32,7 @@ fun ChatLayout(
     onShow: (ChatMessage) -> Unit,
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    termNotes: ConversationTermNotes = ConversationTermNotes(),
 ) {
     val list = rememberLazyListState()
     val extra = if (ui.listening != null) 1 else 0
@@ -54,7 +55,7 @@ fun ChatLayout(
             items(ui.messages, key = { it.turn }) { m ->
                 MessageBubble(
                     m, canEdit = ui.canEdit(m), onReplay = { onReplay(m) }, onEdit = { onEdit(m) }, onShow = { onShow(m) },
-                    modifier = Modifier.animateItem(),
+                    modifier = Modifier.animateItem(), termNotes = termNotes.notesFor(m),
                 )
             }
             ui.listening?.let { party ->

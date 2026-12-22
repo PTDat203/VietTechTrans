@@ -2,8 +2,10 @@ package vn.viettechtrans.app.ui.translate
 
 import android.graphics.Bitmap
 import android.net.Uri
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -21,8 +23,12 @@ import vn.viettechtrans.app.AppContainer
 import vn.viettechtrans.app.Incoming
 import vn.viettechtrans.app.mt.Direction
 import vn.viettechtrans.app.mt.Lang
+import vn.viettechtrans.app.mt.glossary.GlossaryStatus
+import vn.viettechtrans.app.mt.glossary.GlossaryTrace
 import vn.viettechtrans.app.mt.glossary.TermsFound
+import vn.viettechtrans.app.mt.glossary.marks
 import vn.viettechtrans.app.mt.glossary.termsFound
+import vn.viettechtrans.app.ui.common.TermNotes
 import vn.viettechtrans.app.mt.rules.InputDecision
 import vn.viettechtrans.app.mt.rules.LangGuess
 import vn.viettechtrans.app.mt.rules.RuleNote
@@ -37,6 +43,13 @@ import vn.viettechtrans.app.speech.Listener
 import vn.viettechtrans.app.text.SttPostProcessor
 import vn.viettechtrans.app.turn.MtOutcome
 import vn.viettechtrans.app.turn.TurnTimings
+
+/**
+ * Core glossary terms of one translation (DR-12): [notes] mark them in the result card, [terms] lists them under it
+ * (null when none matched); [unavailable] says why lookup could not run (the glossary is missing, broken or does not
+ * match the manifest).
+ */
+data class TermView(val terms: TermsFound? = null, val notes: TermNotes = TermNotes(), val unavailable: String? = null)
 
 /** READING_IMAGE: Dịch ảnh, the text of a picture is being read (DR-10). */
 enum class Phase { IDLE, LOADING, LISTENING, RECOGNIZING, READING_IMAGE, TRANSLATING, SPEAKING }
@@ -59,11 +72,11 @@ data class TranslateUiState(
     val notes: List<RuleNote> = emptyList(),
     val checkTerms: List<String> = emptyList(),
     /**
-     * Core glossary terms found in [translation] (docs/contracts/mt_package_v3.md §7), shown under it. Only for a
-     * model translation (never an R03/R04 kept literal); null when nothing matched or there is no glossary.
-     * Display only: the translation is never changed by it.
+     * Core glossary terms found in [translation] (docs/contracts/mt_package_v3.md §7, DR-12): marked in it and listed
+     * under it. Only for a model translation (never an R03/R04 kept literal); null when there is none. Display only:
+     * the translation is never changed by it. The screen shows it only while "Chú thích thuật ngữ IT" is on.
      */
-    val terms: TermsFound? = null,
+    val termView: TermView? = null,
     /** R02: "Dịch" was tapped with nothing to translate. */
     val emptyTried: Boolean = false,
     /** R06: the text looks like the other language; waiting for "Đổi sang …" or "Vẫn dịch". */
@@ -118,6 +131,9 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
 
     private var job: Job? = null
     private var preloadJob: Job? = null
+
+    /** Numbers the glossary lookups of this screen for the query trace ("dich#3", DR-12 §7.6). */
+    private val lookups = AtomicInteger()
     private var stopHandle: Listener.StopHandle? = null
 
     /** Any unexpected error in a screen job becomes a notice instead of closing the app. */
@@ -173,7 +189,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
 
     private fun clearResult() = _state.update {
         it.copy(
-            translation = null, lastSource = null, timings = null, notes = emptyList(), checkTerms = emptyList(), terms = null, mismatch = null,
+            translation = null, lastSource = null, timings = null, notes = emptyList(), checkTerms = emptyList(), termView = null, mismatch = null,
             notice = null, overlay = null, overlayUnmatched = false,
         )
     }
@@ -237,7 +253,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
                 timings = null,
                 notes = emptyList(),
                 checkTerms = emptyList(),
-                terms = null,
+                termView = null,
                 mismatch = null,
                 notice = null,
             )
@@ -269,7 +285,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
         c.speaker.stop()
         _state.update {
             it.copy(
-                direction = direction, translation = null, lastSource = null, timings = null, notes = emptyList(), terms = null, notice = null,
+                direction = direction, translation = null, lastSource = null, timings = null, notes = emptyList(), termView = null, notice = null,
                 overlay = null, overlayUnmatched = false,
             )
         }
@@ -348,7 +364,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = d.text, lastSource = d.text, timings = TurnTimings(),
-                        typedResult = true, notes = listOf(d.note), checkTerms = emptyList(), terms = null, overlay = null, overlayUnmatched = false,
+                        typedResult = true, notes = listOf(d.note), checkTerms = emptyList(), termView = null, overlay = null, overlayUnmatched = false,
                     )
                 }
             }
@@ -377,7 +393,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
             _state.update {
                 it.copy(
                     direction = reversed, phase = Phase.IDLE, partial = "", translation = null, lastSource = null, timings = null, notes = emptyList(),
-                    terms = null, overlay = null, overlayUnmatched = false,
+                    termView = null, overlay = null, overlayUnmatched = false,
                 )
             }
             preload(delayMs = 0)
@@ -400,13 +416,13 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
         when (result) {
             MtOutcome.NoTranslator ->
                 _state.update {
-                    it.copy(phase = Phase.IDLE, translation = null, lastSource = text, timings = timings, typedResult = typed, notes = inputNotes, terms = null)
+                    it.copy(phase = Phase.IDLE, translation = null, lastSource = text, timings = timings, typedResult = typed, notes = inputNotes, termView = null)
                 }
             is MtOutcome.Failed ->
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = null, notice = result.message, lastSource = text, timings = null, typedResult = typed,
-                        notes = inputNotes, terms = null,
+                        notes = inputNotes, termView = null,
                     )
                 }
             // R12: no translation is shown; the source stays in the box to be corrected.
@@ -414,7 +430,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = null, notice = result.message, lastSource = text, timings = null, typedResult = typed,
-                        notes = inputNotes, terms = null,
+                        notes = inputNotes, termView = null,
                     )
                 }
             is MtOutcome.Ok -> {
@@ -424,7 +440,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = result.text, lastSource = text, timings = withMt, typedResult = typed,
-                        notes = (inputNotes + result.notes).distinct(), checkTerms = result.checkTerms, terms = terms,
+                        notes = (inputNotes + result.notes).distinct(), checkTerms = result.checkTerms, termView = terms,
                     )
                 }
                 drawOverlay(text, result.text)
@@ -435,17 +451,29 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     /**
-     * Core glossary terms of the target language in a model translation (a few ms once the glossary is loaded). Core's
-     * matcher runs on each line on its own: a multi-line input is translated one model call per line and the outputs
-     * joined with '\n' (MtStep), and a term must not be matched across two outputs. A missing or failing glossary only
-     * leaves the section out.
+     * Core glossary terms of the target language in a model translation (a few ms once the glossary is loaded), for
+     * the marks and the terms card (DR-12). Core's matcher runs on each line on its own: each source line is
+     * translated on its own and the lines joined with '\n' (MtStep), so no term spans a line break; the R09 segments of
+     * one over-long line are joined by a space and a term can match across that join (DR-12 §7.1). A glossary that cannot be used gives [TermView.unavailable] (Core: say lookup is
+     * unavailable, never an empty result); the translation is shown either way.
      */
-    private suspend fun termsIn(translation: String, target: Lang): TermsFound? = try {
-        withContext(Dispatchers.Default) { c.glossary()?.termsFound(translation.split('\n'), target, MAX_TERMS) }
+    private suspend fun termsIn(translation: String, target: Lang): TermView = try {
+        when (val status = c.glossaryStatus()) {
+            is GlossaryStatus.Unavailable -> TermView(unavailable = status.reason)
+            is GlossaryStatus.Ready -> withContext(Dispatchers.Default) {
+                val g = status.glossary
+                val request = "dich#${lookups.incrementAndGet()}"
+                val marks = g.marks(translation, target)
+                if (Log.isLoggable(GlossaryTrace.TAG, Log.DEBUG)) {
+                    Log.d(GlossaryTrace.TAG, GlossaryTrace.lookup(g, status.sha256, request, target, translation, marks))
+                }
+                TermView(terms = g.termsFound(marks, MAX_TERMS), notes = TermNotes(g, marks, request, status.sha256))
+            }
+        }
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        null
+        TermView(unavailable = "lỗi khi tra (${e.message ?: e.javaClass.simpleName})")
     }
 
     /**

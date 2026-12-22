@@ -38,10 +38,13 @@ flowchart LR
   Khi chưa dựng gói MT: không có bộ dịch, hiện banner và chỉ hiện câu gốc. Không tạo
   bản dịch giả.
 - Model dừng ở giới hạn độ dài trước khi kết thúc câu thì app không sửa, không viết
-  tiếp bản dịch mà gắn ⚠ "Bản dịch có thể chưa hết…" (R10). Màn Dịch nhanh hiện thêm
-  thẻ "Thuật ngữ trong bản dịch": thuật ngữ của glossary Core 9 (v50/r02, bản tạm) có
-  trong bản dịch, tối đa 6 mục. Thẻ chỉ để xem: không sửa bản dịch, không đưa vào đầu
-  vào dịch; màn Hội thoại không có thẻ này.
+  tiếp bản dịch mà gắn ⚠ "Bản dịch có thể chưa hết…" (R10). Thuật ngữ của glossary
+  Core 9 (v50/r02, bản tạm) có trong bản dịch được gạch chân ở Dịch nhanh và Hội thoại;
+  chạm vào mở chú thích (bản dịch thuật ngữ, hai định nghĩa). Màn Dịch nhanh còn có thẻ
+  "Thuật ngữ trong bản dịch" (tối đa 6 mục gạch chân, rồi các mục không gạch chân kèm lý
+  do). Khi bộ thuật ngữ không dùng được, Dịch nhanh báo dưới bản dịch, Hội thoại báo ở đầu
+  khung chat. Chỉ để xem: không sửa bản dịch, không đưa
+  vào đầu vào dịch ([DR-12](decisions/DR-12_danh_dau_thuat_ngu.md)).
 - Lịch sử lưu toàn bộ dạng text, không lưu audio; "Nghe lại" là TTS đọc lại text
   ([DR-06](decisions/DR-06_lich_su.md)).
 
@@ -54,7 +57,7 @@ flowchart LR
 | Đọc ảnh | `ImageTextReader`, `OcrText` | ML Kit trả khối và dòng; dòng trong khối nối bằng dấu cách, từ gạch nối cuối dòng được nối, mỗi khối một dòng, bỏ khối toàn ký hiệu; trong khối tiếng Việt đổi ä/ö/ü… về chữ có dấu ngã ([DR-10](decisions/DR-10_dich_anh_ocr.md)) |
 | Trước MT | `MtInputNormalizer` (`phase01_nfc_whitespace_v1`) | Luôn chạy, không tắt được (R01); parity với `norm()` Phase 01 của Core; gói v3 vẫn khai chuẩn này ở `input_normalization` và app kiểm khi mở gói ([mt_package_v3.md](contracts/mt_package_v3.md) §3) |
 | MT | `MtStep.translateLines` (`TurnRunner.kt`), `Segmenter`, `T5Tokenizer` (BPE Kotlin, khớp `T5TokenizerFast`), `T5Engine` | Chữ nhiều dòng dịch từng dòng rồi ghép lại (tiêu đề không dính vào đoạn văn); đoạn quá 500 id nguồn (gồm tiền tố và `</s>`) tách theo câu rồi dấu cách, không tách trong URL/code, không bỏ nội dung (R09); thêm tiền tố `"en: "` (EN→VI) / `"vi: "` (VI→EN), một model cho hai chiều; encoder chạy một lần mỗi đoạn, decoder từng bước có KV cache, greedy như Core 9 (`max_new_tokens` 391) với giới hạn R10 `min(391, 2 × số id nguồn + 20)`: chạm giới hạn mà chưa có `</s>` thì kết quả "chưa kết thúc" (`TranslationResult.unfinished`), không thêm `</s>`, không viết tiếp; bỏ tiền tố đầu ra `vi:`/`en:`, R11 gộp lặp, nối các đoạn |
-| Sau MT | `TextRules.checkOutput`, `MtStep`; `Glossary.termsFound`, `TermsCard` | R12 chặn bản dịch sai cấu trúc (rỗng, mất URL, e-mail, code, mã HTTP, kể cả khi URL, e-mail, đường dẫn hay code bị dính thêm chữ hay số như 192.168.1.10 → 192.168.1.100 và mã HTTP bị thêm chữ số, `TextRules.wholeIn`; nêu tên ký hiệu điều khiển hay ký tự mô hình không đọc hoặc không viết lại được nếu đó là lý do, `TurnRunner.unwritableInLost`), R08 báo thuật ngữ bị mất và ký hiệu làm đổi nghĩa mà mô hình không đọc được (`T5Tokenizer.unreadable`: ₫ € × ≥ ° µ…), R10 gắn ⚠ "Bản dịch có thể chưa hết: mô hình dừng ở giới hạn độ dài trước khi kết thúc câu.", R11 báo đã gộp lặp; sự kiện R08/R10/R12 ghi vào nhật ký rule (Cài đặt → Nhật ký rule dịch); bước này không sửa bản dịch. Màn Dịch nhanh tra glossary Core 9 trên bản dịch (ngôn ngữ đích) và hiện thẻ "Thuật ngữ trong bản dịch", chỉ để xem |
+| Sau MT | `TextRules.checkOutput`, `MtStep`; `Glossary.marks`, `TermDisplay`, `TermMarkedText`, `TermsCard` | R12 chặn bản dịch sai cấu trúc (rỗng, mất URL, e-mail, code, mã HTTP, kể cả khi URL, e-mail, đường dẫn hay code bị dính thêm chữ hay số như 192.168.1.10 → 192.168.1.100 và mã HTTP bị thêm chữ số, `TextRules.wholeIn`; nêu tên ký hiệu điều khiển hay ký tự mô hình không đọc hoặc không viết lại được nếu đó là lý do, `TurnRunner.unwritableInLost`), R08 báo thuật ngữ bị mất và ký hiệu làm đổi nghĩa mà mô hình không đọc được (`T5Tokenizer.unreadable`: ₫ € × ≥ ° µ…), R10 gắn ⚠ "Bản dịch có thể chưa hết: mô hình dừng ở giới hạn độ dài trước khi kết thúc câu.", R11 báo đã gộp lặp; sự kiện R08/R10/R12 ghi vào nhật ký rule (Cài đặt → Nhật ký rule dịch); bước này không sửa bản dịch. Tra glossary Core 9 trên bản dịch hiển thị (sau R11, từng dòng, ngôn ngữ đích) ở Dịch nhanh và Hội thoại: gạch chân, chạm mở chú thích, thẻ "Thuật ngữ trong bản dịch" ở Dịch nhanh; chỉ để xem (DR-12) |
 | Trước TTS | `TtsTextNormalizer` (lexicon `assets/text/tts_lexicon_vi.tsv`, `chunks()`) | Lexicon IT cho giọng Việt (bật/tắt, TN-07); viết tắt HOA đọc theo tên chữ cái; `3.12` → "3 chấm 12" / "3 point 12"; tách camelCase, snake_case; tách câu tại dấu câu rồi ≤ 25 từ |
 
 ## 3. Lưu model và runtime offline
@@ -79,7 +82,7 @@ flowchart TB
   PROV -.->|schema 2, gói cũ| MAR["MarianTranslator<br/>1 MarianEngine mỗi chiều"]
   ORT --> CMT
   ORT -.-> MAR
-  MTPKG -->|glossary.json| GL["Glossary<br/>thẻ thuật ngữ, chỉ hiển thị"]
+  MTPKG -->|glossary.json| GL["Glossary<br/>gạch chân + chú thích, thẻ thuật ngữ,<br/>chỉ hiển thị"]
 ```
 
 - **Model trong APK:** mọi model nằm trong assets, không tải lần đầu. File do
@@ -133,7 +136,7 @@ Từ 2026-10-07 chỉ còn **một bản** (bỏ flavor `dev` dùng ML Kit,
 |---|---|
 | `mt/` | `Lang`, `Direction`, `Translator` (`TranslationResult.unfinished` cho R10), `MtInputNormalizer`, `MtPackage` (giao diện chung gói v2/v3), `MtPackageManifest` + validator (v2), `MtPackageV3.kt` (`MtPackageManifestV3` + `MtPackageV3Validator`), `Segmenter` (R09, dùng chung v2/v3), `CoreMtProvider` (chọn engine theo schema), `TranslatorRegistry` |
 | `mt/t5/` | Student v2 (gói v3): `T5Tokenizer` (BPE Kotlin như `T5TokenizerFast`), `T5Engine` (ONNX Runtime: encoder một lần, decoder từng bước có KV cache, cap R10, R11), `Greedy` (`greedyDecode`, `GreedyParams`), `T5Translator` (một engine cho hai chiều, luồng "mt"), `T5ModelFiles` (chép model ra bộ nhớ trong khi bản build nén nó) |
-| `mt/glossary/` | `Glossary` (= `core9.phase03.lookup.lookup` của Core: tìm thuật ngữ trong bản dịch, `termsFound`), `PyUnicode` (các hàm chuỗi Python mà phép tra của Core dùng: casefold, combining, isalnum) |
+| `mt/glossary/` | `Glossary` (= `core9.phase03.lookup.lookup` của Core: tìm thuật ngữ trong bản dịch, `termsFound`), `GlossaryLoader`/`GlossaryStatus` (kiểm SHA-256 và các trường theo manifest; Ready hoặc Unavailable kèm lý do), `TermMarks.kt` (`Glossary.marks` tra từng dòng, `TermDisplay` quyết định gạch chân, `GlossaryTrace` log `VttGlossary`; DR-12), `PyUnicode` (các hàm chuỗi Python mà phép tra của Core dùng: casefold, combining, isalnum) |
 | `mt/marian/` | Gói v2 (Student v1, MarianMT), giữ để vẫn đọc được gói cũ: `SentencePiece`, `MarianTokenizer`, `MarianEngine` (ONNX Runtime), `BeamSearch`, `MarianTranslator`; `OutputCleanup` (R11) dùng chung với `T5Engine` |
 | `speech/` | `SpeechEngines` (nạp/giải phóng engine sherpa-onnx), `Listener` + `ListenSession` (VAD, hết lượt), `Speaker`, `EspeakDataInstaller`, `ModelManifest` |
 | `audio/` | `MicRecorder`, `PcmPlayer` |
@@ -141,9 +144,9 @@ Từ 2026-10-07 chỉ còn **một bản** (bỏ flavor `dev` dùng ML Kit,
 | `turn/` | `ConversationReducer` (`reduce(state, event)` thuần, test trên JVM), `TurnRunner` (nghe → làm sạch → dịch → đọc) + `MtStep` (R01 từng dòng, dịch, R12/R08, ghi chú R08/R10/R11, nhật ký rule), `TurnTimings` |
 | `history/` | `ConversationStore`: mỗi cuộc trò chuyện một file JSON; `ConversationTranscript`: cả cuộc dạng chữ để chia sẻ |
 | `ocr/` | `ImageTextReader` (giải mã ảnh, ML Kit, ảnh xem trước, Uri ảnh chụp), `OcrText` (văn bản cho bộ dịch, khối và vị trí), `ImageOverlay` + `OverlayColors` (vẽ bản dịch lên ảnh) |
-| (gốc) | `Incoming` (chữ hay ảnh từ app khác, lối tắt), `AppPrefs` (tốc độ đọc) |
+| (gốc) | `Incoming` (chữ hay ảnh từ app khác, lối tắt), `AppPrefs` (tốc độ đọc, công tắc chú thích thuật ngữ IT) |
 | `diagnostics/` | `DeviceCheck` (Cài đặt → Kiểm tra máy này); `Diagnostics.kt` ghi lý do thoát và lỗi gần nhất |
-| `ui/` | Compose: Hội thoại (+ ngăn ☰ `HistoryDrawer`), Dịch nhanh (+ thẻ "Thuật ngữ trong bản dịch" `ui/translate/TermsCard.kt`, chỉ hiển thị), Cài đặt, Hướng dẫn |
+| `ui/` | Compose: Hội thoại (+ ngăn ☰ `HistoryDrawer`), Dịch nhanh (+ thẻ "Thuật ngữ trong bản dịch" `ui/translate/TermsCard.kt`, chỉ hiển thị), Cài đặt, Hướng dẫn; `ui/common/TermMarkedText.kt`: bản dịch có gạch chân thuật ngữ và chú thích khi chạm, dùng ở Dịch nhanh và Hội thoại (DR-12) |
 
 DI thủ công (`AppContainer`); kotlinx.serialization; coroutines.
 

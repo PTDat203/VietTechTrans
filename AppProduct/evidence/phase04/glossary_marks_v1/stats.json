@@ -1,0 +1,826 @@
+{
+  "stage": "phase04_app_glossary_marks_v1",
+  "what": "DR-12 term marking replayed on Student v2 app outputs (Validation only)",
+  "inputs": {
+    "glossary": {
+      "path": "AppProduct/app/src/main/assets/mt/glossary.json",
+      "sha256": "5e08fe3fefe665d7732d91197ecaffad11166a0108650f562c4370d1540af472",
+      "version": 50,
+      "entries": 3105,
+      "complete": false,
+      "manifest_revision": "r02"
+    },
+    "outputs": {
+      "AppProduct/evidence/phase04/mt_core9_q44_b16c/en_to_vi_general_validation.predictions.jsonl": "3bc264ea730300b44705ea3ca548f37242ba1d752d9f39d8c35a8ded7342f831",
+      "AppProduct/evidence/phase04/mt_core9_q44_b16c/en_to_vi_selection_validation.predictions.jsonl": "6412b9443b4f68f13c4e7c9df511664aa2ed739b32ae8055853e7d7599cf14fe",
+      "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_general_validation.predictions.jsonl": "5ae4c48e254d30802ffc6fa468a5d0591a6fcc10080928bb210bf9127747ce37",
+      "AppProduct/evidence/phase04/mt_core9_q44_b16c/vi_to_en_selection_validation.predictions.jsonl": "dafd584588b31994e054da4b4a4842bfe85659b20f235380937f980219a74d1a"
+    },
+    "matcher": "Core/local_experiments/9th core/src/core9/phase03/lookup.py",
+    "display_policy": "AppProduct/app/src/main/kotlin/vn/viettechtrans/app/mt/glossary/TermMarks.kt"
+  },
+  "displayed_text": "collapse_repeats(app_prediction) (R11); lookup per line in the target language",
+  "parity_with_core_matcher": {
+    "rows_checked": 2006,
+    "rows_differing": 0,
+    "seed": 20261220
+  },
+  "r11_changed_rows": 7,
+  "r11_rows_with_other_entries_than_on_b": 0,
+  "r11_rows_with_any_match": 1,
+  "upper_bound": "R03/R04 (kept literal) and R12 (rejected output) of the app are not applied",
+  "all": {
+    "rows": 32498,
+    "rows_with_match": 3630,
+    "rows_with_mark": 2775,
+    "rows_only_unmarked": 855,
+    "marks": 3015,
+    "unmarked_matches": 1021,
+    "unmarked_by_reason": {
+      "CORE_CAVEAT": 324,
+      "NON_IT_SENSE": 111,
+      "SYLLABLE": 586
+    },
+    "distinct_marked_entries": 274,
+    "top_marked": [
+      [
+        "en:image -> image",
+        203
+      ],
+      [
+        "vi:tai nghe -> headphones",
+        143
+      ],
+      [
+        "vi:giao dịch -> transaction",
+        142
+      ],
+      [
+        "en:network -> mạng",
+        100
+      ],
+      [
+        "en:release -> bản phát hành",
+        95
+      ],
+      [
+        "en:headset -> tai nghe",
+        74
+      ],
+      [
+        "vi:thông báo -> notification",
+        59
+      ],
+      [
+        "vi:đăng ký -> registration",
+        57
+      ],
+      [
+        "en:case -> hồ sơ",
+        57
+      ],
+      [
+        "vi:cảnh báo -> alert",
+        55
+      ],
+      [
+        "en:app store -> cửa hàng ứng dụng",
+        47
+      ],
+      [
+        "en:printer -> máy in",
+        47
+      ],
+      [
+        "vi:độ trễ -> lag",
+        46
+      ],
+      [
+        "vi:trạng thái -> status",
+        40
+      ],
+      [
+        "en:capacity -> dung lượng",
+        39
+      ],
+      [
+        "en:filter -> bộ lọc",
+        37
+      ],
+      [
+        "en:player -> trình phát",
+        36
+      ],
+      [
+        "vi:hồ sơ -> profile",
+        35
+      ],
+      [
+        "vi:xác thực -> authentication",
+        33
+      ],
+      [
+        "en:browser -> trình duyệt",
+        33
+      ],
+      [
+        "vi:định dạng -> file type",
+        31
+      ],
+      [
+        "vi:đồng hồ thông minh -> smartwatch",
+        31
+      ],
+      [
+        "vi:trình duyệt -> browser",
+        31
+      ],
+      [
+        "en:font -> phông chữ",
+        31
+      ],
+      [
+        "en:messages -> tin nhắn",
+        31
+      ]
+    ],
+    "top_unmarked": [
+      [
+        "vi:tệp -> attachment",
+        223
+      ],
+      [
+        "vi:mục -> category",
+        181
+      ],
+      [
+        "vi:mã -> locker code",
+        149
+      ],
+      [
+        "vi:lịch -> calendar",
+        121
+      ],
+      [
+        "en:platform -> sân ga",
+        75
+      ],
+      [
+        "vi:dấu -> diacritic",
+        71
+      ],
+      [
+        "en:transfer -> chuyển tuyến",
+        36
+      ],
+      [
+        "en:resolution -> độ phân giải",
+        33
+      ],
+      [
+        "vi:email -> email",
+        28
+      ],
+      [
+        "vi:vé -> ticket",
+        27
+      ],
+      [
+        "vi:bản ghi -> recording",
+        25
+      ],
+      [
+        "vi:ghế -> seat",
+        18
+      ],
+      [
+        "en:ticket -> vé",
+        16
+      ],
+      [
+        "vi:ga -> station",
+        6
+      ],
+      [
+        "vi:micro -> microphone",
+        6
+      ]
+    ]
+  },
+  "by_part": {
+    "en_to_vi/general": {
+      "rows": 997,
+      "rows_with_match": 173,
+      "rows_with_mark": 91,
+      "rows_only_unmarked": 82,
+      "marks": 103,
+      "unmarked_matches": 101,
+      "unmarked_by_reason": {
+        "CORE_CAVEAT": 9,
+        "SYLLABLE": 92
+      },
+      "distinct_marked_entries": 40,
+      "top_marked": [
+        [
+          "vi:giấy phép -> permit",
+          12
+        ],
+        [
+          "vi:trạng thái -> status",
+          10
+        ],
+        [
+          "vi:thời điểm -> timestamp",
+          8
+        ],
+        [
+          "vi:định dạng -> file type",
+          6
+        ],
+        [
+          "vi:thông báo -> notification",
+          5
+        ],
+        [
+          "vi:số nhà -> street number",
+          4
+        ],
+        [
+          "vi:đặt chỗ -> reservation",
+          4
+        ],
+        [
+          "vi:đăng ký -> registration",
+          4
+        ],
+        [
+          "vi:giờ địa phương -> local time",
+          3
+        ],
+        [
+          "vi:kiểm duyệt -> moderation",
+          3
+        ],
+        [
+          "vi:độ phân giải -> resolution",
+          3
+        ],
+        [
+          "vi:bản sao -> replica",
+          3
+        ],
+        [
+          "vi:GPS -> GPS",
+          3
+        ],
+        [
+          "vi:số khách -> visitor count",
+          2
+        ],
+        [
+          "vi:hồ sơ -> profile",
+          2
+        ],
+        [
+          "vi:xác minh -> verification",
+          2
+        ],
+        [
+          "vi:khoảng thời gian -> time period",
+          2
+        ],
+        [
+          "vi:giao dịch -> transaction",
+          2
+        ],
+        [
+          "vi:khảo sát -> survey",
+          2
+        ],
+        [
+          "vi:số điện thoại -> phone number",
+          2
+        ],
+        [
+          "vi:danh mục -> catalog",
+          2
+        ],
+        [
+          "vi:chữ ký -> signature",
+          1
+        ],
+        [
+          "vi:tạm dừng -> on hold",
+          1
+        ],
+        [
+          "vi:cảnh báo -> alert",
+          1
+        ],
+        [
+          "vi:hộp thư -> inbox",
+          1
+        ]
+      ],
+      "top_unmarked": [
+        [
+          "vi:lịch -> calendar",
+          55
+        ],
+        [
+          "vi:mục -> category",
+          15
+        ],
+        [
+          "vi:vé -> ticket",
+          9
+        ],
+        [
+          "vi:dấu -> diacritic",
+          8
+        ],
+        [
+          "vi:mã -> locker code",
+          7
+        ],
+        [
+          "vi:ga -> station",
+          2
+        ],
+        [
+          "vi:ghế -> seat",
+          2
+        ],
+        [
+          "vi:email -> email",
+          2
+        ],
+        [
+          "vi:quận -> district",
+          1
+        ]
+      ]
+    },
+    "en_to_vi/selection": {
+      "rows": 15252,
+      "rows_with_match": 1753,
+      "rows_with_mark": 1121,
+      "rows_only_unmarked": 632,
+      "marks": 1192,
+      "unmarked_matches": 760,
+      "unmarked_by_reason": {
+        "CORE_CAVEAT": 266,
+        "SYLLABLE": 494
+      },
+      "distinct_marked_entries": 120,
+      "top_marked": [
+        [
+          "vi:tai nghe -> headphones",
+          143
+        ],
+        [
+          "vi:giao dịch -> transaction",
+          140
+        ],
+        [
+          "vi:cảnh báo -> alert",
+          54
+        ],
+        [
+          "vi:thông báo -> notification",
+          54
+        ],
+        [
+          "vi:đăng ký -> registration",
+          53
+        ],
+        [
+          "vi:độ trễ -> lag",
+          46
+        ],
+        [
+          "vi:hồ sơ -> profile",
+          33
+        ],
+        [
+          "vi:xác thực -> authentication",
+          33
+        ],
+        [
+          "vi:đồng hồ thông minh -> smartwatch",
+          31
+        ],
+        [
+          "vi:trình duyệt -> browser",
+          31
+        ],
+        [
+          "vi:trạng thái -> status",
+          30
+        ],
+        [
+          "vi:Wi-Fi -> Wi-Fi",
+          28
+        ],
+        [
+          "vi:bộ lọc -> filter",
+          28
+        ],
+        [
+          "vi:tin nhắn -> messages",
+          27
+        ],
+        [
+          "vi:định dạng -> file type",
+          25
+        ],
+        [
+          "vi:độ phân giải -> resolution",
+          23
+        ],
+        [
+          "vi:phông chữ -> font",
+          22
+        ],
+        [
+          "vi:xác minh -> verification",
+          18
+        ],
+        [
+          "vi:quyền truy cập -> access permission",
+          17
+        ],
+        [
+          "vi:bản xem trước -> form preview",
+          16
+        ],
+        [
+          "vi:thời điểm -> timestamp",
+          16
+        ],
+        [
+          "vi:tạm dừng -> on hold",
+          15
+        ],
+        [
+          "vi:bản sao -> replica",
+          14
+        ],
+        [
+          "vi:bộ định tuyến -> router",
+          13
+        ],
+        [
+          "vi:bảng điều khiển -> dashboard",
+          13
+        ]
+      ],
+      "top_unmarked": [
+        [
+          "vi:tệp -> attachment",
+          223
+        ],
+        [
+          "vi:mục -> category",
+          166
+        ],
+        [
+          "vi:mã -> locker code",
+          142
+        ],
+        [
+          "vi:lịch -> calendar",
+          66
+        ],
+        [
+          "vi:dấu -> diacritic",
+          63
+        ],
+        [
+          "vi:email -> email",
+          26
+        ],
+        [
+          "vi:bản ghi -> recording",
+          25
+        ],
+        [
+          "vi:vé -> ticket",
+          18
+        ],
+        [
+          "vi:ghế -> seat",
+          16
+        ],
+        [
+          "vi:micro -> microphone",
+          6
+        ],
+        [
+          "vi:ghim -> marker",
+          5
+        ],
+        [
+          "vi:ga -> station",
+          4
+        ]
+      ]
+    },
+    "vi_to_en/general": {
+      "rows": 997,
+      "rows_with_match": 85,
+      "rows_with_mark": 76,
+      "rows_only_unmarked": 9,
+      "marks": 90,
+      "unmarked_matches": 10,
+      "unmarked_by_reason": {
+        "CORE_CAVEAT": 7,
+        "NON_IT_SENSE": 3
+      },
+      "distinct_marked_entries": 36,
+      "top_marked": [
+        [
+          "en:station -> ga",
+          10
+        ],
+        [
+          "en:permit -> giấy phép",
+          8
+        ],
+        [
+          "en:network -> mạng",
+          6
+        ],
+        [
+          "en:player -> trình phát",
+          5
+        ],
+        [
+          "en:image -> image",
+          5
+        ],
+        [
+          "en:release -> bản phát hành",
+          4
+        ],
+        [
+          "en:case -> hồ sơ",
+          4
+        ],
+        [
+          "en:category -> mục",
+          4
+        ],
+        [
+          "en:local time -> giờ địa phương",
+          3
+        ],
+        [
+          "en:capacity -> dung lượng",
+          3
+        ],
+        [
+          "en:district -> quận",
+          3
+        ],
+        [
+          "en:email -> email",
+          3
+        ],
+        [
+          "en:GPS -> GPS",
+          3
+        ],
+        [
+          "en:status -> trạng thái",
+          2
+        ],
+        [
+          "en:survey -> khảo sát",
+          2
+        ],
+        [
+          "en:terms -> điều khoản",
+          2
+        ],
+        [
+          "en:schedule -> lịch trình",
+          2
+        ],
+        [
+          "en:backup -> bản sao lưu",
+          2
+        ],
+        [
+          "en:registration -> đăng ký",
+          2
+        ],
+        [
+          "en:guardian -> người giám hộ",
+          1
+        ],
+        [
+          "en:neighborhood -> khu phố",
+          1
+        ],
+        [
+          "en:container -> container",
+          1
+        ],
+        [
+          "en:on hold -> tạm dừng",
+          1
+        ],
+        [
+          "en:session -> phiên truy cập",
+          1
+        ],
+        [
+          "en:alert -> cảnh báo",
+          1
+        ]
+      ],
+      "top_unmarked": [
+        [
+          "en:ticket -> vé",
+          6
+        ],
+        [
+          "en:transfer -> chuyển tuyến",
+          2
+        ],
+        [
+          "en:platform -> sân ga",
+          1
+        ],
+        [
+          "en:resolution -> độ phân giải",
+          1
+        ]
+      ]
+    },
+    "vi_to_en/selection": {
+      "rows": 15252,
+      "rows_with_match": 1619,
+      "rows_with_mark": 1487,
+      "rows_only_unmarked": 132,
+      "marks": 1630,
+      "unmarked_matches": 150,
+      "unmarked_by_reason": {
+        "CORE_CAVEAT": 42,
+        "NON_IT_SENSE": 108
+      },
+      "distinct_marked_entries": 139,
+      "top_marked": [
+        [
+          "en:image -> image",
+          198
+        ],
+        [
+          "en:network -> mạng",
+          94
+        ],
+        [
+          "en:release -> bản phát hành",
+          91
+        ],
+        [
+          "en:headset -> tai nghe",
+          74
+        ],
+        [
+          "en:case -> hồ sơ",
+          53
+        ],
+        [
+          "en:app store -> cửa hàng ứng dụng",
+          47
+        ],
+        [
+          "en:printer -> máy in",
+          47
+        ],
+        [
+          "en:filter -> bộ lọc",
+          37
+        ],
+        [
+          "en:capacity -> dung lượng",
+          36
+        ],
+        [
+          "en:browser -> trình duyệt",
+          33
+        ],
+        [
+          "en:font -> phông chữ",
+          31
+        ],
+        [
+          "en:messages -> tin nhắn",
+          31
+        ],
+        [
+          "en:player -> trình phát",
+          31
+        ],
+        [
+          "en:headphones -> tai nghe",
+          30
+        ],
+        [
+          "en:session -> phiên truy cập",
+          28
+        ],
+        [
+          "en:systems -> các hệ thống",
+          27
+        ],
+        [
+          "en:cache -> bộ nhớ đệm",
+          27
+        ],
+        [
+          "en:Wi-Fi -> Wi-Fi",
+          25
+        ],
+        [
+          "en:registration -> đăng ký",
+          25
+        ],
+        [
+          "en:certificate -> chứng chỉ",
+          23
+        ],
+        [
+          "en:profile -> hồ sơ",
+          23
+        ],
+        [
+          "en:index -> chỉ mục",
+          22
+        ],
+        [
+          "en:email -> email",
+          21
+        ],
+        [
+          "en:operating system -> hệ điều hành",
+          21
+        ],
+        [
+          "en:station -> ga",
+          20
+        ]
+      ],
+      "top_unmarked": [
+        [
+          "en:platform -> sân ga",
+          74
+        ],
+        [
+          "en:transfer -> chuyển tuyến",
+          34
+        ],
+        [
+          "en:resolution -> độ phân giải",
+          32
+        ],
+        [
+          "en:ticket -> vé",
+          10
+        ]
+      ]
+    }
+  },
+  "precision_recall": "not measured: needs the reviewer's marks in review_sample.tsv",
+  "review_sample": {
+    "seed": 20261221,
+    "strata": {
+      "en_to_vi/marked": {
+        "rows": 1212,
+        "sampled": 30
+      },
+      "en_to_vi/only_unmarked": {
+        "rows": 714,
+        "sampled": 10
+      },
+      "en_to_vi/no_match": {
+        "rows": 14323,
+        "sampled": 10
+      },
+      "vi_to_en/marked": {
+        "rows": 1563,
+        "sampled": 30
+      },
+      "vi_to_en/only_unmarked": {
+        "rows": 141,
+        "sampled": 10
+      },
+      "vi_to_en/no_match": {
+        "rows": 14545,
+        "sampled": 10
+      }
+    }
+  }
+}

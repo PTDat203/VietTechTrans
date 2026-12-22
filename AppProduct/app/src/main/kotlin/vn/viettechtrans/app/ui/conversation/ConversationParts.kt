@@ -48,6 +48,8 @@ import vn.viettechtrans.app.turn.Party
 import vn.viettechtrans.app.turn.TurnRunner
 import vn.viettechtrans.app.ui.common.LangBadge
 import vn.viettechtrans.app.ui.common.TalkButton
+import vn.viettechtrans.app.ui.common.TermMarkedText
+import vn.viettechtrans.app.ui.common.TermNotes
 import vn.viettechtrans.app.ui.common.cardColor
 import vn.viettechtrans.app.ui.common.onCardControlColor
 import vn.viettechtrans.app.ui.theme.LocalGradients
@@ -187,7 +189,15 @@ private fun StatusPill(text: String, color: Color) {
  * "Sửa" (correct the original when STT misheard or a typo slipped in, then translate again).
  */
 @Composable
-fun MessageBubble(m: ChatMessage, canEdit: Boolean, onReplay: () -> Unit, onEdit: () -> Unit, onShow: () -> Unit, modifier: Modifier = Modifier) {
+fun MessageBubble(
+    m: ChatMessage,
+    canEdit: Boolean,
+    onReplay: () -> Unit,
+    onEdit: () -> Unit,
+    onShow: () -> Unit,
+    modifier: Modifier = Modifier,
+    termNotes: TermNotes = TermNotes(),
+) {
     val left = m.party == Party.A
     val on = onBubbleColor(m.party)
     Box(
@@ -217,10 +227,14 @@ fun MessageBubble(m: ChatMessage, canEdit: Boolean, onReplay: () -> Unit, onEdit
                     modifier = Modifier.padding(end = 8.dp),
                 )
                 m.translation?.let {
-                    // Tap the translation to show it in large letters to the person in front.
-                    Text(
+                    // Tap the translation to show it in large letters to the person in front; tap an underlined
+                    // glossary term to see its note instead (DR-12).
+                    TermMarkedText(
                         it,
+                        termNotes,
                         style = MaterialTheme.typography.titleMedium,
+                        color = on,
+                        markBackground = on.copy(alpha = 0.14f),
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(top = 4.dp, end = 8.dp).clickable(onClickLabel = stringResource(R.string.action_show), onClick = onShow),
                     )

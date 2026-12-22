@@ -204,15 +204,63 @@ của token đầu tiên (decoder Metaspace), không cleanup. Sau đó `removeOu
 
 ## 7. Glossary (Kotlin `mt/glossary/Glossary.kt` = `core9.phase03.lookup.lookup`)
 
-Tra trên bản dịch B (sau khi bỏ tiền tố), ngôn ngữ = ngôn ngữ đích, entries cùng `language`. So khớp sau khi gộp theo cụm
-ký tự kết hợp, NFC + casefold, gộp khoảng trắng; ranh giới: ký tự trước/sau không phải chữ-số, `_`, `+`, `#`; giữ cụm dài
-nhất, không chồng nhau, trả theo thứ tự đọc. Offset trong Kotlin là chỉ số UTF-16 trên B. Chỉ hiển thị, không sửa B, không
-đưa vào input dịch. Bundle `complete=false`: UI ghi rõ là bản tạm.
+Tra trên **bản dịch hiển thị**, từng dòng riêng. Ngôn ngữ là ngôn ngữ đích, entries cùng `language`.
 
-B là một output của model, nên không có ký tự xuống dòng (vocab không có token nào chứa `\n`). Bản dịch hiển thị gồm
-nhiều output (mỗi dòng của câu nguồn một lần gọi model, `MtStep` nối bằng `\n`) thì tra từng dòng: không có thuật ngữ
-khớp qua chỗ xuống dòng; các mục xếp theo thứ tự dòng rồi thứ tự đọc, mỗi mục một lần; giới hạn số mục và số "còn N"
-tính trên mọi dòng (`termsFound(texts: List<String>, …)`).
+Bản dịch hiển thị được ghép như sau:
+
+- Mỗi output B (đã bỏ tiền tố) qua R11.
+- Các đoạn R09 của một dòng nối bằng dấu cách (§4).
+- Các dòng nối bằng `\n`.
+
+Đây là khác biệt so với "B gốc" của Core (TIEP_NHAN §5). Lý do: vị trí gạch chân phải trùng chữ người dùng thấy (DR-12
+§7.1).
+
+- **R11:** đo trên 32 498 bản dịch Validation, R11 đổi 7 bản. Chỉ 1 bản trong đó có khớp, và tập mục không đổi
+  (`evidence/phase04/glossary_marks_v1/`).
+- **R09:** chỉ xảy ra khi một dòng quá 500 id. Khi đó thuật ngữ có thể khớp vắt qua chỗ nối hai đoạn. Chưa đo.
+
+Cách so khớp:
+
+- Gộp theo cụm ký tự kết hợp, rồi NFC + casefold, gộp khoảng trắng.
+- Ranh giới: ký tự trước và sau không phải chữ-số, `_`, `+`, `#`.
+- Giữ cụm dài nhất, không chồng nhau, trả theo thứ tự đọc.
+- Offset trong Kotlin là chỉ số UTF-16 trên bản dịch. Core dùng code point; `GlossaryParityTest` kiểm hai bên khớp nhau.
+
+Chỉ hiển thị: không sửa bản dịch, không đưa vào input dịch. Bundle `complete=false` nên UI ghi rõ là bản tạm.
+
+Hiển thị (DR-12):
+
+- **Gạch chân:** mỗi khớp được đánh dấu (xem "Khớp không gạch chân" dưới đây) được gạch chân trong bản dịch ở Dịch
+  nhanh và Hội thoại (`ui/common/TermMarkedText.kt`).
+- **Chú thích khi chạm:** gồm thuật ngữ → `translation`, `definition_vi`, `definition_en` và dòng nguồn "Thông tin IT từ
+  bộ thuật ngữ Core 9 …, có thể không phải nghĩa duy nhất trong câu".
+- **Khớp không gạch chân** (`TermDisplay.doubtOf`):
+  - Gồm ba loại:
+    - mục Core nêu ở TIEP_NHAN §6;
+    - hai mục tiếng Anh mà bộ thuật ngữ giải nghĩa theo nghĩa giao thông: platform → "sân ga", transfer → "chuyển tuyến"
+      (`NON_IT_SENSE`, chủ dự án chốt ngày 2026-12-20; không có trong hồ sơ Core);
+    - mục tiếng Việt chỉ gồm một từ viết thường (11 mục, ví dụ "mục" trong "thư mục"; gồm cả email và micro).
+  - Các mục này vẫn có trong kết quả tra. Ở Dịch nhanh, thẻ dưới bản dịch liệt kê chúng kèm lý do. Hội thoại không có thẻ
+    nên không hiện chúng.
+- **Không khả dụng:**
+  - `GlossaryLoader.loadFrom` đọc tệp manifest ghi ở `glossary.file`, chỉ trong thư mục gói.
+  - Sau đó kiểm manifest, tệp, SHA-256, rồi version, revision, complete, entries. Sai ở đâu thì
+    `GlossaryStatus.Unavailable(lý do)`.
+  - Nơi báo: Dịch nhanh hiện "Không tra được thuật ngữ IT: …" dưới bản dịch, Hội thoại hiện câu đó ở đầu khung chat,
+    Cài đặt hiện trạng thái. Không trả danh sách rỗng như thể đã tra.
+- **Bật/tắt:** Cài đặt → "Chú thích thuật ngữ IT", mặc định bật.
+  - Tắt: mất gạch chân, thẻ và dòng báo không khả dụng ở hai màn dịch; Cài đặt vẫn hiện trạng thái. Bản dịch không đổi.
+- **Trace:** log tag `VttGlossary` mức DEBUG, có hai loại dòng cùng mã `request` (`dich#N` hoặc `turn#N`):
+  - Dòng `lookup` ghi version/hash, B, vị trí, mục, translation và nhãn của chính sách hiển thị (`marked`/`listed:…`,
+    không phụ thuộc công tắc).
+  - Dòng `shown` ghi chú thích được mở: hash, vị trí, mục, translation và hai definitions.
+
+B là một output của model, nên không có ký tự xuống dòng (vocab không có token nào chứa `\n`). Mỗi dòng của câu nguồn
+được dịch riêng (`MtStep` nối các dòng bằng `\n`), nên `Glossary.marks` tra từng dòng.
+
+- Không có thuật ngữ khớp qua chỗ xuống dòng.
+- Thẻ (`termsFound(marks, max)`): các mục xếp theo thứ tự dòng rồi thứ tự đọc, mỗi mục một lần.
+- Giới hạn 6 mục và số "còn N" chỉ tính trên mục được gạch chân. Mục không gạch chân được liệt kê hết.
 
 ## 8. API dùng chung giữa các phần
 
@@ -251,9 +299,20 @@ Kotlin (`vn.viettechtrans.app.mt`):
 - `TranslationResult.unfinished`, `TranslationResult.unreadable`, `unreadableContent` và `rewritten` (= `all`, `content`
   và `rewritten` của `T5Tokenizer.unreadable` trên câu nguồn; R12 dùng `unreadable` và `rewritten` qua
   `TurnRunner.unwritableInLost`, R08 dùng `unreadableContent`; Marian để rỗng).
-- `glossary.Glossary` (`parse(text)` với JSON của bundle, `lookup(text, Lang): List<GlossaryMatch>`; hàm mở rộng
-  `termsFound(texts: List<String>, Lang, max): TermsFound?` cho thẻ thuật ngữ, mỗi dòng của bản dịch một phần tử, §7;
-  `termsFound(text, Lang, max)` = danh sách một phần tử).
+- `glossary.Glossary`:
+  - `parse(text)` với JSON của bundle;
+  - `lookup(text, Lang): List<GlossaryMatch>`.
+- Hàm mở rộng cho DR-12, §7:
+  - `marks(text, Lang): List<TermMark>`: tra từng dòng, offset trên cả bản dịch, `TermMark.doubt` theo
+    `TermDisplay.doubtOf`;
+  - `termsFound(marks, max): TermsFound?`: thẻ, gồm mục gạch chân (tối đa `max`, "còn N") và `doubtful`.
+- `termsFound(texts: List<String>, Lang, max)` và `termsFound(text, Lang, max)` vẫn còn, cho test, nhưng app không gọi.
+- `glossary.GlossaryLoader`:
+  - `loadFrom(manifest, read)`: đọc tệp manifest ghi;
+  - `load(manifest, bytes)`.
+
+  Cả hai trả `GlossaryStatus`: `Ready(glossary, sha256)` hoặc `Unavailable(reason)`.
+- `glossary.GlossaryTrace`: `lookup(...)`, `shown(...)`, tag `VttGlossary`.
 
 ## 9. Kiểm chứng
 

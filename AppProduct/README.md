@@ -117,7 +117,7 @@ gói dịch được dựng vào `app/src/main/assets/mt/` bằng `tools/mt/pack
 | [docs/contracts/mt_package_v3.md](docs/contracts/mt_package_v3.md) | Gói Main-Core MT hiện dùng (Student v2 = Core 9th A10/10, schema 3.0): graph T5 ONNX, tokenizer, greedy và R10, biến thể lượng tử hoá, glossary, kiểm chứng |
 | [docs/contracts/mt_package_v2.md](docs/contracts/mt_package_v2.md) | Gói MT cũ (Student v1 MarianMT, schema 2.0; app vẫn đọc được): graph ONNX, tokenizer, beam search, lượng tử hoá, kiểm chứng |
 | [docs/contracts/evidence_app_v1.md](docs/contracts/evidence_app_v1.md) | Định dạng evidence của app (bản nháp) |
-| [docs/decisions/](docs/decisions/README.md) | Báo cáo quyết định DR-01…DR-11 |
+| [docs/decisions/](docs/decisions/README.md) | Báo cáo quyết định DR-01…DR-12 |
 | [docs/experiments/](docs/experiments/README.md) | Protocol thực nghiệm TN-01…TN-07 (làm ngoài app; màn Thực nghiệm đã bỏ) |
 | [docs/data/it_term_candidates.tsv](docs/data/it_term_candidates.tsv) | Ứng viên lexicon TTS, sinh bởi `tools/build_text_fixtures.py` |
 | [evidence/README.md](evidence/README.md) | Cách lưu và kiểm evidence |

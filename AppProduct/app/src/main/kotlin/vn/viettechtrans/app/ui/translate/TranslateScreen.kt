@@ -31,6 +31,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -265,6 +266,8 @@ fun TranslateScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> U
                     onShare = { TextActions.share(context, s.translation.orEmpty()) },
                     onShow = { showing = s.translation },
                     termNotes = termView?.notes ?: TermNotes(),
+                    source = termView?.source.orEmpty(),
+                    sourceNotes = termView?.sourceNotes ?: TermNotes(),
                 )
                 // Core glossary terms of a model translation (display only, mt_package_v3.md §7, DR-12).
                 termView?.terms?.let { TermsCard(it) }
@@ -522,6 +525,8 @@ private fun ResultCard(
     onShare: () -> Unit,
     onShow: () -> Unit,
     termNotes: TermNotes = TermNotes(),
+    source: String = "",
+    sourceNotes: TermNotes = TermNotes(),
 ) {
     Box(
         modifier = Modifier
@@ -532,6 +537,19 @@ private fun ResultCard(
             .padding(20.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // DR-13: the input box cannot have links, so a source sentence with marked terms is repeated here, small.
+            if (sourceNotes.hasMarks) {
+                Text(
+                    stringResource(R.string.result_source_title),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White.copy(alpha = 0.85f),
+                )
+                TermMarkedText(
+                    source, sourceNotes, style = MaterialTheme.typography.bodyMedium, color = Color.White,
+                    markBackground = Color.White.copy(alpha = 0.22f),
+                )
+                HorizontalDivider(color = Color.White.copy(alpha = 0.25f))
+            }
             Text(
                 stringResource(R.string.result_title, langName(target)),
                 style = MaterialTheme.typography.labelLarge,

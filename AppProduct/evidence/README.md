@@ -50,10 +50,12 @@ adb pull /sdcard/Android/data/vn.viettechtrans.app/files/evidence/<run-id> evide
 | `phase04/mt_core9_q44_b16c` | Student v2, graph đã đóng gói `q44_b16c`: `run.json` (SHA-256 mô hình, lượng tử hoá, hash candidate và handoff của Core 9) và chấm toàn bộ Phase 03 Validation bằng chính graph đó, đầu ra theo cap R10 của app (DR-11 §10) |
 | `phase04/mt_rules_v1_core9` | Student v2: bộ case rule dịch text v1 (`mt_rule_cases_v1`), tầng 1 HF fp32, tầng 2 graph đã đóng gói trên ONNX Runtime ở PC, tầng 3 APK trên emulator; tổng hợp ở `tiers_summary.json` (DR-11 §10) |
 | `phase04/mt_core9_short_sentences` | Student v2 với câu ngắn và câu kiểu nói (không dấu câu): 121 câu thử tay, thử thêm dấu cuối câu trên 600 câu Phase 03 Validation, 48 câu tiếng Anh do giọng máy đọc qua bộ nhận dạng của app; PC, đúng mô hình trong APK ([README](phase04/mt_core9_short_sentences/README.md), DR-11 §9) |
+| `phase04/glossary_runtime_v1` | Student v2: gạch chân thuật ngữ IT chạy trên emulator (APK release 2026-12-20, AVD thử trên D:): trace `VttGlossary` `lookup`/`shown` của hai lần tra, ảnh chú thích, mục "platform" chỉ liệt kê, ảnh `en_dialog.png` ([README](phase04/glossary_runtime_v1/README.md), DR-12 §7.6, §10) |
 | `phase04/glossary_marks_v1` | Student v2: đánh dấu thuật ngữ IT (glossary Core 9 v50/r02) trên 32 498 bản dịch Validation của app, theo chính sách hiển thị của app; bộ tìm so với matcher của Core; 100 dòng mẫu chờ người review ([README](phase04/glossary_marks_v1/README.md), DR-12 §10) |
 | `phase04/ocr_mlkit_v1` | Dịch ảnh: 8 ảnh thử, CER/WER, log chứng minh dùng mô hình trong APK ([README](phase04/ocr_mlkit_v1/README.md), DR-10) |
 | `phase04/ocr_overlay_v1` | Dịch trên ảnh: ảnh gốc cạnh ảnh dịch của 8 ảnh thử ([README](phase04/ocr_overlay_v1/README.md), DR-10 §12) |
 | `phase04/ocr_overlay_v1_core9` | Dịch trên ảnh chạy lại với Student v2 trên APK build từ commit `d931af3` ([README](phase04/ocr_overlay_v1_core9/README.md), DR-10 §12, DR-11 §10) |
+| `phase04/voice_pipeline_v1` | Cả luồng nghe → dịch → đọc ở Hội thoại với 20 câu ghi âm giọng máy trên emulator: câu app nghe được, bản dịch, thời gian từng bước; kết quả Kiểm tra máy này cùng APK ([README](phase04/voice_pipeline_v1/README.md)) |
 
 ## Danh sách run
 

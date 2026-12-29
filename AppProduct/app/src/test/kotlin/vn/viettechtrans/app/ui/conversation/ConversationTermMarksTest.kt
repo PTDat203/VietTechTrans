@@ -7,6 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import vn.viettechtrans.app.mt.glossary.Glossary
 import vn.viettechtrans.app.mt.glossary.GlossaryEntry
+import vn.viettechtrans.app.mt.glossary.TermLookup
 import vn.viettechtrans.app.mt.rules.RuleNote
 import vn.viettechtrans.app.turn.MessageStatus
 import vn.viettechtrans.app.turn.Party
@@ -22,6 +23,8 @@ class ConversationTermMarksTest {
             GlossaryEntry("vi", "bộ định tuyến", "router", "Device that forwards packets", "Thiết bị chuyển gói tin"),
         ),
     )
+
+    private val lookup = TermLookup(g)
 
     private fun msg(turn: Int, party: Party, translation: String?, status: MessageStatus = MessageStatus.OK, notes: List<RuleNote> = emptyList()) =
         ChatMessage(turn = turn, party = party, source = "src", translation = translation, status = status, createdAtMs = 1L, notes = notes)
@@ -46,7 +49,7 @@ class ConversationTermMarksTest {
             msg(2, Party.B, "Vui lòng khởi động lại bộ định tuyến."),
             msg(3, Party.A, "router", notes = listOf(RuleNote.KEPT_LITERAL)),
         )
-        val marks = termMarksOf(messages, g)
+        val marks = termMarksOf(messages, lookup)
         assertEquals(setOf(1, 2), marks.keys)
         assertEquals(listOf("en" to "router"), marks.getValue(1).second.map { it.entry.language to it.entry.term })
         assertEquals(listOf("vi" to "bộ định tuyến"), marks.getValue(2).second.map { it.entry.language to it.entry.term })
@@ -63,7 +66,7 @@ class ConversationTermMarksTest {
      */
     @Test
     fun marksOfAnotherTranslationAreNeverShown() {
-        val marks = termMarksOf(listOf(msg(1, Party.A, "Please restart the router.")), g)
+        val marks = termMarksOf(listOf(msg(1, Party.A, "Please restart the router.")), lookup)
         val notes = ConversationTermNotes(g, marks)
         assertEquals(1, notes.notesFor(msg(1, Party.A, "Please restart the router.")).marks.size)
         assertEquals(emptyList<Any>(), notes.notesFor(msg(1, Party.A, "The router is fine now, thanks.")).marks)
@@ -74,11 +77,29 @@ class ConversationTermMarksTest {
 
     @Test
     fun anUnchangedTranslationIsNotLookedUpAgain() {
-        val first = termMarksOf(listOf(msg(1, Party.A, "Restart the router.")), g)
-        val same = termMarksOf(listOf(msg(1, Party.A, "Restart the router.", MessageStatus.NOT_PLAYED)), g, first)
+        val first = termMarksOf(listOf(msg(1, Party.A, "Restart the router.")), lookup)
+        val same = termMarksOf(listOf(msg(1, Party.A, "Restart the router.", MessageStatus.NOT_PLAYED)), lookup, first)
         assertSame(first.getValue(1), same.getValue(1))
         // ✎ then "Dịch lại": a new translation of the same turn is looked up again.
-        val edited = termMarksOf(listOf(msg(1, Party.A, "Restart the modem.")), g, first)
+        val edited = termMarksOf(listOf(msg(1, Party.A, "Restart the modem.")), lookup, first)
         assertEquals(emptyList<Any>(), edited.getValue(1).second)
+    }
+
+    /** DR-13: what was said is marked in the speaker's language, whatever became of its translation. */
+    @Test
+    fun sourceSentencesAreMarkedInTheSpeakersLanguage() {
+        val a = msg(1, Party.A, null, MessageStatus.TRANSLATING).copy(source = "Khởi động lại bộ định tuyến")
+        val b = msg(2, Party.B, null, MessageStatus.FAILED).copy(source = "The router is down")
+        val kept = msg(3, Party.B, "router", notes = listOf(RuleNote.KEPT_LITERAL)).copy(source = "router")
+        val marks = sourceMarksOf(listOf(a, b, kept), lookup)
+        val notes = ConversationTermNotes(g, sourceMarks = marks)
+        assertEquals(listOf("vi"), notes.sourceNotesFor(a).marks.map { it.entry.language })
+        assertEquals("turn#1/nguon", notes.sourceNotesFor(a).request)
+        assertEquals(listOf("en"), notes.sourceNotesFor(b).marks.map { it.entry.language })
+        assertEquals(1, notes.sourceNotesFor(kept).marks.size)
+        // Reused while unchanged; never shown for a corrected sentence or for the other speaker's same words.
+        assertSame(marks.getValue(1 to Party.A), sourceMarksOf(listOf(a), lookup, marks).getValue(1 to Party.A))
+        assertEquals(emptyList<Any>(), notes.sourceNotesFor(a.copy(source = "Khởi động lại modem")).marks)
+        assertEquals(emptyList<Any>(), sourceMarksOf(listOf(kept.copy(party = Party.A)), lookup, marks).getValue(3 to Party.A).second)
     }
 }

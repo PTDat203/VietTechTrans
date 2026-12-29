@@ -228,6 +228,9 @@ Cách so khớp:
 
 Chỉ hiển thị: không sửa bản dịch, không đưa vào input dịch. Bundle `complete=false` nên UI ghi rõ là bản tạm.
 
+Từ DR-13, hai màn gọi `TermLookup.marks`: kết quả của Core như mục này, cộng từ mượn và phần giải thích của app
+([DR-13](../decisions/DR-13_thuat_ngu_cau_goc_tu_muon.md)); câu gốc cũng được tra.
+
 Hiển thị (DR-12):
 
 - **Gạch chân:** mỗi khớp được đánh dấu (xem "Khớp không gạch chân" dưới đây) được gạch chân trong bản dịch ở Dịch

@@ -36,10 +36,19 @@ enum class Doubt {
 
 /**
  * A glossary match in a displayed translation, `text.substring(start, end)` (UTF-16 offsets into the whole text).
- * It is marked (underlined, tap to see the note) when [doubt] is null.
+ * It is marked (underlined, tap to see the note) when [doubt] is null and it is not [covered].
  */
-data class TermMark(val start: Int, val end: Int, val entry: GlossaryEntry, val doubt: Doubt?) {
-    val marked: Boolean get() = doubt == null
+data class TermMark(
+    val start: Int,
+    val end: Int,
+    val entry: GlossaryEntry,
+    val doubt: Doubt?,
+    /** A longer term that only the app knows is marked over this Core match ([TermLookup]); it stays in the trace. */
+    val covered: Boolean = false,
+    /** The app's longer explanation of the term (DR-13), shown under the definitions; empty: none. */
+    val detail: String = "",
+) {
+    val marked: Boolean get() = doubt == null && !covered
 }
 
 /** The display policy of DR-12 §7.3: which glossary entries are marked in a translation. */
@@ -97,8 +106,16 @@ fun Glossary.marks(text: String, language: Lang): List<TermMark> {
     return out
 }
 
-/** The entries of [marks] for the terms card ([TermsFound]): each entry once, in reading order. */
-fun Glossary.termsFound(marks: List<TermMark>, max: Int): TermsFound? = termsOf(marks.map { it.entry }.distinct(), max)
+/**
+ * The entries of [marks] for the terms card ([TermsFound]): each entry once, in reading order (forms of one app note,
+ * "server" and "servers", count as one). A Core match under a longer marked term ([TermMark.covered]) is not listed.
+ */
+fun Glossary.termsFound(marks: List<TermMark>, max: Int): TermsFound? {
+    val sure = marks.filter { it.marked }.map { it.entry }.distinctBy { if (it.fromApp) it.groups else it }
+    val doubtful = marks.filter { !it.covered }.mapNotNull { m -> m.doubt?.let { DoubtfulTerm(m.entry, it) } }.distinct()
+    if (sure.isEmpty() && doubtful.isEmpty()) return null
+    return TermsFound(sure.take(max), sure.size - minOf(sure.size, max), label, complete, doubtful)
+}
 
 /**
  * One line of the query trace that Core asks for as proof that the app really queries the package (GLOSSARY.md
@@ -111,7 +128,7 @@ object GlossaryTrace {
 
     /**
      * The lookup of one translation: [request] names the translation ("dich#3": third result of Dịch nhanh, "turn#7":
-     * conversation turn 7), [text] is the translation as shown, "marked" / "listed:…" is the display policy
+     * conversation turn 7; "…/nguon": the source sentence of it, DR-13), [text] is the sentence as shown, "marked" / "listed:…" is the display policy
      * ([TermDisplay]), whatever the settings switch says.
      */
     fun lookup(glossary: Glossary, sha256: String, request: String, language: Lang, text: String, marks: List<TermMark>): String = buildString {
@@ -120,7 +137,9 @@ object GlossaryTrace {
         marks.forEachIndexed { i, m ->
             if (i > 0) append("; ")
             append(m.start).append('-').append(m.end).append(' ').append(m.entry.language).append(':').append(quote(m.entry.term))
-            append(" -> ").append(quote(m.entry.translation)).append(if (m.marked) " marked" else " listed:${m.doubt}")
+            append(" -> ").append(quote(m.entry.translation))
+            append(if (m.covered) " covered" else if (m.marked) " marked" else " listed:${m.doubt}")
+            if (m.entry.fromApp) append(" app-note")
         }
         append(']')
     }
@@ -130,7 +149,8 @@ object GlossaryTrace {
         "shown request=$request glossary=${glossary.label} sha256=${sha256.take(12)} span=${mark.start}-${mark.end} " +
             "B[span]=${quote(text.substring(mark.start, mark.end))} entry=${mark.entry.language}:${quote(mark.entry.term)} " +
             "translation=${quote(mark.entry.translation)} definition_vi=${quote(mark.entry.definitionVi)} " +
-            "definition_en=${quote(mark.entry.definitionEn)}"
+            "definition_en=${quote(mark.entry.definitionEn)}" +
+            (if (mark.entry.fromApp) " app-note" else "") + (if (mark.detail.isEmpty()) "" else " detail_vi=${quote(mark.detail)}")
 
     private fun quote(s: String) = "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n") + "\""
 }

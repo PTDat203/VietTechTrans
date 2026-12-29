@@ -38,8 +38,10 @@ import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
 import vn.viettechtrans.app.R
 import vn.viettechtrans.app.mt.Lang
+import vn.viettechtrans.app.mt.glossary.AppTerms
 import vn.viettechtrans.app.mt.glossary.Glossary
 import vn.viettechtrans.app.mt.glossary.GlossaryEntry
+import vn.viettechtrans.app.mt.glossary.TermMark
 import vn.viettechtrans.app.mt.glossary.marks
 import vn.viettechtrans.app.ui.theme.VttTheme
 
@@ -113,6 +115,19 @@ class TermMarkedTextTest {
         compose.onAllNodesWithText(router.definitionEn).assertCountEquals(0)
         // The translation is shown as it is.
         compose.onNodeWithText(text, useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    /** DR-13: an app note shows the longer explanation, names the app as its source, and needs no "token → token". */
+    @Test
+    fun anAppNoteShowsItsExplanationAndSource() {
+        val token = GlossaryEntry("vi", "bộ định tuyến", "Bộ định tuyến", "def en", "định nghĩa", listOf(AppTerms.GROUP, "x"))
+        val at = text.indexOf("bộ định tuyến")
+        show(TermNotes(g, listOf(TermMark(at, at + token.term.length, token, doubt = null, detail = "Giải thích dài."))))
+        tapAt(at + 2)
+        compose.onNodeWithContentDescription("bộ định tuyến. định nghĩa. Giải thích dài.").assertIsDisplayed()
+        compose.onNodeWithText("Giải thích dài.").assertIsDisplayed()
+        compose.onNodeWithText(str(R.string.term_note_source_app)).assertIsDisplayed()
+        compose.onAllNodesWithText("→", substring = true).assertCountEquals(0)
     }
 
     @Test

@@ -114,6 +114,15 @@ class TermsCardTest {
         compose.onNode(hasText(str(R.string.glossary_doubtful_title)) and isHeading()).assertIsDisplayed()
     }
 
+    /** The same word in both languages is read once, not "token, dịch là token"; other entries still name the translation. */
+    @Test
+    fun aWordKeptInBothLanguagesIsNotReadAsItsOwnTranslation() {
+        val token = GlossaryEntry("en", "token", "token", "credential representing granted access", "mã đại diện cho quyền truy cập")
+        show(TermsFound(listOf(token, dashboard), more = 0, glossaryLabel = "v50/r02", complete = false))
+        compose.onNodeWithContentDescription("token. mã đại diện cho quyền truy cập").assertIsDisplayed()
+        compose.onNodeWithContentDescription(str(R.string.glossary_item, "dashboard", "bảng điều khiển", dashboard.definitionVi)).assertIsDisplayed()
+    }
+
     @Test
     fun countsTheEntriesNotShown() {
         show(TermsFound(listOf(dashboard), more = 2, glossaryLabel = "v50/r02", complete = false))

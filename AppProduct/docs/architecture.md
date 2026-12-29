@@ -44,7 +44,9 @@ flowchart LR
   "Thuật ngữ trong bản dịch" (tối đa 6 mục gạch chân, rồi các mục không gạch chân kèm lý
   do). Khi bộ thuật ngữ không dùng được, Dịch nhanh báo dưới bản dịch, Hội thoại báo ở đầu
   khung chat. Chỉ để xem: không sửa bản dịch, không đưa
-  vào đầu vào dịch ([DR-12](decisions/DR-12_danh_dau_thuat_ngu.md)).
+  vào đầu vào dịch ([DR-12](decisions/DR-12_danh_dau_thuat_ngu.md)). Câu gốc cũng
+  được gạch chân như vậy, và app bổ sung từ mượn cùng phần giải thích riêng
+  ([DR-13](decisions/DR-13_thuat_ngu_cau_goc_tu_muon.md)).
 - Lịch sử lưu toàn bộ dạng text, không lưu audio; "Nghe lại" là TTS đọc lại text
   ([DR-06](decisions/DR-06_lich_su.md)).
 

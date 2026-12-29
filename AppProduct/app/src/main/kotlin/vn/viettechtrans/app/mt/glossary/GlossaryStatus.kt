@@ -12,7 +12,12 @@ import vn.viettechtrans.app.mt.MtPackageManifestV3
  */
 sealed interface GlossaryStatus {
     /** [sha256]: of the bundle bytes, equal to the MT manifest's `glossary.sha256` (written into the query trace). */
-    data class Ready(val glossary: Glossary, val sha256: String) : GlossaryStatus
+    data class Ready(
+        val glossary: Glossary,
+        val sha256: String,
+        /** What sentences are looked up in: [glossary] plus the app's own term notes (DR-13), when they could be read. */
+        val lookup: TermLookup = TermLookup(glossary),
+    ) : GlossaryStatus
 
     /** [reason]: Vietnamese, shown after "Không tra được thuật ngữ IT: ". */
     data class Unavailable(val reason: String) : GlossaryStatus

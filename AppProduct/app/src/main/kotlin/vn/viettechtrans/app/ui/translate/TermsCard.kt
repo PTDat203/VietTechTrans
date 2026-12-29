@@ -37,6 +37,7 @@ import vn.viettechtrans.app.R
 import vn.viettechtrans.app.mt.glossary.Doubt
 import vn.viettechtrans.app.mt.glossary.GlossaryEntry
 import vn.viettechtrans.app.mt.glossary.TermsFound
+import vn.viettechtrans.app.mt.glossary.fromApp
 import vn.viettechtrans.app.ui.common.cardColor
 import vn.viettechtrans.app.ui.theme.LocalGradients
 
@@ -48,6 +49,7 @@ import vn.viettechtrans.app.ui.theme.LocalGradients
  *
  * DR-12: the entries marked in the translation come first, with a hint that tapping a marked word opens its note;
  * entries found but not marked ([TermsFound.doubtful]) follow under their own heading, each with the reason.
+ * DR-13: an entry of the app's own notes says so, since the note at the bottom names Core's glossary.
  */
 @Composable
 internal fun TermsCard(terms: TermsFound, modifier: Modifier = Modifier) {
@@ -110,7 +112,10 @@ internal fun doubtText(doubt: Doubt): Int = when (doubt) {
 /** One entry; TalkBack reads it as one sentence instead of the arrow and the separate lines. [reason]: why it is not marked. */
 @Composable
 private fun TermRow(entry: GlossaryEntry, reason: String? = null) {
-    val spoken = stringResource(R.string.glossary_item, entry.term, entry.translation, entry.definitionVi) + (reason?.let { " $it" } ?: "")
+    // The same word in both languages ("token"): no arrow, and not read as "token, dịch là token" (as in TermNote).
+    val translated = !entry.translation.equals(entry.term, ignoreCase = true)
+    val spoken = (if (translated) stringResource(R.string.glossary_item, entry.term, entry.translation, entry.definitionVi) else "${entry.term}. ${entry.definitionVi}") +
+        (reason?.let { " $it" } ?: "")
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -129,13 +134,15 @@ private fun TermRow(entry: GlossaryEntry, reason: String? = null) {
             Text(
                 buildAnnotatedString {
                     withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)) { append(entry.term) }
-                    append("  →  ")
-                    append(entry.translation)
+                    if (translated) append("  →  " + entry.translation)
                 },
                 style = MaterialTheme.typography.bodyLarge,
             )
             if (entry.definitionVi.isNotBlank()) {
                 Text(entry.definitionVi, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (entry.fromApp) {
+                Text(stringResource(R.string.glossary_app_note), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             reason?.let { Text("⚠ $it", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }

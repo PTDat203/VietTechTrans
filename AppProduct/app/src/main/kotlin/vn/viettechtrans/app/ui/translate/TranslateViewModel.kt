@@ -25,8 +25,8 @@ import vn.viettechtrans.app.mt.Direction
 import vn.viettechtrans.app.mt.Lang
 import vn.viettechtrans.app.mt.glossary.GlossaryStatus
 import vn.viettechtrans.app.mt.glossary.GlossaryTrace
+import vn.viettechtrans.app.mt.glossary.TermLookup
 import vn.viettechtrans.app.mt.glossary.TermsFound
-import vn.viettechtrans.app.mt.glossary.marks
 import vn.viettechtrans.app.mt.glossary.termsFound
 import vn.viettechtrans.app.ui.common.TermNotes
 import vn.viettechtrans.app.mt.rules.InputDecision
@@ -47,9 +47,16 @@ import vn.viettechtrans.app.turn.TurnTimings
 /**
  * Core glossary terms of one translation (DR-12): [notes] mark them in the result card, [terms] lists them under it
  * (null when none matched); [unavailable] says why lookup could not run (the glossary is missing, broken or does not
- * match the manifest).
+ * match the manifest). DR-13: [source] is the sentence that was translated and [sourceNotes] mark its terms; the input
+ * box cannot have links, so the result card repeats the sentence when it has a marked term.
  */
-data class TermView(val terms: TermsFound? = null, val notes: TermNotes = TermNotes(), val unavailable: String? = null)
+data class TermView(
+    val terms: TermsFound? = null,
+    val notes: TermNotes = TermNotes(),
+    val unavailable: String? = null,
+    val source: String = "",
+    val sourceNotes: TermNotes = TermNotes(),
+)
 
 /** READING_IMAGE: Dịch ảnh, the text of a picture is being read (DR-10). */
 enum class Phase { IDLE, LOADING, LISTENING, RECOGNIZING, READING_IMAGE, TRANSLATING, SPEAKING }
@@ -73,7 +80,7 @@ data class TranslateUiState(
     val checkTerms: List<String> = emptyList(),
     /**
      * Core glossary terms found in [translation] (docs/contracts/mt_package_v3.md §7, DR-12): marked in it and listed
-     * under it. Only for a model translation (never an R03/R04 kept literal); null when there is none. Display only:
+     * under it. An R03/R04 kept literal has only its source marked (DR-13); null when there is none. Display only:
      * the translation is never changed by it. The screen shows it only while "Chú thích thuật ngữ IT" is on.
      */
     val termView: TermView? = null,
@@ -360,12 +367,17 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
             is InputDecision.Keep -> {
                 c.speaker.stop()
                 job?.cancel()
-                // R03/R04: the text is kept without the model, so no glossary terms are listed for it.
+                // R03/R04: the text is kept without the model, so no terms are marked or listed as a translation. Typing
+                // just "token" still explains it: the source sentence is looked up (DR-13).
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = d.text, lastSource = d.text, timings = TurnTimings(),
                         typedResult = true, notes = listOf(d.note), checkTerms = emptyList(), termView = null, overlay = null, overlayUnmatched = false,
                     )
+                }
+                launchSafe {
+                    val terms = termsIn(d.text, direction, translation = null)
+                    _state.update { if (it.translation == d.text && it.lastSource == d.text) it.copy(termView = terms) else it }
                 }
             }
             is InputDecision.Translate -> {
@@ -436,7 +448,7 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
             is MtOutcome.Ok -> {
                 val withMt = timings.copy(mtMs = result.mtMs)
                 // Looked up before the result is shown, so the translation and its terms always belong together.
-                val terms = termsIn(result.text, direction.target)
+                val terms = termsIn(text, direction, result.text)
                 _state.update {
                     it.copy(
                         phase = Phase.IDLE, translation = result.text, lastSource = text, timings = withMt, typedResult = typed,
@@ -456,18 +468,28 @@ class TranslateViewModel(private val c: AppContainer) : ViewModel() {
      * translated on its own and the lines joined with '\n' (MtStep), so no term spans a line break; the R09 segments of
      * one over-long line are joined by a space and a term can match across that join (DR-12 §7.1). A glossary that cannot be used gives [TermView.unavailable] (Core: say lookup is
      * unavailable, never an empty result); the translation is shown either way.
+     *
+     * DR-13: the sentence that was translated ([source]) is looked up the same way in its own language, and
+     * [TermLookup] adds loanwords and the app's notes to Core's matches. [translation] null: only the source.
      */
-    private suspend fun termsIn(translation: String, target: Lang): TermView = try {
+    private suspend fun termsIn(source: String, direction: Direction, translation: String?): TermView = try {
         when (val status = c.glossaryStatus()) {
             is GlossaryStatus.Unavailable -> TermView(unavailable = status.reason)
             is GlossaryStatus.Ready -> withContext(Dispatchers.Default) {
                 val g = status.glossary
                 val request = "dich#${lookups.incrementAndGet()}"
-                val marks = g.marks(translation, target)
-                if (Log.isLoggable(GlossaryTrace.TAG, Log.DEBUG)) {
-                    Log.d(GlossaryTrace.TAG, GlossaryTrace.lookup(g, status.sha256, request, target, translation, marks))
+                fun notesOf(text: String, lang: Lang, request: String): TermNotes {
+                    val marks = status.lookup.marks(text, lang)
+                    if (Log.isLoggable(GlossaryTrace.TAG, Log.DEBUG)) {
+                        Log.d(GlossaryTrace.TAG, GlossaryTrace.lookup(g, status.sha256, request, lang, text, marks))
+                    }
+                    return TermNotes(g, marks, request, status.sha256)
                 }
-                TermView(terms = g.termsFound(marks, MAX_TERMS), notes = TermNotes(g, marks, request, status.sha256))
+                val notes = translation?.let { notesOf(it, direction.target, request) } ?: TermNotes()
+                TermView(
+                    terms = g.termsFound(notes.marks, MAX_TERMS), notes = notes,
+                    source = source, sourceNotes = notesOf(source, direction.source, "$request/nguon"),
+                )
             }
         }
     } catch (e: CancellationException) {

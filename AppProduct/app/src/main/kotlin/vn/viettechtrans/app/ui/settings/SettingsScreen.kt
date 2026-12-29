@@ -143,7 +143,7 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit, onHelp: () -> Un
                         if (g.glossary.complete) R.string.settings_terms_ready else R.string.settings_terms_ready_temporary,
                         g.glossary.label,
                         g.glossary.entries.size,
-                    )
+                    ) + " " + (g.lookup.notes?.let { stringResource(R.string.settings_terms_app, it.size) } ?: stringResource(R.string.settings_terms_app_missing))
                     is GlossaryStatus.Unavailable -> stringResource(R.string.terms_unavailable, g.reason)
                 }
                 Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

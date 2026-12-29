@@ -4,8 +4,11 @@ import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -45,9 +48,10 @@ import vn.viettechtrans.app.R
 import vn.viettechtrans.app.mt.glossary.Glossary
 import vn.viettechtrans.app.mt.glossary.GlossaryTrace
 import vn.viettechtrans.app.mt.glossary.TermMark
+import vn.viettechtrans.app.mt.glossary.fromApp
 
 /**
- * What a translation needs to mark its glossary terms (DR-12); [glossary] null: nothing is marked. [request] and
+ * What a sentence (a translation, DR-12, or its source, DR-13) needs to mark its terms; [glossary] null: nothing is marked. [request] and
  * [sha256] (of the glossary file) go into the trace line written when a note is opened ([GlossaryTrace.shown]).
  */
 data class TermNotes(
@@ -55,10 +59,13 @@ data class TermNotes(
     val marks: List<TermMark> = emptyList(),
     val request: String = "",
     val sha256: String = "",
-)
+) {
+    /** At least one term is underlined. */
+    val hasMarks: Boolean get() = glossary != null && marks.any { it.marked }
+}
 
 /**
- * A translation with its Core glossary terms marked (DR-12): each marked term ([TermMark.marked]) is underlined on a
+ * A sentence with its IT terms marked (DR-12; the source sentence too, DR-13): each marked term ([TermMark.marked]) is underlined on a
  * light background and is a link; tapping it opens a note next to the term with the term's translation and both
  * definitions from the glossary. The text itself is never changed: copy, share, speech and history use the plain
  * translation. Unmarked (doubtful) matches look like the rest of the text.
@@ -134,15 +141,22 @@ private fun TermNotePopup(m: TermMark, text: String, glossary: Glossary, span: I
 }
 
 /**
- * The note of one term: the term as written in the translation → its translation in the glossary, the Vietnamese and
- * English definitions, and where the information comes from. Core asks to call it IT information from the glossary,
+ * The note of one term: the term as written in the sentence → its translation in the glossary (left out when it is the
+ * same word), the Vietnamese and English definitions, the app's longer explanation when it has one (DR-13), and where
+ * each part comes from. It scrolls when it is taller than its limit (large font, landscape). Core asks to call it IT information from the glossary,
  * not the only meaning in the sentence (GLOSSARY.md phase 2–4).
  */
 @Composable
 internal fun TermNote(m: TermMark, written: String, glossary: Glossary, onDismiss: () -> Unit) {
     val e = m.entry
-    val source = stringResource(if (glossary.complete) R.string.term_note_source else R.string.term_note_source_temporary, glossary.label)
-    val spoken = stringResource(R.string.glossary_item, written, e.translation, e.definitionVi)
+    val source = when {
+        e.fromApp -> stringResource(R.string.term_note_source_app)
+        else -> stringResource(if (glossary.complete) R.string.term_note_source else R.string.term_note_source_temporary, glossary.label) +
+            if (m.detail.isEmpty()) "" else " " + stringResource(R.string.term_note_detail_source)
+    }
+    val translated = !e.translation.equals(written, ignoreCase = true)
+    val spoken = (if (translated) stringResource(R.string.glossary_item, written, e.translation, e.definitionVi) else "$written. ${e.definitionVi}") +
+        if (m.detail.isEmpty()) "" else ". ${m.detail}"
     Surface(
         modifier = Modifier.padding(horizontal = 12.dp).widthIn(max = 340.dp),
         shape = MaterialTheme.shapes.large,
@@ -150,17 +164,22 @@ internal fun TermNote(m: TermMark, written: String, glossary: Glossary, onDismis
         shadowElevation = 8.dp,
         tonalElevation = 2.dp,
     ) {
-        Column(modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(
+            modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             Column(modifier = Modifier.padding(end = 8.dp).semantics(mergeDescendants = true) { contentDescription = spoken }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     buildAnnotatedString {
                         pushStyle(SpanStyle(fontWeight = FontWeight.SemiBold))
                         append(written)
                         pop()
-                        append("  →  ")
-                        pushStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary))
-                        append(e.translation)
-                        pop()
+                        if (translated) {
+                            append("  →  ")
+                            pushStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary))
+                            append(e.translation)
+                            pop()
+                        }
                     },
                     style = MaterialTheme.typography.titleMedium,
                 )
@@ -168,6 +187,7 @@ internal fun TermNote(m: TermMark, written: String, glossary: Glossary, onDismis
                 if (e.definitionEn.isNotBlank()) {
                     Text(e.definitionEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                if (m.detail.isNotEmpty()) Text(m.detail, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp))
             }
             HorizontalDivider(modifier = Modifier.padding(top = 2.dp, end = 8.dp))
             Text(source, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))

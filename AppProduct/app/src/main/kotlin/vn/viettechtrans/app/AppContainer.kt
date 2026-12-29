@@ -12,10 +12,12 @@ import vn.viettechtrans.app.mt.CoreMt
 import vn.viettechtrans.app.mt.CoreMtProvider
 import vn.viettechtrans.app.mt.MtPackageManifest
 import vn.viettechtrans.app.mt.TranslatorRegistry
+import vn.viettechtrans.app.mt.glossary.AppTerms
 import vn.viettechtrans.app.mt.glossary.Glossary
 import vn.viettechtrans.app.mt.glossary.GlossaryLoader
 import vn.viettechtrans.app.mt.glossary.GlossaryStatus
 import vn.viettechtrans.app.mt.glossary.GlossaryTrace
+import vn.viettechtrans.app.mt.glossary.TermLookup
 import vn.viettechtrans.app.mt.rules.RuleLexicon
 import vn.viettechtrans.app.mt.rules.RuleLog
 import vn.viettechtrans.app.mt.rules.TextRules
@@ -63,8 +65,19 @@ class AppContainer(context: Context) {
             null
         }
         val status = GlossaryLoader.loadFrom(read(MtPackageManifest.ASSET_PATH)?.decodeToString()) { file -> read("mt/$file") }
-        if (status is GlossaryStatus.Unavailable) Log.w(GlossaryTrace.TAG, "glossary unavailable: ${status.reason}")
-        status
+        when (status) {
+            is GlossaryStatus.Unavailable -> status.also { Log.w(GlossaryTrace.TAG, "glossary unavailable: ${it.reason}") }
+            is GlossaryStatus.Ready -> {
+                // The app's own notes only add to Core's glossary (DR-13): without them Core's terms still work.
+                val notes = try {
+                    read(AppTerms.ASSET)?.let { AppTerms.parse(it.decodeToString()) }
+                } catch (e: IllegalArgumentException) {
+                    Log.w(GlossaryTrace.TAG, "app term notes unavailable: ${e.message}")
+                    null
+                }
+                status.copy(lookup = TermLookup(status.glossary, notes))
+            }
+        }
     }
 
     /**

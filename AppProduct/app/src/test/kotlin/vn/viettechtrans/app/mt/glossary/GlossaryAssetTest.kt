@@ -66,6 +66,7 @@ class GlossaryAssetTest {
             transport,
         )
         val syllables = status.glossary.entries.filter { TermDisplay.doubtOf(it) == Doubt.SYLLABLE }.map { it.term }.sorted()
+        assertNotNull("assets/${AppTerms.ASSET} did not load", status.lookup.notes)
         assertEquals(listOf("dấu", "email", "ga", "ghim", "ghế", "lịch", "micro", "mã", "mục", "phường", "quận"), syllables)
     }
 }

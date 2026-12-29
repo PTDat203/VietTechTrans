@@ -1,0 +1,30 @@
+{
+  "so_cau": 20,
+  "nghe_dung": 17,
+  "vi": 7,
+  "en": 10,
+  "stt_ms": {
+    "trung_binh": 2.8,
+    "trung_vi": 2.0,
+    "nho_nhat": 1,
+    "lon_nhat": 17
+  },
+  "mt_ms": {
+    "trung_binh": 303.6,
+    "trung_vi": 299.0,
+    "nho_nhat": 220,
+    "lon_nhat": 419
+  },
+  "tts_ms": {
+    "trung_binh": 103.2,
+    "trung_vi": 102.5,
+    "nho_nhat": 32,
+    "lon_nhat": 147
+  },
+  "tong_ms": {
+    "trung_binh": 409.6,
+    "trung_vi": 416.5,
+    "nho_nhat": 298,
+    "lon_nhat": 562
+  }
+}

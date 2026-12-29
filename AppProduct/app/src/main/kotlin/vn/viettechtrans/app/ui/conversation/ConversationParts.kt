@@ -197,6 +197,7 @@ fun MessageBubble(
     onShow: () -> Unit,
     modifier: Modifier = Modifier,
     termNotes: TermNotes = TermNotes(),
+    sourceNotes: TermNotes = TermNotes(),
 ) {
     val left = m.party == Party.A
     val on = onBubbleColor(m.party)
@@ -220,10 +221,13 @@ fun MessageBubble(
                     if (m.edited) StatusPill(stringResource(R.string.conv_status_edited), on)
                 }
                 Spacer(Modifier.height(6.dp))
-                Text(
+                // What was said or typed; its terms open notes like those of the translation (DR-13).
+                TermMarkedText(
                     m.source,
+                    sourceNotes,
                     style = MaterialTheme.typography.bodyMedium,
                     color = on.copy(alpha = if (m.translation != null) 0.72f else 1f),
+                    markBackground = on.copy(alpha = 0.14f),
                     modifier = Modifier.padding(end = 8.dp),
                 )
                 m.translation?.let {

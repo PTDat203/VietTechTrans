@@ -31,8 +31,8 @@ import vn.viettechtrans.app.mt.Lang
 import vn.viettechtrans.app.mt.glossary.Glossary
 import vn.viettechtrans.app.mt.glossary.GlossaryStatus
 import vn.viettechtrans.app.mt.glossary.GlossaryTrace
+import vn.viettechtrans.app.mt.glossary.TermLookup
 import vn.viettechtrans.app.mt.glossary.TermMark
-import vn.viettechtrans.app.mt.glossary.marks
 import vn.viettechtrans.app.mt.rules.InputDecision
 import vn.viettechtrans.app.mt.rules.LangGuess
 import vn.viettechtrans.app.mt.rules.RuleNote
@@ -82,12 +82,25 @@ internal fun ChatMessage.isModelTranslation(): Boolean =
  */
 internal fun termMarksOf(
     messages: List<ChatMessage>,
-    glossary: Glossary,
+    lookup: TermLookup,
     previous: Map<Int, Pair<String, List<TermMark>>> = emptyMap(),
 ): Map<Int, Pair<String, List<TermMark>>> = messages.filter { it.isModelTranslation() }.associate { m ->
     val text = m.translation!!
     val before = previous[m.turn]
-    m.turn to (if (before != null && before.first == text) before else text to glossary.marks(text, m.party.other.lang))
+    m.turn to (if (before != null && before.first == text) before else text to lookup.marks(text, m.party.other.lang))
+}
+
+/**
+ * [termMarksOf] for what each person said or typed (DR-13), in their own language; every message shows its source. By
+ * turn and speaker: another conversation can reuse a turn number with the same word ("router") in the other language.
+ */
+internal fun sourceMarksOf(
+    messages: List<ChatMessage>,
+    lookup: TermLookup,
+    previous: Map<Pair<Int, Party>, Pair<String, List<TermMark>>> = emptyMap(),
+): Map<Pair<Int, Party>, Pair<String, List<TermMark>>> = messages.associate { m ->
+    val before = previous[m.turn to m.party]?.takeIf { it.first == m.source }
+    (m.turn to m.party) to (before ?: (m.source to lookup.marks(m.source, m.party.lang)))
 }
 
 /**
@@ -100,7 +113,16 @@ data class ConversationTermNotes(
     val marks: Map<Int, Pair<String, List<TermMark>>> = emptyMap(),
     val sha256: String = "",
     val unavailable: String? = null,
+    /** The same for the source sentences (DR-13). */
+    val sourceMarks: Map<Pair<Int, Party>, Pair<String, List<TermMark>>> = emptyMap(),
 ) {
+    /** The marks of what [m]'s speaker said or typed; none while they are being computed (see [notesFor]). */
+    fun sourceNotesFor(m: ChatMessage): TermNotes {
+        val g = glossary ?: return TermNotes()
+        val v = sourceMarks[m.turn to m.party]?.takeIf { it.first == m.source } ?: return TermNotes()
+        return TermNotes(g, v.second, request = "turn#${m.turn}/nguon", sha256 = sha256)
+    }
+
     /**
      * The marks of [m]'s translation; none while they are being computed for a new or changed translation (marks are
      * kept by turn, and a reopened conversation can reuse a turn number), or when [m] does not show a model output.
@@ -164,9 +186,10 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
 
     /** Read and written only by the [termNotes] transform, which runs one emission at a time. */
     private var markCache: Map<Int, Pair<String, List<TermMark>>> = emptyMap()
+    private var sourceMarkCache: Map<Pair<Int, Party>, Pair<String, List<TermMark>>> = emptyMap()
 
     /**
-     * Core glossary marks of each bubble's translation (DR-12), looked up off the main thread once per translation,
+     * Term marks of each bubble's translation (DR-12) and source sentence (DR-13), looked up off the main thread once per sentence,
      * also for a reopened conversation. The screen shows them only while "Chú thích thuật ngữ IT" is on.
      */
     val termNotes: StateFlow<ConversationTermNotes> = combine(_ui.map { it.messages }.distinctUntilChanged(), glossaryStatus) { messages, status ->
@@ -175,17 +198,19 @@ class ConversationViewModel(private val c: AppContainer) : ViewModel() {
             is GlossaryStatus.Unavailable -> return@combine ConversationTermNotes(unavailable = status.reason)
             is GlossaryStatus.Ready -> status
         }
-        val next = termMarksOf(messages, ready.glossary, markCache)
+        val next = termMarksOf(messages, ready.lookup, markCache)
+        val nextSource = sourceMarksOf(messages, ready.lookup, sourceMarkCache)
         if (Log.isLoggable(GlossaryTrace.TAG, Log.DEBUG)) {
+            fun trace(request: String, lang: Lang, v: Pair<String, List<TermMark>>) =
+                Log.d(GlossaryTrace.TAG, GlossaryTrace.lookup(ready.glossary, ready.sha256, request, lang, v.first, v.second))
             for (m in messages) {
-                val v = next[m.turn] ?: continue
-                if (markCache[m.turn] != v) {
-                    Log.d(GlossaryTrace.TAG, GlossaryTrace.lookup(ready.glossary, ready.sha256, "turn#${m.turn}", m.party.other.lang, v.first, v.second))
-                }
+                nextSource[m.turn to m.party]?.takeIf { it != sourceMarkCache[m.turn to m.party] }?.let { trace("turn#${m.turn}/nguon", m.party.lang, it) }
+                next[m.turn]?.takeIf { it != markCache[m.turn] }?.let { trace("turn#${m.turn}", m.party.other.lang, it) }
             }
         }
         markCache = next
-        ConversationTermNotes(ready.glossary, next, ready.sha256)
+        sourceMarkCache = nextSource
+        ConversationTermNotes(ready.glossary, next, ready.sha256, sourceMarks = nextSource)
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, ConversationTermNotes())
 
     private val listenHandles = mutableMapOf<Int, Listener.StopHandle>()

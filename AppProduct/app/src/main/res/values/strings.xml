@@ -61,6 +61,7 @@
     <string name="result_title">Bản dịch (%1$s)</string>
     <string name="translate_subtitle">Dịch một chiều, không lưu lịch sử</string>
     <!-- Core glossary terms found in the translation (mt_package_v3.md §7), display only -->
+    <string name="result_source_title">Câu gốc: chạm vào từ được gạch chân để xem chú thích</string>
     <string name="glossary_title">Thuật ngữ trong bản dịch</string>
     <!-- Read by TalkBack for one entry: term, its translation, Vietnamese definition -->
     <string name="glossary_item">%1$s, dịch là %2$s. %3$s</string>
@@ -76,9 +77,15 @@
     <string name="terms_unavailable">Không tra được thuật ngữ IT: %1$s.</string>
     <string name="term_note_source">Thông tin IT từ bộ thuật ngữ Core 9 %1$s, có thể không phải nghĩa duy nhất trong câu. Bản dịch không bị sửa.</string>
     <string name="term_note_source_temporary">Thông tin IT từ bộ thuật ngữ Core 9 %1$s (bản tạm), có thể không phải nghĩa duy nhất trong câu. Bản dịch không bị sửa.</string>
+    <!-- DR-13: the app's own term notes -->
+    <string name="term_note_source_app">Giải thích do app biên soạn, không thuộc bộ thuật ngữ Core; có thể không phải nghĩa duy nhất trong câu. Bản dịch không bị sửa.</string>
+    <string name="term_note_detail_source">Đoạn giải thích chi tiết do app biên soạn.</string>
+    <string name="glossary_app_note">Giải thích do app biên soạn</string>
+    <string name="settings_terms_app">App giải thích thêm %1$d thuật ngữ thường gặp.</string>
+    <string name="settings_terms_app_missing">Không đọc được phần giải thích thêm của app.</string>
     <string name="term_note_close">Đóng</string>
     <string name="settings_terms_title">Chú thích thuật ngữ IT</string>
-    <string name="settings_terms_text">Gạch chân thuật ngữ IT trong bản dịch theo bộ thuật ngữ của Core; chạm vào từ được gạch chân để xem nghĩa. Tắt thì ẩn cả thẻ thuật ngữ và dòng báo không tra được. Chỉ để xem, bản dịch không bị sửa.</string>
+    <string name="settings_terms_text">Gạch chân thuật ngữ IT trong câu gốc và bản dịch, theo bộ thuật ngữ của Core và phần giải thích thêm của app; chạm vào từ được gạch chân để xem nghĩa. Tắt thì ẩn cả thẻ thuật ngữ và dòng báo không tra được. Chỉ để xem, bản dịch không bị sửa.</string>
     <string name="settings_terms_switch">Gạch chân thuật ngữ</string>
     <string name="settings_terms_ready">Bộ thuật ngữ Core 9 %1$s: %2$d mục.</string>
     <string name="settings_terms_ready_temporary">Bộ thuật ngữ Core 9 %1$s (bản tạm): %2$d mục.</string>

@@ -258,8 +258,9 @@ mở.
 
 - Định dạng được khoá bằng `TermMarksTest`, trên glossary tự dựng.
 - `GlossaryAssetTest` kiểm gói thật trong APK được nạp (Ready, đúng hash).
-- **Chưa có** trace lấy từ app chạy thật trên emulator hay điện thoại. Đây là việc còn lại để có bằng chứng runtime như Core
-  yêu cầu (phase02 `GLOSSARY.md` dòng 72).
+- Trace runtime (2026-12-28, `evidence/phase04/glossary_runtime_v1/`): APK release trên emulator, hai lần tra `dich#1`,
+  `dich#2` và hai chú thích đã mở, đủ chuỗi Core yêu cầu (phase02 `GLOSSARY.md` dòng 72). Chưa có trace từ Hội thoại hay
+  điện thoại thật.
 
 ### 7.7 Hội thoại
 
@@ -296,7 +297,7 @@ mở.
 | Hiện khi chọn/rê chuột | Chạm vào chữ gạch chân; chỉ với khớp được gạch chân (§7.3: khớp không gạch chân chỉ liệt kê ở thẻ Dịch nhanh, Hội thoại không hiện) | `TermMarkedTextTest` |
 | Gọi là thông tin IT từ glossary, không phải nghĩa duy nhất | Dòng nguồn trong chú thích, ghi chú trong thẻ | `TermMarkedTextTest` |
 | Đổi package fixture → đổi kết quả tra, giữ B | Bộ thuật ngữ là tham số của `marks` | `TermMarksTest.anotherPackageChangesTheMarksNotTheTranslation` |
-| Trace request → … → hiển thị | Log `VttGlossary` `lookup` + `shown`, cùng mã request | `TermMarksTest` (định dạng). **Chưa có trace runtime** |
+| Trace request → … → hiển thị | Log `VttGlossary` `lookup` + `shown`, cùng mã request | `TermMarksTest` (định dạng); trace runtime trên emulator ở `evidence/phase04/glossary_runtime_v1/` (chỉ Dịch nhanh) |
 | Bật/tắt chỉ đổi annotation | Công tắc Cài đặt; tắt thì mất gạch chân, thẻ và dòng báo, bản dịch giữ nguyên | `TermMarkedTextTest` (không có glossary → chữ thường, chạm vẫn tới bong bóng). Phần nối công tắc vào hai màn chưa có test riêng |
 | Đánh giá tìm đúng/thiếu/thừa trên mẫu người review, dùng validation | `review_sample.tsv`: 100 dòng Validation phân tầng, cột riêng cho khớp đúng/thừa/thiếu và cho nghĩa hợp câu; **chưa có người review** | `evidence/phase04/glossary_marks_v1/` |
 
@@ -403,7 +404,11 @@ mở.
     Cỡ mỗi tầng trong toàn bộ dữ liệu ghi ở `stats.json` để tính có trọng số.
 - **APK:** build release 2026-12-20 (arm64-v8a 521 061 621 B, x86_64 531 166 174 B) có tính năng này; `check_apk.py`
   PASS cả hai.
-- **Chưa thử** trên emulator hay máy thật.
+- **Emulator** (2026-12-28, `evidence/phase04/glossary_runtime_v1/`): APK x86_64 trên AVD thử, Git `53fca2fc4c84`
+  (code trùng commit `110298b`). Dịch nhanh: gạch chân "bộ định tuyến", chú thích mở và đóng, dịch lại cùng câu vẫn mở
+  được chú thích; "platform" chỉ liệt kê với lý do `NON_IT_SENSE`; ảnh `en_dialog.png` gạch chân "kết nối mạng" ở dòng
+  hai. Trace `VttGlossary` của hai lần tra.
+- **Chưa thử:** Hội thoại trên emulator, tắt công tắc, bộ thuật ngữ hỏng trên máy; điện thoại thật.
 
 ## 11. Nguồn
 

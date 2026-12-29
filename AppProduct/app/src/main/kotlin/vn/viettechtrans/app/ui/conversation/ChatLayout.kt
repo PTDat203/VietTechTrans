@@ -55,7 +55,7 @@ fun ChatLayout(
             items(ui.messages, key = { it.turn }) { m ->
                 MessageBubble(
                     m, canEdit = ui.canEdit(m), onReplay = { onReplay(m) }, onEdit = { onEdit(m) }, onShow = { onShow(m) },
-                    modifier = Modifier.animateItem(), termNotes = termNotes.notesFor(m),
+                    modifier = Modifier.animateItem(), termNotes = termNotes.notesFor(m), sourceNotes = termNotes.sourceNotesFor(m),
                 )
             }
             ui.listening?.let { party ->

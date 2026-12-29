@@ -1,0 +1,21 @@
+clip,noi,app_nghe,nghe_dung,ban_dich,stt_ms,mt_ms,tts_ms,tong_ms
+vi01,"Chào bạn, bạn khỏe không?",Chào bạn bạn khỏe không tốt,False,The friend is not well.,2,319,104,425
+en01,The server is not responding.,The server is not responding.,True,Máy chủ không phản hồi.,2,299,82,383
+vi02,Máy chủ không phản hồi.,Máy chủ không phản hồi,True,The server does not respond,2,280,107,389
+en02,Please restart your computer.,Please restart your computer.,True,Vui lòng khởi động lại máy tính của bạn.,2,357,131,490
+vi03,Tôi cần sao lưu dữ liệu.,Tôi cần giao lưu dữ liệu,False,I need to communicate data.,17,262,99,378
+en03,Please check the log file.,Please check the log file.,True,Vui lòng kiểm tra tệp nhật ký.,2,319,99,420
+vi04,Máy tính của tôi chạy rất chậm.,Máy tính của tôi chạy rất chậm,True,My computer is running very slowly.,2,299,147,448
+en04,Can you help me?,Can you help me?,True,Bạn giúp tôi được không?,1,271,72,344
+vi05,Bạn đã kiểm tra nhật ký lỗi chưa?,Bạn đã kiểm tra nhật ký lỗi chưa,True,Did you check the error log?,1,297,95,393
+en05,Does it need the internet?,Does it need the internet?,True,Nó có cần internet không?,3,256,85,344
+vi06,Tôi quên mật khẩu.,Tôi quỳnh mật khẩu,False,I am home with the password.,2,372,119,493
+en06,"I'm fine, thank you.",I'm fine. thank you.,True,Tôi ổn. Cảm ơn.,3,267,32,302
+vi07,Ứng dụng này không cần kết nối mạng.,Ứng dụng này không cần kết nối mạng,True,The app does not need a network connection.,1,334,130,465
+en07,The database connection failed.,The database connection failed.,True,Kết nối cơ sở dữ liệu thất bại.,3,348,109,460
+vi08,Cảm ơn bạn rất nhiều.,Cảm ơn bạn rất nhiều,True,Thank you so much.,2,220,86,308
+en08,Please update the software to the latest version.,Please update the software to the latest version.,True,Vui lòng cập nhật phần mềm thành phiên bản mới nhất.,1,419,142,562
+vi09,Tôi không đăng nhập được vào hệ thống.,Tôi không đăng nhập được vào hệ thống,True,I cannot log into the system.,2,291,120,413
+en09,How do I reset my password?,How do I reset my password?,True,Tôi đặt lại mật khẩu bằng cách nào?,2,326,101,429
+vi10,Bạn gửi cho tôi tệp cấu hình nhé.,Bạn gửi cho tôi tệp cấu hình nhé,True,Please send me the configuration file.,4,304,141,449
+en10,See you tomorrow.,See you tomorrow.,True,Mai gặp lại nhé.,1,233,64,298
